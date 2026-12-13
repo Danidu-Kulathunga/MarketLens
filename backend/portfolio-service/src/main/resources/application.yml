@@ -5,6 +5,10 @@ spring:
   application:
     name: portfolio-service
 
+marketlens:
+  auth:
+    stub-enabled: ${AUTH_STUB_ENABLED:false}
+
 management:
   endpoints:
     web:
