@@ -7,12 +7,19 @@ from fastapi import FastAPI, HTTPException, Query
 from pydantic import BaseModel
 from typing import List, Optional, Dict, Any
 from datetime import datetime
+from app.core.errors import register_exception_handlers
+from app.routers import notifications_router
+
+
 
 app = FastAPI(
     title="MarketLens AI & Prediction Service",
     description="Predictive ML models, financial analyst thesis grounding, and explanation telemetry",
     version="1.0.0"
 )
+
+register_exception_handlers(app)
+app.include_router(notifications_router)
 
 class HealthResponse(BaseModel):
     status: str
