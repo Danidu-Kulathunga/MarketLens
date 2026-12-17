@@ -13,47 +13,64 @@ import org.springframework.stereotype.Service;
 import javax.crypto.SecretKey;
 import java.nio.charset.StandardCharsets;
 import java.time.Instant;
-import java.time.temporal.ChronoUnit;
 import java.util.Date;
+import java.util.Set;
 import java.util.UUID;
 
 /**
- * Issues and verifies HS256 JWTs.
- * Claims: sub = user id (UUID), role, jti (unique id, used by logout in 3b), iat, exp.
+ * Access tokens per AUTH_CONTRACT section 3: HS256, iss = marketlens-auth,
+ * claims sub (user id), email, role, iat, exp.
  */
 @Service
 public class JwtService {
 
+    static final String ISSUER = "marketlens-auth";
+    private static final Set<String> ROLES = Set.of("ROLE_ANALYST", "ROLE_DATA_MANAGER", "ROLE_ADMIN");
+
     private final SecretKey key;
-    private final long expirationMinutes;
+    private final long accessTtlSeconds;
+    private final long refreshTtlSeconds;
 
     public JwtService(JwtProperties props) {
         if (props.secret() == null || props.secret().getBytes(StandardCharsets.UTF_8).length < 32) {
             throw new IllegalStateException("JWT secret (env JWT_SECRET) must be at least 32 bytes long");
         }
+        if (props.accessTtlSeconds() == 0) {
+            throw new IllegalStateException("JWT access TTL is not configured (env JWT_ACCESS_TTL_SECONDS)");
+        }
+        if (props.refreshTtlSeconds() <= 0) {
+            throw new IllegalStateException("JWT refresh TTL is not configured (env JWT_REFRESH_TTL_SECONDS)");
+        }
         this.key = Keys.hmacShaKeyFor(props.secret().getBytes(StandardCharsets.UTF_8));
-        this.expirationMinutes = props.expirationMinutes();
+        this.accessTtlSeconds = props.accessTtlSeconds();
+        this.refreshTtlSeconds = props.refreshTtlSeconds();
     }
 
-    public String generateToken(UUID userId, String role) {
+    public String generateAccessToken(UUID userId, String email, String role) {
         Instant now = Instant.now();
         return Jwts.builder()
-                .id(UUID.randomUUID().toString())
+                .issuer(ISSUER)
                 .subject(userId.toString())
+                .claim("email", email)
                 .claim("role", role)
                 .issuedAt(Date.from(now))
-                .expiration(Date.from(now.plus(expirationMinutes, ChronoUnit.MINUTES)))
+                .expiration(Date.from(now.plusSeconds(accessTtlSeconds)))
                 .signWith(key)
                 .compact();
     }
 
+    /** Validation rules of contract 3.4. */
     public TokenClaims parse(String token) {
         try {
-            Claims c = Jwts.parser().verifyWith(key).build().parseSignedClaims(token).getPayload();
-            return new TokenClaims(
-                    UUID.fromString(c.getSubject()),
-                    c.get("role", String.class),
-                    c.getId(),
+            Claims c = Jwts.parser().verifyWith(key).requireIssuer(ISSUER).build()
+                    .parseSignedClaims(token).getPayload();
+            String sub = c.getSubject();
+            String role = c.get("role", String.class);
+            if (sub == null || c.getExpiration() == null || role == null || !ROLES.contains(role)) {
+                throw new InvalidTokenException();
+            }
+            String email = c.get("email", String.class);
+            return new TokenClaims(UUID.fromString(sub), email == null ? "" : email, role,
                     c.getExpiration().toInstant());
         } catch (ExpiredJwtException e) {
             throw new TokenExpiredException();
@@ -62,7 +79,11 @@ public class JwtService {
         }
     }
 
-    public long getExpirationSeconds() {
-        return expirationMinutes * 60;
+    public long getAccessTtlSeconds() {
+        return accessTtlSeconds;
+    }
+
+    public long getRefreshTtlSeconds() {
+        return refreshTtlSeconds;
     }
 }
