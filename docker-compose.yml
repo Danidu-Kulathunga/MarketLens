@@ -67,6 +67,8 @@ services:
       - MARKETLENS_SEED_DATA_MANAGER_PASSWORD=${SEED_DATA_MANAGER_PASSWORD:-}
       - MARKETLENS_SEED_ADMIN_EMAIL=${SEED_ADMIN_EMAIL:-}
       - MARKETLENS_SEED_ADMIN_PASSWORD=${SEED_ADMIN_PASSWORD:-}
+      - JWT_SECRET=${JWT_SECRET:-dev-only-secret-change-me-0123456789abcdef}
+      - JWT_EXPIRATION_MINUTES=${JWT_EXPIRATION_MINUTES:-60}
     depends_on:
       postgres:
         condition: service_healthy
