@@ -4,7 +4,7 @@
 |---|---|
 | **Card** | M5-01 |
 | **Owner** | Member 5 (User Accounts, Administration, API Access and Predictive Analytics) |
-| **Status** | Draft v1.1, 2026-11-17 (under review in PR #1) |
+| **Status** |Draft v1.2, 2026-12-17 (under review in PR #1) |
 | **Applies to** | All services: Auth (Java :8080), Market (:8001), News (:8002), Pipeline (:8003), AI (:8004), Frontend |
 | **Real auth available** | Token validation filter (M5-04) targeted by **Tue 2026-11-24** |
 
@@ -92,6 +92,14 @@ Response `200` (canonical success envelope):
 
 Registration, `/me` and `/refresh` responses use the same envelope, with the same `user` and token shapes inside `data`. Exact request fields for registration are in the OpenAPI spec produced in M5-02.
 
+### Request and response details
+
+- `POST /register` body: `{ "email", "password", "firstName", "lastName" }`. Password: 8-72 characters with an upper case letter, a lower case letter and a digit. Response `201`: same `data` as login (tokens + user). The role is always `ROLE_ANALYST`; any `role` field in the body is ignored.
+- `POST /refresh` body: `{ "refreshToken" }`. Response `200`: same `data` as login with a new token pair (the old refresh token stops working).
+- `POST /logout`: header `Authorization: Bearer <accessToken>`, optional body `{ "refreshToken" }`. Without a body, every refresh token of the user is revoked. Response `200`: `data: { "message": "Logged out" }`.
+- `GET /me`: header `Authorization: Bearer <accessToken>`. Response `200`: `data: { "user": { id, email, fullName, role } }`.
+- A deactivated account gets `403 FORBIDDEN` on `/login` (only after the correct password) and on `/refresh`.
+
 ---
 
 ## 3. JWT specification
@@ -154,7 +162,7 @@ Services validate locally using `JWT_SECRET`, with no call to the auth service p
 
 ## 4. Auth error codes (added to the shared error list)
 
-All auth errors use the canonical error envelope from `docs/development/API_INTEGRATION.md`. The four codes below are new `error.code` values added to that list (this PR adds them to that file).
+All auth errors use the canonical error envelope from `docs/development/API_INTEGRATION.md`. The codes below are new `error.code` values added to that list (this PR adds them to that file).
 
 ```json
 {
@@ -177,6 +185,8 @@ All auth errors use the canonical error envelope from `docs/development/API_INTE
 | `TOKEN_EXPIRED` | 401 | Valid token but `exp` has passed | Call `/refresh`, retry once |
 | `INVALID_CREDENTIALS` | 401 | Wrong email or password at `/login` | Show "Invalid email or password". Do not reveal which one was wrong. |
 | `FORBIDDEN` | 403 | Valid token, but the role or ownership check failed | Show "no access" message. Do not retry. |
+| `VALIDATION_ERROR` | 400 | Request failed validation; `error.details` lists `field` and `message` | Show the field messages |
+| `EMAIL_ALREADY_EXISTS` | 409 | Registration with an email that is already in use | Show "email already registered" |
 
 ---
 
@@ -350,3 +360,4 @@ Member 5 owns `/api/v1/ai/predict/**`, `/api/v1/ai/predictions/**` and the auth,
 |---|---|---|
 | 1.0 | 2026-11-17 | Initial contract (M5-01) |
 | 1.1 | 2026-11-17 | Ownership aligned to the latest work distribution (dashboard and notifications to M4, data management/import/quality to M1, predictions to M5); paths use `/api/v1` and responses use the canonical envelope from `API_INTEGRATION.md`; `exp`/`iss`/`sub`/`role` made required; stub role check; service-to-service rule (5.5); FastAPI error handler |
+| 1.2 | 2026-12-17 | Registration, refresh, logout and /me details; VALIDATION_ERROR and EMAIL_ALREADY_EXISTS codes |
