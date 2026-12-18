@@ -6,7 +6,7 @@
 | **Owner** | Member 5 (User Accounts, Administration, API Access and Predictive Analytics) |
 | **Status** |Draft v1.2, 2026-12-17 (under review in PR #1) |
 | **Applies to** | All services: Auth (Java :8080), Market (:8001), News (:8002), Pipeline (:8003), AI (:8004), Frontend |
-| **Real auth available** | Token validation filter (M5-04) targeted by **Tue 2026-11-24** |
+| **Real auth available** | Token validation filter (M5-04) targeted by **Tue 2026-12-24** |
 
 This document is the single source of truth for identity, roles, tokens and auth errors. Changes require a PR and acknowledgement from Members 1-4 (see CONTRIBUTING.md, "No Breaking Changes to Shared Interfaces").
 
@@ -90,7 +90,7 @@ Response `200` (canonical success envelope):
 }
 ```
 
-Registration, `/me` and `/refresh` responses use the same envelope, with the same `user` and token shapes inside `data`. Exact request fields for registration are in the OpenAPI spec produced in M5-02.
+Registration, `/me` and `/refresh` responses use the same envelope, with the same `user` and token shapes inside `data`.
 
 ### Request and response details
 
@@ -293,7 +293,7 @@ For any resource that belongs to a user (portfolio, watchlist, alert, AI convers
 1. Always filter or verify by `user.id` from the **token**, never by a `userId` sent in the request body or query string.
 2. If the resource exists but belongs to someone else, return `403 FORBIDDEN`.
 
-### 5.4 Temporary stub (until M5-04 lands, target Tue 2026-11-24)
+### 5.4 Temporary stub (until M5-04 lands, target Tue 2026-12-24)
 
 Use this **instead of** `get_current_user` above while real validation is not yet merged. Same function name and return type.
 
