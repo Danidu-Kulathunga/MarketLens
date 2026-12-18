@@ -4,19 +4,23 @@ import io.marketlens.auth.identity.exception.AccountDeactivatedException;
 import io.marketlens.auth.identity.exception.DuplicateEmailException;
 import io.marketlens.auth.identity.exception.InvalidCredentialsException;
 import io.marketlens.auth.identity.exception.InvalidTokenException;
-import io.marketlens.auth.identity.exception.TokenExpiredException;
+import io.marketlens.auth.identity.security.AuthUser;
+import io.marketlens.auth.identity.security.AuthenticatedUser;
 import io.marketlens.auth.identity.service.AuthService;
-import io.marketlens.auth.identity.service.TokenClaims;
 import io.marketlens.auth.identity.web.dto.LoginResponse;
 import io.marketlens.auth.identity.web.dto.UserSummary;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.springframework.core.MethodParameter;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.ResultActions;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
+import org.springframework.web.bind.support.WebDataBinderFactory;
+import org.springframework.web.context.request.NativeWebRequest;
+import org.springframework.web.method.support.HandlerMethodArgumentResolver;
+import org.springframework.web.method.support.ModelAndViewContainer;
 
-import java.time.Instant;
 import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -30,7 +34,10 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-/** API-level tests: no Spring context and no database, so they run in CI. */
+/**
+ * Controller tests: no Spring context and no database. The security filter has its own tests (SecurityRbacTest);
+ * here a fixed user stands in for the authenticated caller of /logout and /me.
+ */
 class AuthControllerTest {
 
     private static final String BASE = "/api/v1/auth";
@@ -38,6 +45,7 @@ class AuthControllerTest {
     private AuthService authService;
     private MockMvc mvc;
     private final UUID userId = UUID.randomUUID();
+    private final AuthUser authUser = new AuthUser(userId.toString(), "a@example.com", "ROLE_ANALYST");
     private final UserSummary user = new UserSummary(userId, "a@example.com", "Alex Silva", "ROLE_ANALYST");
     private final LoginResponse tokens = new LoginResponse("access-jwt", "refresh-opaque", "Bearer", 900, user);
 
@@ -46,7 +54,23 @@ class AuthControllerTest {
         authService = mock(AuthService.class);
         mvc = MockMvcBuilders.standaloneSetup(new AuthController(authService))
                 .setControllerAdvice(new GlobalExceptionHandler())
+                .setCustomArgumentResolvers(fixedUser(authUser))
                 .build();
+    }
+
+    private static HandlerMethodArgumentResolver fixedUser(AuthUser authUser) {
+        return new HandlerMethodArgumentResolver() {
+            @Override
+            public boolean supportsParameter(MethodParameter parameter) {
+                return parameter.hasParameterAnnotation(AuthenticatedUser.class);
+            }
+
+            @Override
+            public Object resolveArgument(MethodParameter parameter, ModelAndViewContainer mavContainer,
+                                          NativeWebRequest webRequest, WebDataBinderFactory binderFactory) {
+                return authUser;
+            }
+        };
     }
 
     private ResultActions postJson(String url, String json) throws Exception {
@@ -56,10 +80,6 @@ class AuthControllerTest {
     private static String registerJson(String email, String password, String first, String last) {
         return "{\"email\":\"" + email + "\",\"password\":\"" + password
                 + "\",\"firstName\":\"" + first + "\",\"lastName\":\"" + last + "\"}";
-    }
-
-    private void authenticateAs(UUID id) {
-        when(authService.authenticate(any())).thenReturn(new TokenClaims(id, "a@example.com", "ROLE_ANALYST", Instant.now().plusSeconds(60)));
     }
 
     // ---------- register ----------
@@ -204,14 +224,11 @@ class AuthControllerTest {
                 .andExpect(jsonPath("$.error.code").value("VALIDATION_ERROR"));
     }
 
-    // ---------- logout ----------
+    // ---------- logout and me (the caller comes from the security filter, here a fixed user) ----------
 
     @Test
     void logoutRevokesTheRefreshTokenOfTheAuthenticatedUser() throws Exception {
-        authenticateAs(userId);
-
-        mvc.perform(post(BASE + "/logout").header("Authorization", "Bearer access-jwt")
-                        .contentType(MediaType.APPLICATION_JSON).content("{\"refreshToken\":\"refresh-opaque\"}"))
+        postJson(BASE + "/logout", "{\"refreshToken\":\"refresh-opaque\"}")
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.status").value("success"));
         verify(authService).logout(userId, "refresh-opaque");
@@ -219,51 +236,18 @@ class AuthControllerTest {
 
     @Test
     void logoutWithoutABodyRevokesEverything() throws Exception {
-        authenticateAs(userId);
-
-        mvc.perform(post(BASE + "/logout").header("Authorization", "Bearer access-jwt"))
+        mvc.perform(post(BASE + "/logout"))
                 .andExpect(status().isOk());
         verify(authService).logout(userId, null);
     }
 
     @Test
-    void logoutWithAnExpiredAccessTokenIsTokenExpired() throws Exception {
-        when(authService.authenticate(any())).thenThrow(new TokenExpiredException());
-
-        mvc.perform(post(BASE + "/logout").header("Authorization", "Bearer old"))
-                .andExpect(status().isUnauthorized())
-                .andExpect(jsonPath("$.error.code").value("TOKEN_EXPIRED"));
-        verify(authService, never()).logout(any(), any());
-    }
-
-    @Test
-    void logoutWithoutAHeaderIsUnauthenticated() throws Exception {
-        when(authService.authenticate(any())).thenThrow(new InvalidTokenException());
-
-        mvc.perform(post(BASE + "/logout"))
-                .andExpect(status().isUnauthorized())
-                .andExpect(jsonPath("$.error.code").value("UNAUTHENTICATED"));
-    }
-
-    // ---------- me ----------
-
-    @Test
     void meReturnsTheCurrentUser() throws Exception {
-        authenticateAs(userId);
         when(authService.me(userId)).thenReturn(user);
 
-        mvc.perform(get(BASE + "/me").header("Authorization", "Bearer access-jwt"))
+        mvc.perform(get(BASE + "/me"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.data.user.email").value("a@example.com"))
                 .andExpect(jsonPath("$.data.user.fullName").value("Alex Silva"));
-    }
-
-    @Test
-    void meWithoutATokenIsUnauthenticated() throws Exception {
-        when(authService.authenticate(any())).thenThrow(new InvalidTokenException());
-
-        mvc.perform(get(BASE + "/me"))
-                .andExpect(status().isUnauthorized())
-                .andExpect(jsonPath("$.error.code").value("UNAUTHENTICATED"));
     }
 }

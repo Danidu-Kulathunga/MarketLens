@@ -137,18 +137,6 @@ public class AuthService {
         return summary(user, highestRole(user));
     }
 
-    /** Reads "Authorization: Bearer <token>" and validates it (contract 3.1 and 3.4). */
-    public TokenClaims authenticate(String authorizationHeader) {
-        if (authorizationHeader == null || !authorizationHeader.startsWith("Bearer ")) {
-            throw new InvalidTokenException();
-        }
-        String token = authorizationHeader.substring("Bearer ".length()).trim();
-        if (token.isEmpty()) {
-            throw new InvalidTokenException();
-        }
-        return jwt.parse(token);
-    }
-
     private LoginResponse issueTokens(User user) {
         String role = highestRole(user);
         String accessToken = jwt.generateAccessToken(user.getId(), user.getEmail(), role);
