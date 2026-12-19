@@ -10,7 +10,6 @@ import io.marketlens.auth.identity.exception.AccountDeactivatedException;
 import io.marketlens.auth.identity.exception.DuplicateEmailException;
 import io.marketlens.auth.identity.exception.InvalidCredentialsException;
 import io.marketlens.auth.identity.exception.InvalidTokenException;
-import io.marketlens.auth.identity.exception.TokenExpiredException;
 import io.marketlens.auth.identity.repository.RefreshTokenRepository;
 import io.marketlens.auth.identity.repository.RoleRepository;
 import io.marketlens.auth.identity.repository.UserRepository;
@@ -302,28 +301,5 @@ class AuthServiceTest {
         User user = existingUser("gone@example.com", AccountStatus.DEACTIVATED);
 
         assertThrows(AccountDeactivatedException.class, () -> service.me(user.getId()));
-    }
-
-    @Test
-    void authenticateAcceptsAValidBearerToken() {
-        UUID id = UUID.randomUUID();
-        String token = jwt.generateAccessToken(id, "a@example.com", "ROLE_ANALYST");
-
-        assertEquals(id, service.authenticate("Bearer " + token).userId());
-    }
-
-    @Test
-    void authenticateRejectsMissingOrMalformedHeader() {
-        assertThrows(InvalidTokenException.class, () -> service.authenticate(null));
-        assertThrows(InvalidTokenException.class, () -> service.authenticate("Basic abc"));
-        assertThrows(InvalidTokenException.class, () -> service.authenticate("Bearer "));
-    }
-
-    @Test
-    void authenticateRejectsAnExpiredToken() {
-        JwtService shortLived = new JwtService(new JwtProperties(SECRET, -60, 604800));   // same secret, already expired
-        String expired = shortLived.generateAccessToken(UUID.randomUUID(), "a@example.com", "ROLE_ANALYST");
-
-        assertThrows(TokenExpiredException.class, () -> service.authenticate("Bearer " + expired));
     }
 }

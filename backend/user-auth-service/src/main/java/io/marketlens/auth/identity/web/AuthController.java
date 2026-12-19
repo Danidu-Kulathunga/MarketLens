@@ -1,7 +1,8 @@
 package io.marketlens.auth.identity.web;
 
+import io.marketlens.auth.identity.security.AuthUser;
+import io.marketlens.auth.identity.security.AuthenticatedUser;
 import io.marketlens.auth.identity.service.AuthService;
-import io.marketlens.auth.identity.service.TokenClaims;
 import io.marketlens.auth.identity.web.dto.LoginRequest;
 import io.marketlens.auth.identity.web.dto.LoginResponse;
 import io.marketlens.auth.identity.web.dto.LogoutRequest;
@@ -14,13 +15,13 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.Map;
+import java.util.UUID;
 
-/** Endpoints of AUTH_CONTRACT section 2, behind the gateway at /api/v1/auth. */
+/** Endpoints of AUTH_CONTRACT section 2, behind the gateway at /api/v1/auth. The security filter protects /logout and /me. */
 @RestController
 @RequestMapping("/api/v1/auth")
 public class AuthController {
@@ -47,17 +48,14 @@ public class AuthController {
     }
 
     @PostMapping("/logout")
-    public ApiResponse<Map<String, String>> logout(
-            @RequestHeader(value = "Authorization", required = false) String authorization,
-            @RequestBody(required = false) LogoutRequest body) {
-        TokenClaims claims = authService.authenticate(authorization);
-        authService.logout(claims.userId(), body == null ? null : body.refreshToken());
+    public ApiResponse<Map<String, String>> logout(@AuthenticatedUser AuthUser user,
+                                                   @RequestBody(required = false) LogoutRequest body) {
+        authService.logout(UUID.fromString(user.id()), body == null ? null : body.refreshToken());
         return ApiResponse.success(Map.of("message", "Logged out"));
     }
 
     @GetMapping("/me")
-    public ApiResponse<MeResponse> me(@RequestHeader(value = "Authorization", required = false) String authorization) {
-        TokenClaims claims = authService.authenticate(authorization);
-        return ApiResponse.success(new MeResponse(authService.me(claims.userId())));
+    public ApiResponse<MeResponse> me(@AuthenticatedUser AuthUser user) {
+        return ApiResponse.success(new MeResponse(authService.me(UUID.fromString(user.id()))));
     }
 }
