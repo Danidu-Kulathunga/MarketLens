@@ -113,11 +113,19 @@ services:
     restart: unless-stopped
     environment:
       - PORT=8002
+      - DB_HOST=postgres
+      - DB_PORT=5432
+      - DB_NAME=${POSTGRES_DB:-marketlens}
+      - DB_USER=${POSTGRES_USER:-marketlens_admin}
+      - DB_PASSWORD=${POSTGRES_PASSWORD:-marketlens_secret}
       - NEWS_API_KEY=${NEWS_API_KEY:-demo_key}
     volumes:
       - ./backend/news-service/app:/app/app
     ports:
       - "8002:8002"
+    depends_on:
+      postgres:
+        condition: service_healthy
     networks:
       - marketlens-network
 
@@ -162,8 +170,11 @@ services:
       - PIPELINE_SERVICE_URL=http://pipeline-service:8003
       - MARKET_SERVICE_URL=http://market-service:8001
       - DATABASE_URL=postgresql+psycopg2://${POSTGRES_USER:-marketlens_admin}:${POSTGRES_PASSWORD:-marketlens_secret}@postgres:5432/${POSTGRES_DB:-marketlens}
+      - JWT_SECRET=${JWT_SECRET:-super_secret_jwt_signing_key_at_least_256_bits_long_marketlens_key}
+      - AUTH_STUB_ENABLED=${AUTH_STUB_ENABLED:-false}
     volumes:
       - ./ai/app:/app/app
+      - ./ai/tests:/app/tests
       - model_weights:/app/models
     ports:
       - "8004:8004"
