@@ -112,11 +112,19 @@ services:
     restart: unless-stopped
     environment:
       - PORT=8002
+      - DB_HOST=postgres
+      - DB_PORT=5432
+      - DB_NAME=${POSTGRES_DB:-marketlens}
+      - DB_USER=${POSTGRES_USER:-marketlens_admin}
+      - DB_PASSWORD=${POSTGRES_PASSWORD:-marketlens_secret}
       - NEWS_API_KEY=${NEWS_API_KEY:-demo_key}
     volumes:
       - ./backend/news-service/app:/app/app
     ports:
       - "8002:8002"
+    depends_on:
+      postgres:
+        condition: service_healthy
     networks:
       - marketlens-network
 

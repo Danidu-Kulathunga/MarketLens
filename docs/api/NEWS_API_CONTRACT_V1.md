@@ -47,9 +47,11 @@ A canonical article is the standardized representation of a news article, regard
 | Method | Endpoint | Purpose |
 |---|---|---|
 | GET | `/news/latest` | Retrieve the latest published articles |
-| GET | `/news/{id}` | Retrieve one article by its unique ID |
-| GET | `/companies/{symbol}/news` | Retrieve news related to a CSE company |
 | GET | `/news/search` | Search articles using filters |
+| GET | `/news/companies/{symbol}` | Retrieve news related to a CSE company |
+| GET | `/news/{id}` | Retrieve one article by its unique ID |
+
+> **Routing Note:** All endpoints live under `/api/v1/news/` to align with `infrastructure/nginx/nginx.conf` routing (`news-service:8002`) and avoid colliding with future `/api/v1/companies/` market routes.
 
 ### Example Requests
 
@@ -60,7 +62,7 @@ GET /api/v1/news/latest
 GET /api/v1/news/c47db4cf-674a-4d34-a8b5-740e5ab10d52
 
 **3. Company news**
-GET /api/v1/companies/COMB.N0000/news
+GET /api/v1/news/companies/COMB.N0000
 
 **4. Search news**
 GET /api/v1/news/search?keyword=banking
@@ -71,7 +73,7 @@ All endpoints are proposed for v1 and subject to team contract review.
 
 ## 4. Filtering, Sorting and Pagination
 
-The `/news/latest`, `/news/search`, and `/companies/{symbol}/news` endpoints support applicable query parameters.
+The `/news/latest`, `/news/search`, and `/news/companies/{symbol}` endpoints support applicable query parameters.
 
 | Parameter | Type | Description |
 |---|---|---|
@@ -86,6 +88,15 @@ The `/news/latest`, `/news/search`, and `/companies/{symbol}/news` endpoints sup
 | page | Integer | Page number, starting at 1 (default: 1) |
 | pageSize | Integer | Number of articles per page (default: 20, maximum: 100) |
 
+### Supported Parameters by Endpoint
+
+| Endpoint | Accepted Query Parameters | Notes |
+|---|---|---|
+| `GET /news/latest` | `source`, `category`, `page`, `pageSize` | Always sorted by `publishedAt` desc, `id` desc |
+| `GET /news/companies/{symbol}` | `source`, `category`, `from`, `to`, `sortBy`, `sortOrder`, `page`, `pageSize` | No `symbol` query param, since `{symbol}` is in the path |
+| `GET /news/search` | `keyword`, `symbol`, `source`, `category`, `from`, `to`, `sortBy`, `sortOrder`, `page`, `pageSize` | Supports full filtering, sorting, and pagination |
+| `GET /news/{id}` | None | Retrieves a single article by UUID |
+
 ### Example Requests
 
 **Search with multiple filters:**
@@ -94,7 +105,7 @@ GET /api/v1/news/search?keyword=banking&source=EconomyNext&from=2026-11-01T00:00
 
 **Company news, newest first:**
 
-GET /api/v1/companies/COMB.N0000/news?sortBy=publishedAt&sortOrder=desc
+GET /api/v1/news/companies/COMB.N0000?sortBy=publishedAt&sortOrder=desc
 
 **Retrieve the second page:**
 
@@ -148,18 +159,22 @@ News APIs follow the shared M1-01 response envelope.
 
 ### Standard Error Codes
 
-| Error Code | Description |
-|---|---|
-| VALIDATION_ERROR | Invalid search filters, dates or pagination |
-| NOT_FOUND | Requested article does not exist |
-| INVALID_SYMBOL | Invalid or unsupported company symbol |
-| PROVIDER_ERROR | External news provider encountered an error |
+| Error Code | HTTP Status (Provisional) | Description |
+|---|---|---|
+| VALIDATION_ERROR | `400` (or `422`, pending M1-01) | Invalid search filters, dates or pagination |
+| NOT_FOUND | `404` | Requested article does not exist |
+| INVALID_SYMBOL | `400` | Invalid or unsupported company symbol |
+| PROVIDER_ERROR | `502` | External news provider encountered an error |
 
 ### Contract Alignment
 
 The response structure and error codes are based on the M1-01 Trello requirements.
 
-Final envelope details, including pagination metadata and HTTP status mappings, must be confirmed against Member 1's approved contract before merging.
+Two response envelopes currently exist in the repository:
+- `docs/development/API_INTEGRATION.md` and `frontend/src/services/apiClient.ts` (`{ "status": "success", "data": ..., "meta": ... }`)
+- `MARKETLENS_PROJECT_CONTEXT.md` and the M1-01 Trello draft (`{ "success": true, "data": ..., "error": null }`)
+
+Before merging, Member 1 must confirm the canonical response envelope (including pagination metadata and HTTP status mappings), and Member 4/5 (downstream consumers) must confirm the canonical Article fields.
 
 
 ## 6. Paginated News Response
