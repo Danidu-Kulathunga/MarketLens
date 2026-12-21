@@ -161,8 +161,11 @@ services:
       - PIPELINE_SERVICE_URL=http://pipeline-service:8003
       - MARKET_SERVICE_URL=http://market-service:8001
       - DATABASE_URL=postgresql+psycopg2://${POSTGRES_USER:-marketlens_admin}:${POSTGRES_PASSWORD:-marketlens_secret}@postgres:5432/${POSTGRES_DB:-marketlens}
+      - JWT_SECRET=${JWT_SECRET:-super_secret_jwt_signing_key_at_least_256_bits_long_marketlens_key}
+      - AUTH_STUB_ENABLED=${AUTH_STUB_ENABLED:-false}
     volumes:
       - ./ai/app:/app/app
+      - ./ai/tests:/app/tests
       - model_weights:/app/models
     ports:
       - "8004:8004"
