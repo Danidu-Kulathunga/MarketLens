@@ -2,7 +2,7 @@ import uuid
 from datetime import datetime, timezone
 from typing import Any, Optional
 
-from sqlalchemy import desc, select
+from sqlalchemy import desc, func, select
 from sqlalchemy.orm import Session
 
 from app.models.ai_models import AIAnalysis, AIConversation, AIMessage, AIRequestHistory
@@ -48,6 +48,16 @@ class AIRepository:
         )
         return self.db.scalars(stmt).first()
 
+    def count_conversations(self, user_id: uuid.UUID) -> int:
+        stmt = select(func.count(AIConversation.id)).where(
+            AIConversation.user_id == user_id
+        )
+        return int(self.db.scalar(stmt) or 0)
+
+    def conversation_exists(self, conversation_id: uuid.UUID) -> bool:
+        stmt = select(AIConversation.id).where(AIConversation.id == conversation_id)
+        return self.db.scalar(stmt) is not None
+    
     def delete_conversation(
         self, conversation_id: uuid.UUID, user_id: uuid.UUID
     ) -> bool:
