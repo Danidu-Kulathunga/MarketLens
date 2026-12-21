@@ -8,7 +8,7 @@ from pydantic import BaseModel
 from typing import List, Optional, Dict, Any
 from datetime import datetime
 from app.core.errors import register_exception_handlers
-from app.routers import  ai_chat_router,notifications_router
+from app.routers import  ai_chat_router, dashboard_router , notifications_router
 
 
 
@@ -21,6 +21,7 @@ app = FastAPI(
 register_exception_handlers(app)
 app.include_router(notifications_router)
 app.include_router(ai_chat_router)
+app.include_router(dashboard_router)
 
 class HealthResponse(BaseModel):
     status: str
