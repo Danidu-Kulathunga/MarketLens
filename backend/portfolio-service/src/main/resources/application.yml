@@ -1,0 +1,19 @@
+server:
+  port: ${PORT:8005}
+
+spring:
+  application:
+    name: portfolio-service
+
+marketlens:
+  auth:
+    stub-enabled: ${AUTH_STUB_ENABLED:false}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: when_authorized
