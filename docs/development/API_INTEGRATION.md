@@ -96,33 +96,13 @@ Member 5 (AI Prediction) does not ingest external APIs or parse CSV files. Inste
 
 See [CONTRACT_MEMBER4_MEMBER5.md](../api/CONTRACT_MEMBER4_MEMBER5.md) for the exact payload contract and code examples.
 
+## 5. Auth Error Codes
 
+These `error.code` values are returned by the Auth service and by any service validating a JWT. Defined in `docs/api/AUTH_CONTRACT.md`.
 
-## AI Chat Error Codes (M4-01)
-
-The following error codes are proposed for the
-Member 4 AI chatbot integration.
-
-| Error code | Proposed HTTP status | Description |
+| Code | HTTP | When |
 |---|---|---|
-| AI_TIMEOUT | 504 | AI provider did not respond within the timeout |
-| AI_MISSING_CONTEXT | 422 | Required financial context is unavailable |
-| AI_PROVIDER_ERROR | 502 | External AI provider failed |
-| AI_RATE_LIMITED | 429 | AI request rate limit exceeded |
-
-### Example AI Error Response
-
-```json
-{
-  "status": "error",
-  "error": {
-    "code": "AI_TIMEOUT",
-    "message": "The AI provider did not respond in time.",
-    "details": []
-  },
-  "meta": {
-    "timestamp": "2026-11-18T10:30:00Z",
-    "version": "v1"
-  }
-}
-```
+| `UNAUTHENTICATED` | 401 | Missing header, malformed or badly signed token, wrong issuer |
+| `TOKEN_EXPIRED` | 401 | Valid token but expired; call `/api/v1/auth/refresh` and retry once |
+| `INVALID_CREDENTIALS` | 401 | Wrong email or password at login |
+| `FORBIDDEN` | 403 | Valid token, but the role or ownership check failed |
