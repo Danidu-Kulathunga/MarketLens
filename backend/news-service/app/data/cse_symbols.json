@@ -1,0 +1,4340 @@
+{
+  "company_count": 271,
+  "companies": [
+    {
+      "base_symbol": "AAF",
+      "primary_symbol": "AAF.N0000",
+      "symbols": [
+        "AAF.N0000"
+      ],
+      "name": "ASIA ASSET FINANCE PLC",
+      "gics_sector_code": "4020",
+      "gics_sector_name": "Diversified Financials",
+      "cse_sector_symbol": "DF",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": null
+    },
+    {
+      "base_symbol": "AAIC",
+      "primary_symbol": "AAIC.N0000",
+      "symbols": [
+        "AAIC.N0000"
+      ],
+      "name": "SOFTLOGIC LIFE INSURANCE PLC",
+      "gics_sector_code": "4030",
+      "gics_sector_name": "Insurance",
+      "cse_sector_symbol": "INS",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Life Insurance"
+    },
+    {
+      "base_symbol": "ABAN",
+      "primary_symbol": "ABAN.N0000",
+      "symbols": [
+        "ABAN.N0000"
+      ],
+      "name": "ABANS ELECTRICALS PLC",
+      "gics_sector_code": "2520",
+      "gics_sector_name": "Consumer Durables & Apparel",
+      "cse_sector_symbol": "CDA",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Manufacturing & Assembling Household Electric & Electronic Appliances & Providing Repairs & Maintenance Services."
+    },
+    {
+      "base_symbol": "ABL",
+      "primary_symbol": "ABL.N0000",
+      "symbols": [
+        "ABL.N0000"
+      ],
+      "name": "AMANA BANK PLC",
+      "gics_sector_code": "4010",
+      "gics_sector_name": "Banks",
+      "cse_sector_symbol": "BNK",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": null
+    },
+    {
+      "base_symbol": "ACL",
+      "primary_symbol": "ACL.N0000",
+      "symbols": [
+        "ACL.N0000"
+      ],
+      "name": "ACL CABLES PLC",
+      "gics_sector_code": "2010",
+      "gics_sector_name": "Capital Goods",
+      "cse_sector_symbol": "CG",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Manufacturing and Marketing of Cables and Conductors."
+    },
+    {
+      "base_symbol": "ACME",
+      "primary_symbol": "ACME.N0000",
+      "symbols": [
+        "ACME.N0000"
+      ],
+      "name": "ACME PRINTING & PACKAGING PLC",
+      "gics_sector_code": "1510",
+      "gics_sector_name": "Materials",
+      "cse_sector_symbol": "MAT",
+      "secondary_sectors": [
+        "3020",
+        "3510"
+      ],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Manufacturer of Flexible Packaging Material(Aluminium Linings and Foils) for Local and Export Markets.The main industrial sectors serviced are Tea,Cigarettes,Confectionery,Milk Power, Pharmaceuticals and Consumer Products."
+    },
+    {
+      "base_symbol": "AEL",
+      "primary_symbol": "AEL.N0000",
+      "symbols": [
+        "AEL.N0000"
+      ],
+      "name": "ACCESS ENGINEERING PLC",
+      "gics_sector_code": "2010",
+      "gics_sector_name": "Capital Goods",
+      "cse_sector_symbol": "CG",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": null
+    },
+    {
+      "base_symbol": "AFS",
+      "primary_symbol": "AFS.N0000",
+      "symbols": [
+        "AFS.N0000"
+      ],
+      "name": "ALPHA FIRE SERVICES PLC",
+      "gics_sector_code": "2010",
+      "gics_sector_name": "Capital Goods",
+      "cse_sector_symbol": "CG",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Alpha Fire Services Ltd is a Fire Protection, Detection Company over 30 years services in the fire industry in Sri Lanka and handles large scale fire protection, detection and suppression systems. The Company is in top tier with CIDA EM1 (ICTAD) status and ISO 9001:2015 certification."
+    },
+    {
+      "base_symbol": "AFSL",
+      "primary_symbol": "AFSL.N0000",
+      "symbols": [
+        "AFSL.N0000"
+      ],
+      "name": "ABANS FINANCE PLC",
+      "gics_sector_code": "4020",
+      "gics_sector_name": "Diversified Financials",
+      "cse_sector_symbol": "DF",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": null
+    },
+    {
+      "base_symbol": "AGAL",
+      "primary_symbol": "AGAL.N0000",
+      "symbols": [
+        "AGAL.N0000"
+      ],
+      "name": "AGALAWATTE  PLANTATIONS  PLC",
+      "gics_sector_code": "3020",
+      "gics_sector_name": "Food, Beverage & Tobacco",
+      "cse_sector_symbol": "FBT",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Cultivation, Production, Processing and Sale of Rubber and Tea, and cultivation of oil palm."
+    },
+    {
+      "base_symbol": "AGPL",
+      "primary_symbol": "AGPL.N0000",
+      "symbols": [
+        "AGPL.N0000"
+      ],
+      "name": "AGARAPATANA PLANTATIONS PLC",
+      "gics_sector_code": "3020",
+      "gics_sector_name": "Food, Beverage & Tobacco",
+      "cse_sector_symbol": "FBT",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Cultivation, Manufacture & Sale of Black Tea"
+    },
+    {
+      "base_symbol": "AGST",
+      "primary_symbol": "AGST.N0000",
+      "symbols": [
+        "AGST.N0000",
+        "AGST.X0000"
+      ],
+      "name": "AGSTAR PLC",
+      "gics_sector_code": "1510",
+      "gics_sector_name": "Materials",
+      "cse_sector_symbol": "MAT",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Business of importing, blending and marketing of fertilizer products, Agro Chemicals, Seeds and Agri Machineries"
+    },
+    {
+      "base_symbol": "AHPL",
+      "primary_symbol": "AHPL.N0000",
+      "symbols": [
+        "AHPL.N0000"
+      ],
+      "name": "ASIAN HOTELS AND PROPERTIES PLC",
+      "gics_sector_code": "2530",
+      "gics_sector_name": "Consumer Services",
+      "cse_sector_symbol": "CS",
+      "secondary_sectors": [
+        "6020"
+      ],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "The Principle Activities are Hoteliering & Property Development."
+    },
+    {
+      "base_symbol": "AHUN",
+      "primary_symbol": "AHUN.N0000",
+      "symbols": [
+        "AHUN.N0000"
+      ],
+      "name": "AITKEN SPENCE HOTEL HOLDINGS PLC",
+      "gics_sector_code": "2530",
+      "gics_sector_name": "Consumer Services",
+      "cse_sector_symbol": "CS",
+      "secondary_sectors": [
+        "3020"
+      ],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "The holding company of the group`s hotel interest in Neptune, Heritance Kandalama.The Tea Factory and resorts in the Maldives."
+    },
+    {
+      "base_symbol": "AINS",
+      "primary_symbol": "AINS.N0000",
+      "symbols": [
+        "AINS.N0000"
+      ],
+      "name": "ARPICO INSURANCE PLC",
+      "gics_sector_code": "4030",
+      "gics_sector_name": "Insurance",
+      "cse_sector_symbol": "INS",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": null
+    },
+    {
+      "base_symbol": "ALLI",
+      "primary_symbol": "ALLI.N0000",
+      "symbols": [
+        "ALLI.N0000"
+      ],
+      "name": "ALLIANCE FINANCE COMPANY PLC",
+      "gics_sector_code": "4020",
+      "gics_sector_name": "Diversified Financials",
+      "cse_sector_symbol": "DF",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Credit Agency approved under the Mortgage Act(cap 89) & The Trust Receipts Ordinance (Cap.86),Approved & Registered under The Control of Finance Companies Act No 78 of 1988."
+    },
+    {
+      "base_symbol": "ALUM",
+      "primary_symbol": "ALUM.N0000",
+      "symbols": [
+        "ALUM.N0000"
+      ],
+      "name": "ALUMEX PLC",
+      "gics_sector_code": "1510",
+      "gics_sector_name": "Materials",
+      "cse_sector_symbol": "MAT",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": null
+    },
+    {
+      "base_symbol": "AMSL",
+      "primary_symbol": "AMSL.N0000",
+      "symbols": [
+        "AMSL.N0000"
+      ],
+      "name": "ASIRI SURGICAL HOSPITAL PLC",
+      "gics_sector_code": "3510",
+      "gics_sector_name": "Health Care Equipment & Services",
+      "cse_sector_symbol": "HES",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Providing Medical Services."
+    },
+    {
+      "base_symbol": "APLA",
+      "primary_symbol": "APLA.N0000",
+      "symbols": [
+        "APLA.N0000"
+      ],
+      "name": "ACL PLASTICS PLC",
+      "gics_sector_code": "1510",
+      "gics_sector_name": "Materials",
+      "cse_sector_symbol": "MAT",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Manufacturing of Cable grade PVC Compound."
+    },
+    {
+      "base_symbol": "ASCO",
+      "primary_symbol": "ASCO.N0000",
+      "symbols": [
+        "ASCO.N0000"
+      ],
+      "name": "LANKA REALTY INVESTMENTS PLC",
+      "gics_sector_code": "6020",
+      "gics_sector_name": "Real Estate Management & Development",
+      "cse_sector_symbol": "RE",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "An Investment Holding Company with the view of investing in profitable ventures"
+    },
+    {
+      "base_symbol": "ASHO",
+      "primary_symbol": "ASHO.N0000",
+      "symbols": [
+        "ASHO.N0000"
+      ],
+      "name": "LANKA ASHOK LEYLAND PLC",
+      "gics_sector_code": "2010",
+      "gics_sector_name": "Capital Goods",
+      "cse_sector_symbol": "CG",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Marketing Fully built vehicles, spare parts and accessories, the company also carries out repairs and reconditioning of commercial vehicles."
+    },
+    {
+      "base_symbol": "ASIR",
+      "primary_symbol": "ASIR.N0000",
+      "symbols": [
+        "ASIR.N0000"
+      ],
+      "name": "ASIRI HOSPITAL HOLDINGS PLC",
+      "gics_sector_code": "3510",
+      "gics_sector_name": "Health Care Equipment & Services",
+      "cse_sector_symbol": "HES",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Owners & operaters of \"Asiri Hospital\"."
+    },
+    {
+      "base_symbol": "ASIY",
+      "primary_symbol": "ASIY.N0000",
+      "symbols": [
+        "ASIY.N0000"
+      ],
+      "name": "ASIA SIYAKA COMMODITIES LIMITED",
+      "gics_sector_code": "4020",
+      "gics_sector_name": "Diversified Financials",
+      "cse_sector_symbol": "DF",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": null
+    },
+    {
+      "base_symbol": "ASPH",
+      "primary_symbol": "ASPH.N0000",
+      "symbols": [
+        "ASPH.N0000"
+      ],
+      "name": "INDUSTRIAL ASPHALTS (CEYLON) PLC",
+      "gics_sector_code": "1510",
+      "gics_sector_name": "Materials",
+      "cse_sector_symbol": "MAT",
+      "secondary_sectors": [
+        "1010"
+      ],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Investment Holding Company with interest in various ventures and investments included but not limited to the Bitumen space."
+    },
+    {
+      "base_symbol": "ATL",
+      "primary_symbol": "ATL.N0000",
+      "symbols": [
+        "ATL.N0000"
+      ],
+      "name": "AMANA TAKAFUL PLC",
+      "gics_sector_code": "4030",
+      "gics_sector_name": "Insurance",
+      "cse_sector_symbol": "INS",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Company consists of family and general takaful (Insurance) Business."
+    },
+    {
+      "base_symbol": "ATLL",
+      "primary_symbol": "ATLL.N0000",
+      "symbols": [
+        "ATLL.N0000"
+      ],
+      "name": "AMANA TAKAFUL LIFE PLC",
+      "gics_sector_code": "4030",
+      "gics_sector_name": "Insurance",
+      "cse_sector_symbol": "INS",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": null
+    },
+    {
+      "base_symbol": "AUTO",
+      "primary_symbol": "AUTO.N0000",
+      "symbols": [
+        "AUTO.N0000"
+      ],
+      "name": "THE AUTODROME PLC",
+      "gics_sector_code": "2550",
+      "gics_sector_name": "Retailing",
+      "cse_sector_symbol": "RET",
+      "secondary_sectors": [
+        "2530"
+      ],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Sole Distributors for Bridgestone Tyres, Tubes & Flaps. Office Space for Rent. Investments. Website Development, E-commerce Solutions and Development. Travel and Tourism (Subsidiary: Tourama (Pvt) Ltd.)"
+    },
+    {
+      "base_symbol": "BALA",
+      "primary_symbol": "BALA.N0000",
+      "symbols": [
+        "BALA.N0000"
+      ],
+      "name": "BALANGODA  PLANTATIONS  PLC",
+      "gics_sector_code": "3020",
+      "gics_sector_name": "Food, Beverage & Tobacco",
+      "cse_sector_symbol": "FBT",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Cultivation & Processing & Sale of Tea and Rubber."
+    },
+    {
+      "base_symbol": "BERU",
+      "primary_symbol": "BERU.N0000",
+      "symbols": [
+        "BERU.N0000"
+      ],
+      "name": "BERUWALA RESORTS PLC",
+      "gics_sector_code": "2530",
+      "gics_sector_name": "Consumer Services",
+      "cse_sector_symbol": "CS",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": null
+    },
+    {
+      "base_symbol": "BFL",
+      "primary_symbol": "BFL.N0000",
+      "symbols": [
+        "BFL.N0000"
+      ],
+      "name": "BAIRAHA FARMS PLC",
+      "gics_sector_code": "3020",
+      "gics_sector_name": "Food, Beverage & Tobacco",
+      "cse_sector_symbol": "FBT",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Intergrated Poultry Farming"
+    },
+    {
+      "base_symbol": "BFN",
+      "primary_symbol": "BFN.N0000",
+      "symbols": [
+        "BFN.N0000"
+      ],
+      "name": "JANASHAKTHI FINANCE PLC",
+      "gics_sector_code": "4020",
+      "gics_sector_name": "Diversified Financials",
+      "cse_sector_symbol": "DF",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": null
+    },
+    {
+      "base_symbol": "BIL",
+      "primary_symbol": "BIL.N0000",
+      "symbols": [
+        "BIL.N0000"
+      ],
+      "name": "BROWNS INVESTMENTS PLC",
+      "gics_sector_code": "3020",
+      "gics_sector_name": "Food, Beverage & Tobacco",
+      "cse_sector_symbol": "FBT",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": null
+    },
+    {
+      "base_symbol": "BOGA",
+      "primary_symbol": "BOGA.N0000",
+      "symbols": [
+        "BOGA.N0000"
+      ],
+      "name": "BOGALA GRAPHITE LANKA PLC",
+      "gics_sector_code": "1510",
+      "gics_sector_name": "Materials",
+      "cse_sector_symbol": "MAT",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Mining, Separation, Refining, Treating, Processing, Preparation and Sale of Graphite."
+    },
+    {
+      "base_symbol": "BOPL",
+      "primary_symbol": "BOPL.N0000",
+      "symbols": [
+        "BOPL.N0000"
+      ],
+      "name": "BOGAWANTALAWA TEA ESTATES PLC",
+      "gics_sector_code": "3020",
+      "gics_sector_name": "Food, Beverage & Tobacco",
+      "cse_sector_symbol": "FBT",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Cultivation and processing of traditional Agricultural Produce, Tea, Rubber and Coconut. Group is engaged in Marketing of tea in bulk."
+    },
+    {
+      "base_symbol": "BPPL",
+      "primary_symbol": "BPPL.N0000",
+      "symbols": [
+        "BPPL.N0000"
+      ],
+      "name": "B P P L HOLDINGS PLC",
+      "gics_sector_code": "3030",
+      "gics_sector_name": "Household & Personal Products",
+      "cse_sector_symbol": "HPP",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Manufacturer and exporter of cleaning tools such as brooms, brushes and mops."
+    },
+    {
+      "base_symbol": "BREW",
+      "primary_symbol": "BREW.N0000",
+      "symbols": [
+        "BREW.N0000"
+      ],
+      "name": "CEYLON BEVERAGE HOLDINGS PLC",
+      "gics_sector_code": "3020",
+      "gics_sector_name": "Food, Beverage & Tobacco",
+      "cse_sector_symbol": "FBT",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Brewing of high quality beers for the Local & export market"
+    },
+    {
+      "base_symbol": "BRR",
+      "primary_symbol": "BRR.N0000",
+      "symbols": [
+        "BRR.N0000"
+      ],
+      "name": "BANSEI ROYAL RESORTS HIKKADUWA PLC",
+      "gics_sector_code": "2530",
+      "gics_sector_name": "Consumer Services",
+      "cse_sector_symbol": "CS",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": null
+    },
+    {
+      "base_symbol": "BRWN",
+      "primary_symbol": "BRWN.N0000",
+      "symbols": [
+        "BRWN.N0000"
+      ],
+      "name": "BROWN & COMPANY PLC",
+      "gics_sector_code": "2010",
+      "gics_sector_name": "Capital Goods",
+      "cse_sector_symbol": "CG",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Diversified Conglomerate, engaged in several Business activates ranging from Manufacturing Trading and service to distribution. Suppliers of Farm Machinery and Equipment, Distributors of automotive Batteries, Importers and Distributors of Hardware,Office Equipment and Veterinary Products."
+    },
+    {
+      "base_symbol": "BUKI",
+      "primary_symbol": "BUKI.N0000",
+      "symbols": [
+        "BUKI.N0000"
+      ],
+      "name": "BUKIT DARAH PLC",
+      "gics_sector_code": "3020",
+      "gics_sector_name": "Food, Beverage & Tobacco",
+      "cse_sector_symbol": "FBT",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Company are investing in oil palm plantations and in diversified holding Companies."
+    },
+    {
+      "base_symbol": "CABO",
+      "primary_symbol": "CABO.N0000",
+      "symbols": [
+        "CABO.N0000"
+      ],
+      "name": "CARGO BOAT DEVELOPMENT COMPANY PLC",
+      "gics_sector_code": "6020",
+      "gics_sector_name": "Real Estate Management & Development",
+      "cse_sector_symbol": "RE",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Property Development"
+    },
+    {
+      "base_symbol": "CALF",
+      "primary_symbol": "CALF.N0000",
+      "symbols": [
+        "CALF.N0000"
+      ],
+      "name": "DIALOG FINANCE PLC",
+      "gics_sector_code": "4020",
+      "gics_sector_name": "Diversified Financials",
+      "cse_sector_symbol": "DF",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": null
+    },
+    {
+      "base_symbol": "CALH",
+      "primary_symbol": "CALH.N0000",
+      "symbols": [
+        "CALH.N0000"
+      ],
+      "name": "CAPITAL ALLIANCE HOLDINGS PLC",
+      "gics_sector_code": "4020",
+      "gics_sector_name": "Diversified Financials",
+      "cse_sector_symbol": "DF",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "CALH delivers comprehensive capital market solutions, including debt and equity services, across frontier markets."
+    },
+    {
+      "base_symbol": "CALT",
+      "primary_symbol": "CALT.N0000",
+      "symbols": [
+        "CALT.N0000"
+      ],
+      "name": "CAPITAL ALLIANCE PLC",
+      "gics_sector_code": "4020",
+      "gics_sector_name": "Diversified Financials",
+      "cse_sector_symbol": "DF",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": null
+    },
+    {
+      "base_symbol": "CARE",
+      "primary_symbol": "CARE.N0000",
+      "symbols": [
+        "CARE.N0000"
+      ],
+      "name": "PRINTCARE PLC",
+      "gics_sector_code": "2020",
+      "gics_sector_name": "Commercial & Professional Services",
+      "cse_sector_symbol": "CPS",
+      "secondary_sectors": [
+        "3020"
+      ],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Printing tea bag tags, envelops, sachets and different types of cartons from paper, paper board & corrugated fluting."
+    },
+    {
+      "base_symbol": "CARG",
+      "primary_symbol": "CARG.N0000",
+      "symbols": [
+        "CARG.N0000"
+      ],
+      "name": "CARGILLS (CEYLON) PLC",
+      "gics_sector_code": "3010",
+      "gics_sector_name": "Food & Staples Retailing",
+      "cse_sector_symbol": "FSR",
+      "secondary_sectors": [
+        "2530",
+        "4010"
+      ],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Food manufacturing, marketing, and distribution, supermarkets, restaurants, and banking services."
+    },
+    {
+      "base_symbol": "CARS",
+      "primary_symbol": "CARS.N0000",
+      "symbols": [
+        "CARS.N0000"
+      ],
+      "name": "CARSON CUMBERBATCH PLC",
+      "gics_sector_code": "3020",
+      "gics_sector_name": "Food, Beverage & Tobacco",
+      "cse_sector_symbol": "FBT",
+      "secondary_sectors": [
+        "2030",
+        "2530",
+        "4020",
+        "4030"
+      ],
+      "operating_segments": [
+        "Plantations, Oils & Fats",
+        "Beverage",
+        "Estate Management & Tea Exports",
+        "Shipping & Airline Travel",
+        "Insurance & Financial Services",
+        "Hotel Operations"
+      ],
+      "macro_sensitivities": [
+        "global palm oil, edible oil & tea commodity prices",
+        "USD & regional foreign currency exchange rates",
+        "domestic & regional beverage demand",
+        "excise duties & regulatory taxation",
+        "Sri Lanka tourist arrivals & hospitality demand"
+      ],
+      "business_summary": "Carson Cumberbatch PLC is a Sri Lankan listed group operating across the Food, Beverage & Tobacco sector with core group operations spanning plantations, oils and fats, and beverages. Through its subsidiaries, including Goodhope Asia Holdings, Ceylon Beverage Holdings, and Lion Brewery (Ceylon), the group manages palm oil plantations, edible oils and fats processing, brewing, and beverage retail and brand operations, alongside historical activities in estate management, tea exports, shipping, insurance, financial and corporate services, airline travel agency services, importing, and hotel operations."
+    },
+    {
+      "base_symbol": "CBNK",
+      "primary_symbol": "CBNK.N0000",
+      "symbols": [
+        "CBNK.N0000"
+      ],
+      "name": "CARGILLS BANK PLC",
+      "gics_sector_code": "4010",
+      "gics_sector_name": "Banks",
+      "cse_sector_symbol": "BNK",
+      "secondary_sectors": [
+        "3010"
+      ],
+      "operating_segments": [
+        "Retail Banking",
+        "Corporate Banking",
+        "SME Banking",
+        "Cards & Digital Channels",
+        "Treasury Operations",
+        "Agriculture & Supermarket Banking",
+        "Business Revival Initiatives"
+      ],
+      "macro_sensitivities": [
+        "Sri Lanka interest rates & CBSL monetary policy",
+        "domestic credit demand & loan asset quality",
+        "Sri Lanka inflation & retail consumer spending",
+        "agricultural sector performance",
+        "government bond yields & LKR exchange rate"
+      ],
+      "business_summary": "Cargills Bank PLC is a licensed commercial bank in Sri Lanka headquartered in Colombo and backed by the Cargills Group, a retail and FMCG conglomerate. Leveraging a nationwide branch and ATM network alongside the Cargills Group value chain, the bank provides retail banking, corporate and SME banking, cards, treasury operations, digital channels, agricultural financing, supermarket banking, and business revival initiatives."
+    },
+    {
+      "base_symbol": "CCS",
+      "primary_symbol": "CCS.N0000",
+      "symbols": [
+        "CCS.N0000"
+      ],
+      "name": "CEYLON COLD STORES PLC",
+      "gics_sector_code": "3020",
+      "gics_sector_name": "Food, Beverage & Tobacco",
+      "cse_sector_symbol": "FBT",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Manufacturing & Marketing of Carbonated Soft Drinks, Ice Cream and Processed Meats."
+    },
+    {
+      "base_symbol": "CDB",
+      "primary_symbol": "CDB.N0000",
+      "symbols": [
+        "CDB.N0000",
+        "CDB.X0000"
+      ],
+      "name": "CITIZENS DEVELOPMENT BUSINESS FINANCE PLC",
+      "gics_sector_code": "4020",
+      "gics_sector_name": "Diversified Financials",
+      "cse_sector_symbol": "DF",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": null
+    },
+    {
+      "base_symbol": "CERA",
+      "primary_symbol": "CERA.N0000",
+      "symbols": [
+        "CERA.N0000"
+      ],
+      "name": "LANKA CERAMIC PLC",
+      "gics_sector_code": "2010",
+      "gics_sector_name": "Capital Goods",
+      "cse_sector_symbol": "CG",
+      "secondary_sectors": [
+        "2530"
+      ],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Manufacture of Tableware, Sanitary ware, Hotel and Ornamental ware and low- tension insulators for export and local markets. Retail trading in Ceramic and allied products."
+    },
+    {
+      "base_symbol": "CFI",
+      "primary_symbol": "CFI.N0000",
+      "symbols": [
+        "CFI.N0000"
+      ],
+      "name": "COLOMBO FORT INVESTMENTS PLC",
+      "gics_sector_code": "4020",
+      "gics_sector_name": "Diversified Financials",
+      "cse_sector_symbol": "DF",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Investment in Stock market and in other types of securities."
+    },
+    {
+      "base_symbol": "CFIN",
+      "primary_symbol": "CFIN.N0000",
+      "symbols": [
+        "CFIN.N0000"
+      ],
+      "name": "CENTRAL FINANCE COMPANY PLC",
+      "gics_sector_code": "4020",
+      "gics_sector_name": "Diversified Financials",
+      "cse_sector_symbol": "DF",
+      "secondary_sectors": [
+        "4030",
+        "6020"
+      ],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Finance Leasing, Hire & Lease Purchase Financing, Share Trading & Portfolio Management, Real Estate Development & Housing, Insurance Broking, Consumer Credit & Deposit Mobilisatince Broking."
+    },
+    {
+      "base_symbol": "CFLB",
+      "primary_symbol": "CFLB.N0000",
+      "symbols": [
+        "CFLB.N0000"
+      ],
+      "name": "THE COLOMBO FORT LAND AND BUILDING PLC",
+      "gics_sector_code": "2010",
+      "gics_sector_name": "Capital Goods",
+      "cse_sector_symbol": "CG",
+      "secondary_sectors": [
+        "6020"
+      ],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Real Estate & Investing Holding."
+    },
+    {
+      "base_symbol": "CFVF",
+      "primary_symbol": "CFVF.N0000",
+      "symbols": [
+        "CFVF.N0000"
+      ],
+      "name": "FIRST CAPITAL HOLDINGS PLC",
+      "gics_sector_code": "4020",
+      "gics_sector_name": "Diversified Financials",
+      "cse_sector_symbol": "DF",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Company which remains unchanged, are making investments in businesses, Financial instruments and public equity."
+    },
+    {
+      "base_symbol": "CHL",
+      "primary_symbol": "CHL.N0000",
+      "symbols": [
+        "CHL.N0000",
+        "CHL.X0000"
+      ],
+      "name": "CEYLON HOSPITALS PLC",
+      "gics_sector_code": "3510",
+      "gics_sector_name": "Health Care Equipment & Services",
+      "cse_sector_symbol": "HES",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Provision of health care to the nation"
+    },
+    {
+      "base_symbol": "CHMX",
+      "primary_symbol": "CHMX.N0000",
+      "symbols": [
+        "CHMX.N0000"
+      ],
+      "name": "CHEMANEX PLC",
+      "gics_sector_code": "1510",
+      "gics_sector_name": "Materials",
+      "cse_sector_symbol": "MAT",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Manufacturing & Marketing of Textile Auxiliaries, Pigments, Emulsions, Polythene and Agro Based Products, Importers of Chemicals, Consignment Sales Agents."
+    },
+    {
+      "base_symbol": "CHOT",
+      "primary_symbol": "CHOT.N0000",
+      "symbols": [
+        "CHOT.N0000"
+      ],
+      "name": "CEYLON HOTELS CORPORATION PLC",
+      "gics_sector_code": "2530",
+      "gics_sector_name": "Consumer Services",
+      "cse_sector_symbol": "CS",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Hoteliering"
+    },
+    {
+      "base_symbol": "CIC",
+      "primary_symbol": "CIC.N0000",
+      "symbols": [
+        "CIC.N0000",
+        "CIC.X0000"
+      ],
+      "name": "C I C HOLDINGS PLC",
+      "gics_sector_code": "1510",
+      "gics_sector_name": "Materials",
+      "cse_sector_symbol": "MAT",
+      "secondary_sectors": [
+        "3010",
+        "3020",
+        "3510"
+      ],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Merchandising and manufacturing in the areas of crop protection solutions, fertilizer, seeds, agri machineries, dairy, retail chain, rice, feeds, livestock, pharmaceuticals, homecare, consumer, stationery, ayurvedic pharmaceuticals, herbal cosmetics, packaging, industrial chemicals, woven gloves, paints."
+    },
+    {
+      "base_symbol": "CIND",
+      "primary_symbol": "CIND.N0000",
+      "symbols": [
+        "CIND.N0000"
+      ],
+      "name": "CENTRAL INDUSTRIES PLC",
+      "gics_sector_code": "2010",
+      "gics_sector_name": "Capital Goods",
+      "cse_sector_symbol": "CG",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Manufacture & distribution of PVC Pipes & Fittings under the brands of National"
+    },
+    {
+      "base_symbol": "CINS",
+      "primary_symbol": "CINS.N0000",
+      "symbols": [
+        "CINS.N0000",
+        "CINS.X0000"
+      ],
+      "name": "CEYLINCO HOLDINGS PLC",
+      "gics_sector_code": "4030",
+      "gics_sector_name": "Insurance",
+      "cse_sector_symbol": "INS",
+      "secondary_sectors": [
+        "3510"
+      ],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Businesses in Life, Non-Life Insurance Sectors, Education, Power & Energy, Healthcare."
+    },
+    {
+      "base_symbol": "CINV",
+      "primary_symbol": "CINV.N0000",
+      "symbols": [
+        "CINV.N0000"
+      ],
+      "name": "CEYLON INVESTMENT PLC",
+      "gics_sector_code": "4020",
+      "gics_sector_name": "Diversified Financials",
+      "cse_sector_symbol": "DF",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Holding and Managing of an Investment portfolio"
+    },
+    {
+      "base_symbol": "CIT",
+      "primary_symbol": "CIT.N0000",
+      "symbols": [
+        "CIT.N0000"
+      ],
+      "name": "COLOMBO INVESTMENT TRUST PLC",
+      "gics_sector_code": "4020",
+      "gics_sector_name": "Diversified Financials",
+      "cse_sector_symbol": "DF",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Investment Trust"
+    },
+    {
+      "base_symbol": "CITH",
+      "primary_symbol": "CITH.N0000",
+      "symbols": [
+        "CITH.N0000"
+      ],
+      "name": "HIKKADUWA BEACH RESORT PLC",
+      "gics_sector_code": "2530",
+      "gics_sector_name": "Consumer Services",
+      "cse_sector_symbol": "CS",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": null
+    },
+    {
+      "base_symbol": "CITW",
+      "primary_symbol": "CITW.N0000",
+      "symbols": [
+        "CITW.N0000"
+      ],
+      "name": "WASKADUWA BEACH RESORT PLC",
+      "gics_sector_code": "2530",
+      "gics_sector_name": "Consumer Services",
+      "cse_sector_symbol": "CS",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": null
+    },
+    {
+      "base_symbol": "CLND",
+      "primary_symbol": "CLND.N0000",
+      "symbols": [
+        "CLND.N0000"
+      ],
+      "name": "COLOMBO LAND AND DEVELOPMENT COMPANY PLC",
+      "gics_sector_code": "6020",
+      "gics_sector_name": "Real Estate Management & Development",
+      "cse_sector_symbol": "RE",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Property Development."
+    },
+    {
+      "base_symbol": "COCO",
+      "primary_symbol": "COCO.N0000",
+      "symbols": [
+        "COCO.N0000",
+        "COCO.X0000"
+      ],
+      "name": "RENUKA FOODS PLC",
+      "gics_sector_code": "3020",
+      "gics_sector_name": "Food, Beverage & Tobacco",
+      "cse_sector_symbol": "FBT",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Holding company of Food and Beverage businesses consisting of Agri Food Exports, Organic Plantations, Consumer Brands and Dairy."
+    },
+    {
+      "base_symbol": "COCR",
+      "primary_symbol": "COCR.N0000",
+      "symbols": [
+        "COCR.N0000"
+      ],
+      "name": "COMMERCIAL CREDIT AND FINANCE PLC",
+      "gics_sector_code": "4020",
+      "gics_sector_name": "Diversified Financials",
+      "cse_sector_symbol": "DF",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": null
+    },
+    {
+      "base_symbol": "COLO",
+      "primary_symbol": "COLO.N0000",
+      "symbols": [
+        "COLO.N0000"
+      ],
+      "name": "C M HOLDINGS PLC",
+      "gics_sector_code": "2550",
+      "gics_sector_name": "Retailing",
+      "cse_sector_symbol": "RET",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Automobile Engineers,Importers and Retailers of Vehicles, Motor spares & accessories."
+    },
+    {
+      "base_symbol": "COMB",
+      "primary_symbol": "COMB.N0000",
+      "symbols": [
+        "COMB.N0000",
+        "COMB.X0000"
+      ],
+      "name": "COMMERCIAL BANK OF CEYLON PLC",
+      "gics_sector_code": "4010",
+      "gics_sector_name": "Banks",
+      "cse_sector_symbol": "BNK",
+      "secondary_sectors": [],
+      "operating_segments": [
+        "Commercial Banking"
+      ],
+      "macro_sensitivities": [
+        "Sri Lanka interest rates & CBSL monetary policy",
+        "domestic credit demand & asset quality",
+        "government securities & bond yields",
+        "LKR exchange rate & foreign currency liquidity",
+        "banking sector regulatory capital & compliance requirements"
+      ],
+      "business_summary": "Commercial Bank of Ceylon PLC is a Sri Lankan commercial bank operating within the Banks sector and regulated under Central Bank of Sri Lanka (CBSL) oversight. Its core operations center on commercial banking services and financial intermediation for customers and stakeholders across its banking platform."
+    },
+    {
+      "base_symbol": "COMD",
+      "primary_symbol": "COMD.N0000",
+      "symbols": [
+        "COMD.N0000"
+      ],
+      "name": "COMMERCIAL DEVELOPMENT COMPANY PLC",
+      "gics_sector_code": "6020",
+      "gics_sector_name": "Real Estate Management & Development",
+      "cse_sector_symbol": "RE",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Property Developers & Related Activities"
+    },
+    {
+      "base_symbol": "CONN",
+      "primary_symbol": "CONN.N0000",
+      "symbols": [
+        "CONN.N0000"
+      ],
+      "name": "HAYLEYS LEISURE PLC",
+      "gics_sector_code": "2530",
+      "gics_sector_name": "Consumer Services",
+      "cse_sector_symbol": "CS",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Business of Hotelier"
+    },
+    {
+      "base_symbol": "COOP",
+      "primary_symbol": "COOP.N0000",
+      "symbols": [
+        "COOP.N0000"
+      ],
+      "name": "Co-operative Insurance Company PLC",
+      "gics_sector_code": "4030",
+      "gics_sector_name": "Insurance",
+      "cse_sector_symbol": "INS",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": null
+    },
+    {
+      "base_symbol": "CPRT",
+      "primary_symbol": "CPRT.N0000",
+      "symbols": [
+        "CPRT.N0000"
+      ],
+      "name": "KERNER HAUS GLOBAL SOLUTIONS PLC",
+      "gics_sector_code": "6020",
+      "gics_sector_name": "Real Estate Management & Development",
+      "cse_sector_symbol": "RE",
+      "secondary_sectors": [
+        "4020"
+      ],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Development, leasing and management of commercial real estate integrated with business support services."
+    },
+    {
+      "base_symbol": "CRL",
+      "primary_symbol": "CRL.N0000",
+      "symbols": [
+        "CRL.N0000"
+      ],
+      "name": "SOFTLOGIC FINANCE PLC",
+      "gics_sector_code": "4020",
+      "gics_sector_name": "Diversified Financials",
+      "cse_sector_symbol": "DF",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "The main line of business is providing Finance Lease, Hire Purchase, Operating Lease facilities, Fixed Deposits, Saving Accounts, Business Loans, Gold Loan Services, Group Personal loans and Margin Trading. Manned by a team of professional staff with vast experience in Marketing, finance and Legal, Softlogic Finance PLC is geared to provide the highest quality service to its clientele."
+    },
+    {
+      "base_symbol": "CSD",
+      "primary_symbol": "CSD.N0000",
+      "symbols": [
+        "CSD.N0000"
+      ],
+      "name": "SEYLAN DEVELOPMENTS PLC",
+      "gics_sector_code": "6020",
+      "gics_sector_name": "Real Estate Management & Development",
+      "cse_sector_symbol": "RE",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Administration & Maintenance of the property"
+    },
+    {
+      "base_symbol": "CSLK",
+      "primary_symbol": "CSLK.N0000",
+      "symbols": [
+        "CSLK.N0000"
+      ],
+      "name": "CABLE SOLUTIONS PLC",
+      "gics_sector_code": "2010",
+      "gics_sector_name": "Capital Goods",
+      "cse_sector_symbol": "CG",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Cable Solutions operates in the cable manufacturing industry, exporting to 13 countries and contributing to 94% of its total revenue. Cable Solutions offers a range of engineering solutions in the form of standard cables, customized cables, cable harnesses and connectors. Their market reach spans across major economies including USA, Spain, India, Sweden & Austria."
+    },
+    {
+      "base_symbol": "CTBL",
+      "primary_symbol": "CTBL.N0000",
+      "symbols": [
+        "CTBL.N0000"
+      ],
+      "name": "CEYLON TEA BROKERS PLC",
+      "gics_sector_code": "2550",
+      "gics_sector_name": "Retailing",
+      "cse_sector_symbol": "RET",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": null
+    },
+    {
+      "base_symbol": "CTC",
+      "primary_symbol": "CTC.N0000",
+      "symbols": [
+        "CTC.N0000"
+      ],
+      "name": "CEYLON TOBACCO COMPANY PLC",
+      "gics_sector_code": "3020",
+      "gics_sector_name": "Food, Beverage & Tobacco",
+      "cse_sector_symbol": "FBT",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Manufature and Marketing of Cigarettes and Smoking tobacco.Production and export of Cigarettes."
+    },
+    {
+      "base_symbol": "CTEA",
+      "primary_symbol": "CTEA.N0000",
+      "symbols": [
+        "CTEA.N0000"
+      ],
+      "name": "DILMAH CEYLON TEA COMPANY PLC",
+      "gics_sector_code": "3020",
+      "gics_sector_name": "Food, Beverage & Tobacco",
+      "cse_sector_symbol": "FBT",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Manufacture, Export & Market of Tea Bags and Packets under the brand name Dilmah."
+    },
+    {
+      "base_symbol": "CTHR",
+      "primary_symbol": "CTHR.N0000",
+      "symbols": [
+        "CTHR.N0000"
+      ],
+      "name": "C T HOLDINGS PLC",
+      "gics_sector_code": "3010",
+      "gics_sector_name": "Food & Staples Retailing",
+      "cse_sector_symbol": "FSR",
+      "secondary_sectors": [
+        "2530",
+        "6020"
+      ],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "A leading investment holding company with diversified business interests spanning modern retail, FMCG, restaurants, real estate development, cinema and financial services."
+    },
+    {
+      "base_symbol": "CTLD",
+      "primary_symbol": "CTLD.N0000",
+      "symbols": [
+        "CTLD.N0000"
+      ],
+      "name": "C T LAND DEVELOPMENT PLC",
+      "gics_sector_code": "6020",
+      "gics_sector_name": "Real Estate Management & Development",
+      "cse_sector_symbol": "RE",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Property Development and Letting of Commercial Property."
+    },
+    {
+      "base_symbol": "CWL",
+      "primary_symbol": "CWL.N0000",
+      "symbols": [
+        "CWL.N0000"
+      ],
+      "name": "CHRISSWORLD PLC",
+      "gics_sector_code": "2030",
+      "gics_sector_name": "Transportation",
+      "cse_sector_symbol": "TRP",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Provision of Third Party Logistics (3PL) services specialized in Warehousing, Inventory Management, Distribution and Transportation, Value-Added Services."
+    },
+    {
+      "base_symbol": "CWM",
+      "primary_symbol": "CWM.N0000",
+      "symbols": [
+        "CWM.N0000"
+      ],
+      "name": "C. W. MACKIE PLC",
+      "gics_sector_code": "2550",
+      "gics_sector_name": "Retailing",
+      "cse_sector_symbol": "RET",
+      "secondary_sectors": [
+        "3020"
+      ],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Export of crepe, Plantation sole crepe & industrial crepe rubber, desiccated coconut & Spices, Import & resale of light industrial products."
+    },
+    {
+      "base_symbol": "DFCC",
+      "primary_symbol": "DFCC.N0000",
+      "symbols": [
+        "DFCC.N0000"
+      ],
+      "name": "DFCC BANK PLC",
+      "gics_sector_code": "4010",
+      "gics_sector_name": "Banks",
+      "cse_sector_symbol": "BNK",
+      "secondary_sectors": [
+        "4020"
+      ],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "The principal activities of DFCC Bank include the business of development financing and investment banking services."
+    },
+    {
+      "base_symbol": "DIAL",
+      "primary_symbol": "DIAL.N0000",
+      "symbols": [
+        "DIAL.N0000"
+      ],
+      "name": "DIALOG AXIATA PLC",
+      "gics_sector_code": "5010",
+      "gics_sector_name": "Telecommunication Services",
+      "cse_sector_symbol": "TEL",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Provision of mobile telephony services, internet services and external gateway operations."
+    },
+    {
+      "base_symbol": "DIMO",
+      "primary_symbol": "DIMO.N0000",
+      "symbols": [
+        "DIMO.N0000"
+      ],
+      "name": "DIESEL & MOTOR ENGINEERING PLC",
+      "gics_sector_code": "2550",
+      "gics_sector_name": "Retailing",
+      "cse_sector_symbol": "RET",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Automative engineers, General merchants, Importers & Manufacturers."
+    },
+    {
+      "base_symbol": "DIPD",
+      "primary_symbol": "DIPD.N0000",
+      "symbols": [
+        "DIPD.N0000"
+      ],
+      "name": "DIPPED PRODUCTS PLC",
+      "gics_sector_code": "1510",
+      "gics_sector_name": "Materials",
+      "cse_sector_symbol": "MAT",
+      "secondary_sectors": [
+        "3020"
+      ],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Manufacturer of Latex Industrial & Household Gloves,Latex thread and Plantation Management."
+    },
+    {
+      "base_symbol": "DIST",
+      "primary_symbol": "DIST.N0000",
+      "symbols": [
+        "DIST.N0000"
+      ],
+      "name": "DISTILLERIES COMPANY OF SRI LANKA PLC",
+      "gics_sector_code": "3020",
+      "gics_sector_name": "Food, Beverage & Tobacco",
+      "cse_sector_symbol": "FBT",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Distilling, Manufacturing, Importing and Marketing of Arrack and other types of liquor products."
+    },
+    {
+      "base_symbol": "DOCK",
+      "primary_symbol": "DOCK.N0000",
+      "symbols": [
+        "DOCK.N0000"
+      ],
+      "name": "COLOMBO DOCKYARD PLC",
+      "gics_sector_code": "2010",
+      "gics_sector_name": "Capital Goods",
+      "cse_sector_symbol": "CG",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Ship repairs,Ship building and heavy engineering work for the internaional market as well as for the domestic market."
+    },
+    {
+      "base_symbol": "DPL",
+      "primary_symbol": "DPL.N0000",
+      "symbols": [
+        "DPL.N0000"
+      ],
+      "name": "DANKOTUWA PORCELAIN PLC",
+      "gics_sector_code": "2520",
+      "gics_sector_name": "Consumer Durables & Apparel",
+      "cse_sector_symbol": "CDA",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Manufacturing and Marketing of Porcelain Tableware to the Export and Local Market."
+    },
+    {
+      "base_symbol": "EAST",
+      "primary_symbol": "EAST.N0000",
+      "symbols": [
+        "EAST.N0000"
+      ],
+      "name": "EAST WEST PROPERTIES PLC",
+      "gics_sector_code": "6020",
+      "gics_sector_name": "Real Estate Management & Development",
+      "cse_sector_symbol": "RE",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Renting warehouses and engaging in the property development business."
+    },
+    {
+      "base_symbol": "EBCR",
+      "primary_symbol": "EBCR.N0000",
+      "symbols": [
+        "EBCR.N0000"
+      ],
+      "name": "E B CREASY & COMPANY PLC",
+      "gics_sector_code": "2010",
+      "gics_sector_name": "Capital Goods",
+      "cse_sector_symbol": "CG",
+      "secondary_sectors": [
+        "2030",
+        "2530",
+        "3020"
+      ],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Marketing & Distribution of hardware consumer products etc. Engaged in the areas of freight forwarding & export of non traditional Sri Lankan products, Plantation Management, Hotel Industry."
+    },
+    {
+      "base_symbol": "ECL",
+      "primary_symbol": "ECL.N0000",
+      "symbols": [
+        "ECL.N0000"
+      ],
+      "name": "E - CHANNELLING PLC",
+      "gics_sector_code": "3510",
+      "gics_sector_name": "Health Care Equipment & Services",
+      "cse_sector_symbol": "HES",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Operate an Internet based electronic commerce business to provide a booking service for the consultation of doctors & related medical services."
+    },
+    {
+      "base_symbol": "EDEN",
+      "primary_symbol": "EDEN.N0000",
+      "symbols": [
+        "EDEN.N0000"
+      ],
+      "name": "EDEN HOTEL LANKA PLC",
+      "gics_sector_code": "2530",
+      "gics_sector_name": "Consumer Services",
+      "cse_sector_symbol": "CS",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Carrying on the business of a hotelier"
+    },
+    {
+      "base_symbol": "ELPL",
+      "primary_symbol": "ELPL.N0000",
+      "symbols": [
+        "ELPL.N0000"
+      ],
+      "name": "ELPITIYA PLANTATIONS PLC",
+      "gics_sector_code": "3020",
+      "gics_sector_name": "Food, Beverage & Tobacco",
+      "cse_sector_symbol": "FBT",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Production & Processing Tea, Rubber and Palm Oil"
+    },
+    {
+      "base_symbol": "EMER",
+      "primary_symbol": "EMER.N0000",
+      "symbols": [
+        "EMER.N0000"
+      ],
+      "name": "EASTERN MERCHANTS PLC",
+      "gics_sector_code": "2550",
+      "gics_sector_name": "Retailing",
+      "cse_sector_symbol": "RET",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Export of Traditional & Non Traditional Commodities"
+    },
+    {
+      "base_symbol": "EML",
+      "primary_symbol": "EML.N0000",
+      "symbols": [
+        "EML.N0000"
+      ],
+      "name": "E M L CONSULTANTS PLC",
+      "gics_sector_code": "2020",
+      "gics_sector_name": "Commercial & Professional Services",
+      "cse_sector_symbol": "CPS",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Provision of Technical and Management Consultancy Services"
+    },
+    {
+      "base_symbol": "ETWO",
+      "primary_symbol": "ETWO.N0000",
+      "symbols": [
+        "ETWO.N0000"
+      ],
+      "name": "EQUITY TWO PLC",
+      "gics_sector_code": "6020",
+      "gics_sector_name": "Real Estate Management & Development",
+      "cse_sector_symbol": "RE",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Property Developers ,Letting of office Space etc."
+    },
+    {
+      "base_symbol": "EXT",
+      "primary_symbol": "EXT.N0000",
+      "symbols": [
+        "EXT.N0000"
+      ],
+      "name": "EXTERMINATORS PLC",
+      "gics_sector_code": "2020",
+      "gics_sector_name": "Commercial & Professional Services",
+      "cse_sector_symbol": "CPS",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Exterminators Limited is an environmental enhancement technology company specializing in integrated pest management, integrated termite management, sanitation disinfection solutions, digital pest management solutions, non-chemical pest management technology, and health and safety brands."
+    },
+    {
+      "base_symbol": "FCT",
+      "primary_symbol": "FCT.N0000",
+      "symbols": [
+        "FCT.N0000"
+      ],
+      "name": "First Capital Treasuries PLC",
+      "gics_sector_code": "4020",
+      "gics_sector_name": "Diversified Financials",
+      "cse_sector_symbol": "DF",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": null
+    },
+    {
+      "base_symbol": "GEST",
+      "primary_symbol": "GEST.N0000",
+      "symbols": [
+        "GEST.N0000"
+      ],
+      "name": "GESTETNER OF CEYLON PLC",
+      "gics_sector_code": "2020",
+      "gics_sector_name": "Commercial & Professional Services",
+      "cse_sector_symbol": "CPS",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": null
+    },
+    {
+      "base_symbol": "GHLL",
+      "primary_symbol": "GHLL.N0000",
+      "symbols": [
+        "GHLL.N0000"
+      ],
+      "name": "GALADARI HOTELS (LANKA) PLC",
+      "gics_sector_code": "2530",
+      "gics_sector_name": "Consumer Services",
+      "cse_sector_symbol": "CS",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Owners & Operators of Galadari Meridian Hotel, Colombo."
+    },
+    {
+      "base_symbol": "GLAS",
+      "primary_symbol": "GLAS.N0000",
+      "symbols": [
+        "GLAS.N0000"
+      ],
+      "name": "PGP GLASS CEYLON PLC",
+      "gics_sector_code": "1510",
+      "gics_sector_name": "Materials",
+      "cse_sector_symbol": "MAT",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Manufacture and sale of Glass Containers."
+    },
+    {
+      "base_symbol": "GRAN",
+      "primary_symbol": "GRAN.N0000",
+      "symbols": [
+        "GRAN.N0000"
+      ],
+      "name": "CEYLON GRAIN ELEVATORS PLC",
+      "gics_sector_code": "3020",
+      "gics_sector_name": "Food, Beverage & Tobacco",
+      "cse_sector_symbol": "FBT",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Manufacture & Sale of wide range of Feeds under the PRIMA brand, Poultry &Hatchery Breeder farms, Shrimp farm & Hatchery, Import & Sale of Poultry Equipment Vaccine & Transshipment."
+    },
+    {
+      "base_symbol": "GREG",
+      "primary_symbol": "GREG.N0000",
+      "symbols": [
+        "GREG.N0000"
+      ],
+      "name": "AMBEON HOLDINGS PLC",
+      "gics_sector_code": "2520",
+      "gics_sector_name": "Consumer Durables & Apparel",
+      "cse_sector_symbol": "CDA",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Investment Holding Company"
+    },
+    {
+      "base_symbol": "GUAR",
+      "primary_symbol": "GUAR.N0000",
+      "symbols": [
+        "GUAR.N0000"
+      ],
+      "name": "CEYLON GUARDIAN INVESTMENT TRUST PLC",
+      "gics_sector_code": "4020",
+      "gics_sector_name": "Diversified Financials",
+      "cse_sector_symbol": "DF",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Holding & Managing of an Investment portfolio"
+    },
+    {
+      "base_symbol": "HAPU",
+      "primary_symbol": "HAPU.N0000",
+      "symbols": [
+        "HAPU.N0000"
+      ],
+      "name": "HAPUGASTENNE PLANTATIONS PLC",
+      "gics_sector_code": "3020",
+      "gics_sector_name": "Food, Beverage & Tobacco",
+      "cse_sector_symbol": "FBT",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Cultivation, Processing & Sale of Tea, Rubber & Sundry produce."
+    },
+    {
+      "base_symbol": "HARI",
+      "primary_symbol": "HARI.N0000",
+      "symbols": [
+        "HARI.N0000"
+      ],
+      "name": "HARISCHANDRA MILLS PLC",
+      "gics_sector_code": "3020",
+      "gics_sector_name": "Food, Beverage & Tobacco",
+      "cse_sector_symbol": "FBT",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Manufacturing & distribution of oils , food products & soaps."
+    },
+    {
+      "base_symbol": "HASU",
+      "primary_symbol": "HASU.N0000",
+      "symbols": [
+        "HASU.N0000"
+      ],
+      "name": "HNB LIFE PLC",
+      "gics_sector_code": "4030",
+      "gics_sector_name": "Insurance",
+      "cse_sector_symbol": "INS",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "General & Life Insurance"
+    },
+    {
+      "base_symbol": "HAYC",
+      "primary_symbol": "HAYC.N0000",
+      "symbols": [
+        "HAYC.N0000"
+      ],
+      "name": "HAYCARB PLC",
+      "gics_sector_code": "1510",
+      "gics_sector_name": "Materials",
+      "cse_sector_symbol": "MAT",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Manufacturers and Exporters of Activated Carbons."
+    },
+    {
+      "base_symbol": "HAYL",
+      "primary_symbol": "HAYL.N0000",
+      "symbols": [
+        "HAYL.N0000"
+      ],
+      "name": "HAYLEYS PLC",
+      "gics_sector_code": "2010",
+      "gics_sector_name": "Capital Goods",
+      "cse_sector_symbol": "CG",
+      "secondary_sectors": [
+        "2030",
+        "3020",
+        "5510"
+      ],
+      "operating_segments": [
+        "Investment Holding & Group Management",
+        "Energy & Power",
+        "Mobility & Projects",
+        "Industry Inputs",
+        "Tea Exports",
+        "Transportation & Logistics"
+      ],
+      "macro_sensitivities": [
+        "USD export earnings & LKR exchange rate",
+        "global tea commodity prices & export demand",
+        "Sri Lanka power & energy sector demand and policy",
+        "global freight, shipping & logistics activity",
+        "domestic industrial demand & interest rates"
+      ],
+      "business_summary": "Hayleys PLC is a diversified Sri Lankan holding company that carries out investments in and provides management and allied services to Hayleys Group companies. Based on its group structure and sector disclosures, the group operates across energy and power, mobility and projects, industry inputs, tea exports, and transportation and logistics."
+    },
+    {
+      "base_symbol": "HBS",
+      "primary_symbol": "HBS.N0000",
+      "symbols": [
+        "HBS.N0000"
+      ],
+      "name": "hSenid Business Solutions PLC",
+      "gics_sector_code": "4510",
+      "gics_sector_name": "Software & Services",
+      "cse_sector_symbol": "S&S",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "An indigenous multinational catering towards multiple avenues of HR needs, specializing in Human Resource Information Systems, Human Resource Outsourcing and Employee Tracking Solutions & Access Control."
+    },
+    {
+      "base_symbol": "HDFC",
+      "primary_symbol": "HDFC.N0000",
+      "symbols": [
+        "HDFC.N0000"
+      ],
+      "name": "HOUSING DEVELOPMENT FINANCE CORPORATION BANK OF SL",
+      "gics_sector_code": "4010",
+      "gics_sector_name": "Banks",
+      "cse_sector_symbol": "BNK",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "To Grant Loans & Other forms of Financial Assistance, for housing purposes & the redemption of housing credit obtained from recognized financial institutions."
+    },
+    {
+      "base_symbol": "HEXP",
+      "primary_symbol": "HEXP.N0000",
+      "symbols": [
+        "HEXP.N0000"
+      ],
+      "name": "HAYLEYS FIBRE PLC",
+      "gics_sector_code": "2520",
+      "gics_sector_name": "Consumer Durables & Apparel",
+      "cse_sector_symbol": "CDA",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Manufacture and export of traditional Coir products."
+    },
+    {
+      "base_symbol": "HHL",
+      "primary_symbol": "HHL.N0000",
+      "symbols": [
+        "HHL.N0000"
+      ],
+      "name": "HEMAS HOLDINGS PLC",
+      "gics_sector_code": "2010",
+      "gics_sector_name": "Capital Goods",
+      "cse_sector_symbol": "CG",
+      "secondary_sectors": [
+        "2030",
+        "3510"
+      ],
+      "operating_segments": [
+        "Consumer Brands",
+        "Healthcare",
+        "Mobility"
+      ],
+      "macro_sensitivities": [
+        "domestic consumer spending & household inflation",
+        "healthcare & pharmaceutical pricing and regulation",
+        "LKR exchange rate & imported raw material costs",
+        "Sri Lanka trade, transport & mobility activity",
+        "domestic interest rates"
+      ],
+      "business_summary": "Hemas Holdings PLC is a diversified Sri Lankan conglomerate with a primary strategic focus on consumer and healthcare markets. Operating for over 77 years, the group manages core business portfolios across consumer brands, healthcare, and mobility sectors."
+    },
+    {
+      "base_symbol": "HNB",
+      "primary_symbol": "HNB.N0000",
+      "symbols": [
+        "HNB.N0000",
+        "HNB.X0000"
+      ],
+      "name": "HATTON NATIONAL BANK PLC",
+      "gics_sector_code": "4010",
+      "gics_sector_name": "Banks",
+      "cse_sector_symbol": "BNK",
+      "secondary_sectors": [
+        "4020",
+        "4030"
+      ],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Banking, Development finance, Mortgage financing, Lease financing, Investment Banking, Corporate Finance, Insurance Services, Share Broking & Other Financial Services."
+    },
+    {
+      "base_symbol": "HNBF",
+      "primary_symbol": "HNBF.N0000",
+      "symbols": [
+        "HNBF.N0000",
+        "HNBF.X0000"
+      ],
+      "name": "HNB FINANCE PLC",
+      "gics_sector_code": "4010",
+      "gics_sector_name": "Banks",
+      "cse_sector_symbol": "BNK",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "The Company s Principal Activities are providing micro-finance facilities, finance leases, vehicle loan facilities, mortgage loans, gold loans, other credit facilities, acceptance of fixed deposits, maintenance of saving accounts and value added services to the finance sector."
+    },
+    {
+      "base_symbol": "HOPL",
+      "primary_symbol": "HOPL.N0000",
+      "symbols": [
+        "HOPL.N0000"
+      ],
+      "name": "HORANA PLANTATIONS PLC",
+      "gics_sector_code": "3020",
+      "gics_sector_name": "Food, Beverage & Tobacco",
+      "cse_sector_symbol": "FBT",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Manufacturers of Tea & Rubber."
+    },
+    {
+      "base_symbol": "HPFL",
+      "primary_symbol": "HPFL.N0000",
+      "symbols": [
+        "HPFL.N0000"
+      ],
+      "name": "LOTUS HYDRO POWER PLC",
+      "gics_sector_code": "5510",
+      "gics_sector_name": "Utilities",
+      "cse_sector_symbol": "UTI",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": null
+    },
+    {
+      "base_symbol": "HPL",
+      "primary_symbol": "HPL.N0000",
+      "symbols": [
+        "HPL.N0000"
+      ],
+      "name": "HATTON PLANTATIONS PLC",
+      "gics_sector_code": "3020",
+      "gics_sector_name": "Food, Beverage & Tobacco",
+      "cse_sector_symbol": "FBT",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "cultivation, manufacture and sale of orthodox and CTC tea"
+    },
+    {
+      "base_symbol": "HPWR",
+      "primary_symbol": "HPWR.N0000",
+      "symbols": [
+        "HPWR.N0000"
+      ],
+      "name": "RESUS ENERGY PLC",
+      "gics_sector_code": "5510",
+      "gics_sector_name": "Utilities",
+      "cse_sector_symbol": "UTI",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Resus Energy strives to build a commercially sustainable and an energetic world-class organization that \"cares for people and planet\" in meeting energy needs of the people."
+    },
+    {
+      "base_symbol": "HSIG",
+      "primary_symbol": "HSIG.N0000",
+      "symbols": [
+        "HSIG.N0000"
+      ],
+      "name": "HOTEL SIGIRIYA PLC",
+      "gics_sector_code": "2530",
+      "gics_sector_name": "Consumer Services",
+      "cse_sector_symbol": "CS",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Owners and Operators of \"Hotel Sigiriya\""
+    },
+    {
+      "base_symbol": "HUNA",
+      "primary_symbol": "HUNA.N0000",
+      "symbols": [
+        "HUNA.N0000"
+      ],
+      "name": "HUNAS HOLDINGS PLC",
+      "gics_sector_code": "2530",
+      "gics_sector_name": "Consumer Services",
+      "cse_sector_symbol": "CS",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Owners and Operators of Hunas Falls Hotels."
+    },
+    {
+      "base_symbol": "HUNT",
+      "primary_symbol": "HUNT.N0000",
+      "symbols": [
+        "HUNT.N0000"
+      ],
+      "name": "HUNTER & COMPANY PLC",
+      "gics_sector_code": "2550",
+      "gics_sector_name": "Retailing",
+      "cse_sector_symbol": "RET",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Importers, Distributors & Retailers of Hardware & Light Engineering Products, Estate Suppliers, Agricultural Tools & Implement, Household & other consumer durables, Bicycles, Bicycle Spare Parts & other accessories etc."
+    },
+    {
+      "base_symbol": "HVA",
+      "primary_symbol": "HVA.N0000",
+      "symbols": [
+        "HVA.N0000"
+      ],
+      "name": "HVA FOODS PLC",
+      "gics_sector_code": "3020",
+      "gics_sector_name": "Food, Beverage & Tobacco",
+      "cse_sector_symbol": "FBT",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": null
+    },
+    {
+      "base_symbol": "INME",
+      "primary_symbol": "INME.N0000",
+      "symbols": [
+        "INME.N0000"
+      ],
+      "name": "INSUREME INSURANCE BROKERS PLC",
+      "gics_sector_code": "4030",
+      "gics_sector_name": "Insurance",
+      "cse_sector_symbol": "INS",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "InsureMe Insurance Broker Limited is a licensed Insurance Brokering company with a tech enabled insurance aggregator platform."
+    },
+    {
+      "base_symbol": "JAT",
+      "primary_symbol": "JAT.N0000",
+      "symbols": [
+        "JAT.N0000"
+      ],
+      "name": "JAT HOLDINGS PLC",
+      "gics_sector_code": "1510",
+      "gics_sector_name": "Materials",
+      "cse_sector_symbol": "MAT",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Manufacturer of wood, decorative & performance coatings, and related accessories for exports and local distribution. Supply and installation contractor for bespoke kitchens, ergonomic office furniture, timber decking, ceilings, etc."
+    },
+    {
+      "base_symbol": "JETS",
+      "primary_symbol": "JETS.N0000",
+      "symbols": [
+        "JETS.N0000"
+      ],
+      "name": "JETWING SYMPHONY PLC",
+      "gics_sector_code": "2530",
+      "gics_sector_name": "Consumer Services",
+      "cse_sector_symbol": "CS",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": null
+    },
+    {
+      "base_symbol": "JFP",
+      "primary_symbol": "JFP.N0000",
+      "symbols": [
+        "JFP.N0000"
+      ],
+      "name": "JF PACKAGING PLC",
+      "gics_sector_code": "1510",
+      "gics_sector_name": "Materials",
+      "cse_sector_symbol": "MAT",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": null
+    },
+    {
+      "base_symbol": "JINS",
+      "primary_symbol": "JINS.N0000",
+      "symbols": [
+        "JINS.N0000"
+      ],
+      "name": "JANASHAKTHI INSURANCE PLC",
+      "gics_sector_code": "4030",
+      "gics_sector_name": "Insurance",
+      "cse_sector_symbol": "INS",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": null
+    },
+    {
+      "base_symbol": "JKH",
+      "primary_symbol": "JKH.N0000",
+      "symbols": [
+        "JKH.N0000"
+      ],
+      "name": "JOHN KEELLS HOLDINGS PLC",
+      "gics_sector_code": "2010",
+      "gics_sector_name": "Capital Goods",
+      "cse_sector_symbol": "CG",
+      "secondary_sectors": [
+        "1010",
+        "2030",
+        "2530",
+        "3010",
+        "3020",
+        "4010",
+        "4020",
+        "4030",
+        "6020"
+      ],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Travel & tourism, stock broking, banking, insurance, property development, real estate management, soft drinks, ice creams, processed meats, supermarketing, bunkering services & operation of a container terminal at the port of Colombo, freight forwarding, software and office automation solutions, BPO, tea & rubber broking"
+    },
+    {
+      "base_symbol": "JKL",
+      "primary_symbol": "JKL.N0000",
+      "symbols": [
+        "JKL.N0000"
+      ],
+      "name": "JOHN KEELLS PLC",
+      "gics_sector_code": "2550",
+      "gics_sector_name": "Retailing",
+      "cse_sector_symbol": "RET",
+      "secondary_sectors": [
+        "6020"
+      ],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Produce Broking and Real Estate Ownership."
+    },
+    {
+      "base_symbol": "JXG",
+      "primary_symbol": "JXG.N0000",
+      "symbols": [
+        "JXG.N0000"
+      ],
+      "name": "JANASHAKTHI PLC",
+      "gics_sector_code": "4020",
+      "gics_sector_name": "Diversified Financials",
+      "cse_sector_symbol": "DF",
+      "secondary_sectors": [
+        "4010",
+        "4030"
+      ],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "A diversified financial services conglomerate, with operations spanning across insurance, investment banking, and non-bank financial services."
+    },
+    {
+      "base_symbol": "KAHA",
+      "primary_symbol": "KAHA.N0000",
+      "symbols": [
+        "KAHA.N0000"
+      ],
+      "name": "KAHAWATTE  PLANTATIONS  PLC",
+      "gics_sector_code": "3020",
+      "gics_sector_name": "Food, Beverage & Tobacco",
+      "cse_sector_symbol": "FBT",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Cultivation, Manufacture and sale of Tea and Rubber."
+    },
+    {
+      "base_symbol": "KCAB",
+      "primary_symbol": "KCAB.N0000",
+      "symbols": [
+        "KCAB.N0000"
+      ],
+      "name": "KELANI CABLES PLC",
+      "gics_sector_code": "2010",
+      "gics_sector_name": "Capital Goods",
+      "cse_sector_symbol": "CG",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Manufactures of P.V.C. Insulated Cables,all aluminium conductors and enameled copper winding."
+    },
+    {
+      "base_symbol": "KFP",
+      "primary_symbol": "KFP.N0000",
+      "symbols": [
+        "KFP.N0000"
+      ],
+      "name": "KEELLS FOOD PRODUCTS PLC",
+      "gics_sector_code": "3020",
+      "gics_sector_name": "Food, Beverage & Tobacco",
+      "cse_sector_symbol": "FBT",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Manufacture and Distributor of raw and processed food products."
+    },
+    {
+      "base_symbol": "KGAL",
+      "primary_symbol": "KGAL.N0000",
+      "symbols": [
+        "KGAL.N0000"
+      ],
+      "name": "KEGALLE  PLANTATIONS  PLC",
+      "gics_sector_code": "3020",
+      "gics_sector_name": "Food, Beverage & Tobacco",
+      "cse_sector_symbol": "FBT",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Cultivation & Processing of Tea & Rubber."
+    },
+    {
+      "base_symbol": "KHC",
+      "primary_symbol": "KHC.N0000",
+      "symbols": [
+        "KHC.N0000"
+      ],
+      "name": "THE KANDY HOTELS COMPANY (1938) PLC",
+      "gics_sector_code": "2530",
+      "gics_sector_name": "Consumer Services",
+      "cse_sector_symbol": "CS",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Owners and Operators of \"Queens Hotel\" and \"Hotel Suisse\" in Kandy"
+    },
+    {
+      "base_symbol": "KHL",
+      "primary_symbol": "KHL.N0000",
+      "symbols": [
+        "KHL.N0000"
+      ],
+      "name": "JOHN KEELLS HOTELS PLC",
+      "gics_sector_code": "2530",
+      "gics_sector_name": "Consumer Services",
+      "cse_sector_symbol": "CS",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Holding company for a number of hotel sector Investments."
+    },
+    {
+      "base_symbol": "KOTA",
+      "primary_symbol": "KOTA.N0000",
+      "symbols": [
+        "KOTA.N0000"
+      ],
+      "name": "KOTAGALA PLANTATIONS PLC",
+      "gics_sector_code": "3020",
+      "gics_sector_name": "Food, Beverage & Tobacco",
+      "cse_sector_symbol": "FBT",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Owner of Tea & Rubber Estates"
+    },
+    {
+      "base_symbol": "KPHL",
+      "primary_symbol": "KPHL.N0000",
+      "symbols": [
+        "KPHL.N0000"
+      ],
+      "name": "KAPRUKA HOLDINGS PLC",
+      "gics_sector_code": "2550",
+      "gics_sector_name": "Retailing",
+      "cse_sector_symbol": "RET",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "An e-commerce company with local and overseas operations."
+    },
+    {
+      "base_symbol": "KVAL",
+      "primary_symbol": "KVAL.N0000",
+      "symbols": [
+        "KVAL.N0000"
+      ],
+      "name": "KELANI VALLEY PLANTATIONS PLC",
+      "gics_sector_code": "3020",
+      "gics_sector_name": "Food, Beverage & Tobacco",
+      "cse_sector_symbol": "FBT",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Production & processing of tea & Rubber."
+    },
+    {
+      "base_symbol": "KZOO",
+      "primary_symbol": "KZOO.N0000",
+      "symbols": [
+        "KZOO.N0000"
+      ],
+      "name": "CEYLON LAND & EQUITY PLC",
+      "gics_sector_code": "6020",
+      "gics_sector_name": "Real Estate Management & Development",
+      "cse_sector_symbol": "RE",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Holding and managing of an investment portfolio."
+    },
+    {
+      "base_symbol": "LALU",
+      "primary_symbol": "LALU.N0000",
+      "symbols": [
+        "LALU.N0000"
+      ],
+      "name": "LANKA ALUMINIUM INDUSTRIES PLC",
+      "gics_sector_code": "1510",
+      "gics_sector_name": "Materials",
+      "cse_sector_symbol": "MAT",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Manufacture & Sale of Aluminium Extrusions & Allied Products."
+    },
+    {
+      "base_symbol": "LAMB",
+      "primary_symbol": "LAMB.N0000",
+      "symbols": [
+        "LAMB.N0000"
+      ],
+      "name": "KOTMALE HOLDINGS PLC",
+      "gics_sector_code": "3020",
+      "gics_sector_name": "Food, Beverage & Tobacco",
+      "cse_sector_symbol": "FBT",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Investment, Manufacture of Dairy Products, Packing and Distribution of Milk Powder."
+    },
+    {
+      "base_symbol": "LCBF",
+      "primary_symbol": "LCBF.N0000",
+      "symbols": [
+        "LCBF.N0000"
+      ],
+      "name": "LANKA CREDIT AND BUSINESS FINANCE PLC",
+      "gics_sector_code": "4020",
+      "gics_sector_name": "Diversified Financials",
+      "cse_sector_symbol": "DF",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Lanka Credit and Business Finance Limited (LCBF) is a licensed finance company regulated by the Central Bank of Sri Lanka mainly focuses on Micro, Small, and Medium Enterprises (MSMEs) clients. Their product portfolio includes savings accounts, personalized leasing solutions, gold loans, loans for business, education loans, housing loans, revolving credit, Micro loans and investment accounts with optional investment plans."
+    },
+    {
+      "base_symbol": "LCEY",
+      "primary_symbol": "LCEY.N0000",
+      "symbols": [
+        "LCEY.N0000"
+      ],
+      "name": "LANKEM CEYLON PLC",
+      "gics_sector_code": "2010",
+      "gics_sector_name": "Capital Goods",
+      "cse_sector_symbol": "CG",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Importers & Distributors of Chemicals , namely Agro - Chemicals , Industrial Chemicals , Bituminous Products , Consumer Products & Paints etc."
+    },
+    {
+      "base_symbol": "LDEV",
+      "primary_symbol": "LDEV.N0000",
+      "symbols": [
+        "LDEV.N0000"
+      ],
+      "name": "LANKEM DEVELOPMENTS PLC",
+      "gics_sector_code": "3020",
+      "gics_sector_name": "Food, Beverage & Tobacco",
+      "cse_sector_symbol": "FBT",
+      "secondary_sectors": [
+        "2530",
+        "5510"
+      ],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "An Investment Holding Company making advised investments inter alia in the leisure industry, the plantation sector and hydro power projects."
+    },
+    {
+      "base_symbol": "LFIN",
+      "primary_symbol": "LFIN.N0000",
+      "symbols": [
+        "LFIN.N0000"
+      ],
+      "name": "LB FINANCE PLC",
+      "gics_sector_code": "4020",
+      "gics_sector_name": "Diversified Financials",
+      "cse_sector_symbol": "DF",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "\"Acceptance of Fixed Deposits, Maintenance of Savings Accounts, Providing Finance Lease and operating leases, Hire Purchase, Mortgage Loans, Gold Loans, Personal Loans, Factoring , Other Credit Facilities, Digital Financial Services and Value Added Services.\""
+    },
+    {
+      "base_symbol": "LGIL",
+      "primary_symbol": "LGIL.N0000",
+      "symbols": [
+        "LGIL.N0000"
+      ],
+      "name": "LOLC GENERAL INSURANCE PLC",
+      "gics_sector_code": "4030",
+      "gics_sector_name": "Insurance",
+      "cse_sector_symbol": "INS",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": null
+    },
+    {
+      "base_symbol": "LGL",
+      "primary_symbol": "LGL.N0000",
+      "symbols": [
+        "LGL.N0000",
+        "LGL.X0000"
+      ],
+      "name": "LAUGFS GAS PLC",
+      "gics_sector_code": "1010",
+      "gics_sector_name": "Energy",
+      "cse_sector_symbol": "EGY",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": null
+    },
+    {
+      "base_symbol": "LHCL",
+      "primary_symbol": "LHCL.N0000",
+      "symbols": [
+        "LHCL.N0000"
+      ],
+      "name": "THE LANKA HOSPITALS CORPORATION PLC",
+      "gics_sector_code": "3510",
+      "gics_sector_name": "Health Care Equipment & Services",
+      "cse_sector_symbol": "HES",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Providing Medical Services"
+    },
+    {
+      "base_symbol": "LHL",
+      "primary_symbol": "LHL.N0000",
+      "symbols": [
+        "LHL.N0000"
+      ],
+      "name": "THE  LIGHTHOUSE  HOTEL  PLC",
+      "gics_sector_code": "2530",
+      "gics_sector_name": "Consumer Services",
+      "cse_sector_symbol": "CS",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "The Company Owns & Operates Lighthouse Hotel Galle a Deluxe Upmarket Hotel with Five Star Facilities."
+    },
+    {
+      "base_symbol": "LIOC",
+      "primary_symbol": "LIOC.N0000",
+      "symbols": [
+        "LIOC.N0000"
+      ],
+      "name": "LANKA IOC PLC",
+      "gics_sector_code": "1010",
+      "gics_sector_name": "Energy",
+      "cse_sector_symbol": "EGY",
+      "secondary_sectors": [],
+      "operating_segments": [
+        "Petroleum Import, Storage & Distribution",
+        "Retail Fuel Stations",
+        "Lubricant Blending & Marketing"
+      ],
+      "macro_sensitivities": [
+        "Global crude oil and refined petroleum prices",
+        "LKR/USD exchange rate and import financing costs",
+        "Sri Lanka fuel pricing and energy regulations",
+        "Domestic transport and industrial activity"
+      ],
+      "business_summary": "Lanka IOC PLC is a private-sector energy company in Sri Lanka established in 2002 as a subsidiary of Indian Oil Corporation. Its operations span the import, storage, and distribution of petroleum products, alongside operating an island-wide retail network of fuel stations. The company also blends and supplies lubricants at its facility in Trincomalee to serve motorists, commercial fleets, and industrial customers."
+    },
+    {
+      "base_symbol": "LION",
+      "primary_symbol": "LION.N0000",
+      "symbols": [
+        "LION.N0000"
+      ],
+      "name": "LION BREWERY (CEYLON) PLC",
+      "gics_sector_code": "3020",
+      "gics_sector_name": "Food, Beverage & Tobacco",
+      "cse_sector_symbol": "FBT",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Brewing and bottling of high quality beers, under licence for local and Exports Marketing."
+    },
+    {
+      "base_symbol": "LITE",
+      "primary_symbol": "LITE.N0000",
+      "symbols": [
+        "LITE.N0000"
+      ],
+      "name": "LAXAPANA PLC",
+      "gics_sector_code": "2010",
+      "gics_sector_name": "Capital Goods",
+      "cse_sector_symbol": "CG",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Manufacturers of dry cell Batteries."
+    },
+    {
+      "base_symbol": "LLUB",
+      "primary_symbol": "LLUB.N0000",
+      "symbols": [
+        "LLUB.N0000"
+      ],
+      "name": "CHEVRON LUBRICANTS  LANKA  PLC",
+      "gics_sector_code": "1510",
+      "gics_sector_name": "Materials",
+      "cse_sector_symbol": "MAT",
+      "secondary_sectors": [
+        "1010"
+      ],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Manufacturer, distributor and marketer of Petrolium based lubricants."
+    },
+    {
+      "base_symbol": "LMF",
+      "primary_symbol": "LMF.N0000",
+      "symbols": [
+        "LMF.N0000"
+      ],
+      "name": "LANKA MILK FOODS (CWE) PLC",
+      "gics_sector_code": "3020",
+      "gics_sector_name": "Food, Beverage & Tobacco",
+      "cse_sector_symbol": "FBT",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Importing,Packing,Exporting and Selling of full cream, Infant & Skim milk powder and other types of milk allied products."
+    },
+    {
+      "base_symbol": "LOFC",
+      "primary_symbol": "LOFC.N0000",
+      "symbols": [
+        "LOFC.N0000"
+      ],
+      "name": "LOLC FINANCE PLC",
+      "gics_sector_code": "4020",
+      "gics_sector_name": "Diversified Financials",
+      "cse_sector_symbol": "DF",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": null
+    },
+    {
+      "base_symbol": "LOLC",
+      "primary_symbol": "LOLC.N0000",
+      "symbols": [
+        "LOLC.N0000"
+      ],
+      "name": "L O L C HOLDINGS PLC",
+      "gics_sector_code": "4020",
+      "gics_sector_name": "Diversified Financials",
+      "cse_sector_symbol": "DF",
+      "secondary_sectors": [
+        "2530",
+        "3020"
+      ],
+      "operating_segments": [
+        "Financial Services & Leasing",
+        "Agriculture & Plantations",
+        "Leisure",
+        "Trading & Manufacturing",
+        "Research, Innovation & Digital Transformation",
+        "Strategic Investments"
+      ],
+      "macro_sensitivities": [
+        "Sri Lanka and international interest rates",
+        "Foreign exchange movements across operating geographies",
+        "Agricultural and plantation commodity prices",
+        "Tourist arrivals and hospitality demand",
+        "Domestic credit demand and SME economic activity"
+      ],
+      "business_summary": "LOLC Holdings PLC is a diversified financial services and investment group with operations in Sri Lanka and international markets. Its core financial activities include leasing of plant, machinery, equipment, and commercial vehicles as well as factoring. Beyond financial services, the group maintains diversified business verticals across agriculture and plantations, leisure, trading and manufacturing, research and innovation, digital transformation, and strategic investments."
+    },
+    {
+      "base_symbol": "LPL",
+      "primary_symbol": "LPL.N0000",
+      "symbols": [
+        "LPL.N0000",
+        "LPL.X0000"
+      ],
+      "name": "LAUGFS POWER PLC",
+      "gics_sector_code": "5510",
+      "gics_sector_name": "Utilities",
+      "cse_sector_symbol": "UTI",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "The company is in the business of generating and supplying electricity to the national grid by investing and developing renewable energy power plants."
+    },
+    {
+      "base_symbol": "LPRT",
+      "primary_symbol": "LPRT.N0000",
+      "symbols": [
+        "LPRT.N0000"
+      ],
+      "name": "LAKE HOUSE PRINTERS & PUBLISHERS PLC",
+      "gics_sector_code": "2020",
+      "gics_sector_name": "Commercial & Professional Services",
+      "cse_sector_symbol": "CPS",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Printers & Publishers."
+    },
+    {
+      "base_symbol": "LUMX",
+      "primary_symbol": "LUMX.N0000",
+      "symbols": [
+        "LUMX.N0000"
+      ],
+      "name": "LUMINEX PLC",
+      "gics_sector_code": "2010",
+      "gics_sector_name": "Capital Goods",
+      "cse_sector_symbol": "CG",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Engineering Construction Company."
+    },
+    {
+      "base_symbol": "LVEF",
+      "primary_symbol": "LVEF.N0000",
+      "symbols": [
+        "LVEF.N0000"
+      ],
+      "name": "L V L ENERGY FUND PLC",
+      "gics_sector_code": "5510",
+      "gics_sector_name": "Utilities",
+      "cse_sector_symbol": "UTI",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": null
+    },
+    {
+      "base_symbol": "LVEN",
+      "primary_symbol": "LVEN.N0000",
+      "symbols": [
+        "LVEN.N0000"
+      ],
+      "name": "LANKA VENTURES PLC",
+      "gics_sector_code": "4020",
+      "gics_sector_name": "Diversified Financials",
+      "cse_sector_symbol": "DF",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Participating in equity & equity related financial Instruments of new & existing companies in Sri Lanka."
+    },
+    {
+      "base_symbol": "LWL",
+      "primary_symbol": "LWL.N0000",
+      "symbols": [
+        "LWL.N0000"
+      ],
+      "name": "LANKA WALLTILE PLC",
+      "gics_sector_code": "2010",
+      "gics_sector_name": "Capital Goods",
+      "cse_sector_symbol": "CG",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Manufacturers of Wall tiles for Export and Local Distribution."
+    },
+    {
+      "base_symbol": "MADU",
+      "primary_symbol": "MADU.N0000",
+      "symbols": [
+        "MADU.N0000"
+      ],
+      "name": "MADULSIMA  PLANTATIONS  PLC",
+      "gics_sector_code": "3020",
+      "gics_sector_name": "Food, Beverage & Tobacco",
+      "cse_sector_symbol": "FBT",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Cultivation & Processing of Tea"
+    },
+    {
+      "base_symbol": "MAL",
+      "primary_symbol": "MAL.N0000",
+      "symbols": [
+        "MAL.N0000",
+        "MAL.X0000"
+      ],
+      "name": "MALWATTE VALLEY PLANTATION PLC",
+      "gics_sector_code": "3020",
+      "gics_sector_name": "Food, Beverage & Tobacco",
+      "cse_sector_symbol": "FBT",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Cultivation, Processing & Sale of Tea, Rubber & Timber."
+    },
+    {
+      "base_symbol": "MARA",
+      "primary_symbol": "MARA.N0000",
+      "symbols": [
+        "MARA.N0000"
+      ],
+      "name": "MARAWILA  RESORTS  PLC",
+      "gics_sector_code": "2530",
+      "gics_sector_name": "Consumer Services",
+      "cse_sector_symbol": "CS",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Owners & Operator of Marawila Resorts in Marawila."
+    },
+    {
+      "base_symbol": "MASK",
+      "primary_symbol": "MASK.N0000",
+      "symbols": [
+        "MASK.N0000"
+      ],
+      "name": "MASKELIYA PLANTATIONS PLC",
+      "gics_sector_code": "3020",
+      "gics_sector_name": "Food, Beverage & Tobacco",
+      "cse_sector_symbol": "FBT",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Cultivation & Processing Of Tea."
+    },
+    {
+      "base_symbol": "MBSL",
+      "primary_symbol": "MBSL.N0000",
+      "symbols": [
+        "MBSL.N0000"
+      ],
+      "name": "MERCHANT BANK OF SRI LANKA & FINANCE PLC",
+      "gics_sector_code": "4020",
+      "gics_sector_name": "Diversified Financials",
+      "cse_sector_symbol": "DF",
+      "secondary_sectors": [
+        "4010"
+      ],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Corporate Finance, Capital Market Operations, Leasing, Trade Finance & other Merchant Banking Functions."
+    },
+    {
+      "base_symbol": "MCPL",
+      "primary_symbol": "MCPL.N0000",
+      "symbols": [
+        "MCPL.N0000"
+      ],
+      "name": "MAHAWELI COCONUT PLANTATIONS PLC",
+      "gics_sector_code": "3020",
+      "gics_sector_name": "Food, Beverage & Tobacco",
+      "cse_sector_symbol": "FBT",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": null
+    },
+    {
+      "base_symbol": "MDL",
+      "primary_symbol": "MDL.N0000",
+      "symbols": [
+        "MDL.N0000"
+      ],
+      "name": "MYLAND DEVELOPMENTS PLC",
+      "gics_sector_code": "6020",
+      "gics_sector_name": "Real Estate Management & Development",
+      "cse_sector_symbol": "RE",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "The Company involves in the development and sale of real estate properties for residential and commercial purposes."
+    },
+    {
+      "base_symbol": "MEL",
+      "primary_symbol": "MEL.N0000",
+      "symbols": [
+        "MEL.N0000"
+      ],
+      "name": "GREENTECH ENERGY PLC",
+      "gics_sector_code": "2010",
+      "gics_sector_name": "Capital Goods",
+      "cse_sector_symbol": "CG",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": null
+    },
+    {
+      "base_symbol": "MELS",
+      "primary_symbol": "MELS.N0000",
+      "symbols": [
+        "MELS.N0000"
+      ],
+      "name": "MELSTACORP PLC",
+      "gics_sector_code": "3020",
+      "gics_sector_name": "Food, Beverage & Tobacco",
+      "cse_sector_symbol": "FBT",
+      "secondary_sectors": [
+        "4020",
+        "4030",
+        "5010"
+      ],
+      "operating_segments": [
+        "Beverage",
+        "Plantations",
+        "Telecommunications",
+        "Financial Services",
+        "Other Diversified Sectors"
+      ],
+      "macro_sensitivities": [
+        "Excise duties and regulatory policies on beverages",
+        "Domestic consumer spending",
+        "Agricultural and plantation commodity prices",
+        "Sri Lanka interest rates and financial sector conditions"
+      ],
+      "business_summary": "Melstacorp PLC is a Sri Lanka-domiciled diversified conglomerate with core interests spanning beverages, plantations, telecommunications, financial services, and other diversified sectors. Within its group structure, its businesses include beverage operations through Distilleries Company of Sri Lanka PLC as well as financial and insurance interests alongside broader diversified holdings."
+    },
+    {
+      "base_symbol": "MERC",
+      "primary_symbol": "MERC.N0000",
+      "symbols": [
+        "MERC.N0000"
+      ],
+      "name": "MERCANTILE INVESTMENTS AND FINANCE PLC",
+      "gics_sector_code": "4020",
+      "gics_sector_name": "Diversified Financials",
+      "cse_sector_symbol": "DF",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": null
+    },
+    {
+      "base_symbol": "MFPE",
+      "primary_symbol": "MFPE.N0000",
+      "symbols": [
+        "MFPE.N0000"
+      ],
+      "name": "MAHARAJA FOODS PLC",
+      "gics_sector_code": "3020",
+      "gics_sector_name": "Food, Beverage & Tobacco",
+      "cse_sector_symbol": "FBT",
+      "secondary_sectors": [
+        "3010"
+      ],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Manufacturing, exporting and distribution of authentic Sri Lankan Foods and Grocery items for overseas and local market."
+    },
+    {
+      "base_symbol": "MGT",
+      "primary_symbol": "MGT.N0000",
+      "symbols": [
+        "MGT.N0000"
+      ],
+      "name": "HAYLEYS FABRIC PLC",
+      "gics_sector_code": "2520",
+      "gics_sector_name": "Consumer Durables & Apparel",
+      "cse_sector_symbol": "CDA",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Manufacturers of Knitted Fabric"
+    },
+    {
+      "base_symbol": "MHDL",
+      "primary_symbol": "MHDL.N0000",
+      "symbols": [
+        "MHDL.N0000"
+      ],
+      "name": "MILLENNIUM HOUSING DEVELOPERS PLC",
+      "gics_sector_code": "6020",
+      "gics_sector_name": "Real Estate Management & Development",
+      "cse_sector_symbol": "RE",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": null
+    },
+    {
+      "base_symbol": "MRH",
+      "primary_symbol": "MRH.N0000",
+      "symbols": [
+        "MRH.N0000"
+      ],
+      "name": "MAHAWELI REACH HOTELS PLC",
+      "gics_sector_code": "2530",
+      "gics_sector_name": "Consumer Services",
+      "cse_sector_symbol": "CS",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Owners & operators of Mahaweli Reach Hotel - Kandy"
+    },
+    {
+      "base_symbol": "MSL",
+      "primary_symbol": "MSL.N0000",
+      "symbols": [
+        "MSL.N0000"
+      ],
+      "name": "MERCANTILE SHIPPING COMPANY PLC",
+      "gics_sector_code": "2020",
+      "gics_sector_name": "Commercial & Professional Services",
+      "cse_sector_symbol": "CPS",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Ship owning, Operating and connected Forwarding activities."
+    },
+    {
+      "base_symbol": "MULL",
+      "primary_symbol": "MULL.N0000",
+      "symbols": [
+        "MULL.N0000"
+      ],
+      "name": "MULLER & PHIPPS (CEYLON) PLC",
+      "gics_sector_code": "3510",
+      "gics_sector_name": "Health Care Equipment & Services",
+      "cse_sector_symbol": "HES",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Importers & Distributors."
+    },
+    {
+      "base_symbol": "NAMU",
+      "primary_symbol": "NAMU.N0000",
+      "symbols": [
+        "NAMU.N0000"
+      ],
+      "name": "NAMUNUKULA PLANTATIONS PLC",
+      "gics_sector_code": "3020",
+      "gics_sector_name": "Food, Beverage & Tobacco",
+      "cse_sector_symbol": "FBT",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Cultivation & Processing of Tea ,Rubber,Coconut,Oil Palm & other mini crops"
+    },
+    {
+      "base_symbol": "NDB",
+      "primary_symbol": "NDB.N0000",
+      "symbols": [
+        "NDB.N0000"
+      ],
+      "name": "NATIONAL DEVELOPMENT BANK PLC",
+      "gics_sector_code": "4010",
+      "gics_sector_name": "Banks",
+      "cse_sector_symbol": "BNK",
+      "secondary_sectors": [
+        "4020",
+        "6020"
+      ],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Providing Medium and Long Term Credit for Development Projects, Merchant Banking, Venture Capital, Stock Broking, Fund Management & Property Development."
+    },
+    {
+      "base_symbol": "NEH",
+      "primary_symbol": "NEH.N0000",
+      "symbols": [
+        "NEH.N0000"
+      ],
+      "name": "THE NUWARA ELIYA HOTELS COMPANY PLC",
+      "gics_sector_code": "2530",
+      "gics_sector_name": "Consumer Services",
+      "cse_sector_symbol": "CS",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Owners and operators of \"Grand Hotel\"-Nuwara Eliya."
+    },
+    {
+      "base_symbol": "NHL",
+      "primary_symbol": "NHL.N0000",
+      "symbols": [
+        "NHL.N0000"
+      ],
+      "name": "NAWALOKA HOSPITALS PLC",
+      "gics_sector_code": "3510",
+      "gics_sector_name": "Health Care Equipment & Services",
+      "cse_sector_symbol": "HES",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": null
+    },
+    {
+      "base_symbol": "NTB",
+      "primary_symbol": "NTB.N0000",
+      "symbols": [
+        "NTB.N0000",
+        "NTB.X0000"
+      ],
+      "name": "NATIONS TRUST BANK PLC",
+      "gics_sector_code": "4010",
+      "gics_sector_name": "Banks",
+      "cse_sector_symbol": "BNK",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Commercial Banking"
+    },
+    {
+      "base_symbol": "ODEL",
+      "primary_symbol": "ODEL.N0000",
+      "symbols": [
+        "ODEL.N0000"
+      ],
+      "name": "ODEL PLC",
+      "gics_sector_code": "2550",
+      "gics_sector_name": "Retailing",
+      "cse_sector_symbol": "RET",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": null
+    },
+    {
+      "base_symbol": "OFEQ",
+      "primary_symbol": "OFEQ.N0000",
+      "symbols": [
+        "OFEQ.N0000"
+      ],
+      "name": "OFFICE EQUIPMENT PLC",
+      "gics_sector_code": "2010",
+      "gics_sector_name": "Capital Goods",
+      "cse_sector_symbol": "CG",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Sale of Office Equipment and Rendering of Allied Services."
+    },
+    {
+      "base_symbol": "ONAL",
+      "primary_symbol": "ONAL.N0000",
+      "symbols": [
+        "ONAL.N0000"
+      ],
+      "name": "ON'ALLY HOLDINGS PLC",
+      "gics_sector_code": "6020",
+      "gics_sector_name": "Real Estate Management & Development",
+      "cse_sector_symbol": "RE",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Property Developers, Letting of shop,Office Space."
+    },
+    {
+      "base_symbol": "OSEA",
+      "primary_symbol": "OSEA.N0000",
+      "symbols": [
+        "OSEA.N0000"
+      ],
+      "name": "OVERSEAS REALTY (CEYLON) PLC",
+      "gics_sector_code": "6020",
+      "gics_sector_name": "Real Estate Management & Development",
+      "cse_sector_symbol": "RE",
+      "secondary_sectors": [
+        "2530"
+      ],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Development of property for investment,property management & Restaurant operation."
+    },
+    {
+      "base_symbol": "PABC",
+      "primary_symbol": "PABC.N0000",
+      "symbols": [
+        "PABC.N0000"
+      ],
+      "name": "PAN ASIA BANKING CORPORATION PLC",
+      "gics_sector_code": "4010",
+      "gics_sector_name": "Banks",
+      "cse_sector_symbol": "BNK",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Banking & related Financial Services."
+    },
+    {
+      "base_symbol": "PACK",
+      "primary_symbol": "PACK.N0000",
+      "symbols": [
+        "PACK.N0000"
+      ],
+      "name": "Ex-pack Corrugated Cartons PLC",
+      "gics_sector_code": "1510",
+      "gics_sector_name": "Materials",
+      "cse_sector_symbol": "MAT",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Manufacturer and Marketer of high quality printed corrugated cartons to an infinite range of customized high quality packaging solutions for both Sri Lankan and export markets. Ex-pack Corrugated Cartons Limited provides conception, design, prototyping & production of die cut, laminated, telescopic & value added cartons to suit the bespoke packaging requirements of clients."
+    },
+    {
+      "base_symbol": "PALM",
+      "primary_symbol": "PALM.N0000",
+      "symbols": [
+        "PALM.N0000"
+      ],
+      "name": "PALM GARDEN HOTELS PLC",
+      "gics_sector_code": "2530",
+      "gics_sector_name": "Consumer Services",
+      "cse_sector_symbol": "CS",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Owners & Operators of Palm Garden Hotel"
+    },
+    {
+      "base_symbol": "PAP",
+      "primary_symbol": "PAP.N0000",
+      "symbols": [
+        "PAP.N0000"
+      ],
+      "name": "PANASIAN POWER PLC",
+      "gics_sector_code": "5510",
+      "gics_sector_name": "Utilities",
+      "cse_sector_symbol": "UTI",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": null
+    },
+    {
+      "base_symbol": "PARA",
+      "primary_symbol": "PARA.N0000",
+      "symbols": [
+        "PARA.N0000"
+      ],
+      "name": "PARAGON CEYLON PLC",
+      "gics_sector_code": "2020",
+      "gics_sector_name": "Commercial & Professional Services",
+      "cse_sector_symbol": "CPS",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Printing & sale of Paragon security register stationary,blank & pre printed computer continuous stationery."
+    },
+    {
+      "base_symbol": "PARQ",
+      "primary_symbol": "PARQ.N0000",
+      "symbols": [
+        "PARQ.N0000"
+      ],
+      "name": "SWISSTEK (CEYLON) PLC",
+      "gics_sector_code": "1510",
+      "gics_sector_name": "Materials",
+      "cse_sector_symbol": "MAT",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Manufacturers, Sellers and Installers of Flooring, Importers and Distributors of Janitorial Equipment, High Pressure Cleaners etc, fabricators & Installers of Aluminium Partitions etc."
+    },
+    {
+      "base_symbol": "PEG",
+      "primary_symbol": "PEG.N0000",
+      "symbols": [
+        "PEG.N0000"
+      ],
+      "name": "PEGASUS HOTELS OF CEYLON PLC",
+      "gics_sector_code": "2530",
+      "gics_sector_name": "Consumer Services",
+      "cse_sector_symbol": "CS",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Owners & Operators of Pegasus Reef Hotel"
+    },
+    {
+      "base_symbol": "PHAR",
+      "primary_symbol": "PHAR.N0000",
+      "symbols": [
+        "PHAR.N0000"
+      ],
+      "name": "COLOMBO CITY HOLDINGS PLC",
+      "gics_sector_code": "6020",
+      "gics_sector_name": "Real Estate Management & Development",
+      "cse_sector_symbol": "RE",
+      "secondary_sectors": [
+        "3510"
+      ],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Carrying on the business of dispensing chemists & retail dealers in pharmaceuticals."
+    },
+    {
+      "base_symbol": "PINS",
+      "primary_symbol": "PINS.N0000",
+      "symbols": [
+        "PINS.N0000"
+      ],
+      "name": "PEOPLE'S INSURANCE PLC",
+      "gics_sector_code": "4030",
+      "gics_sector_name": "Insurance",
+      "cse_sector_symbol": "INS",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": null
+    },
+    {
+      "base_symbol": "PKME",
+      "primary_symbol": "PKME.N0000",
+      "symbols": [
+        "PKME.N0000"
+      ],
+      "name": "DIGITAL MOBILITY SOLUTIONS LANKA PLC",
+      "gics_sector_code": "2030",
+      "gics_sector_name": "Transportation",
+      "cse_sector_symbol": "TRP",
+      "secondary_sectors": [],
+      "operating_segments": [
+        "Ride-Hailing Services",
+        "Food Delivery & Marketplace Solutions",
+        "On-Demand Trucking",
+        "Express Parcel & Courier Services",
+        "Rental, Long-Distance Transport & Event Bookings"
+      ],
+      "macro_sensitivities": [
+        "Domestic fuel prices and vehicle operating costs",
+        "Urban mobility and consumer discretionary spending",
+        "Digital adoption and smartphone penetration",
+        "Transport and gig-economy regulatory developments"
+      ],
+      "business_summary": "Digital Mobility Solutions Lanka PLC owns and operates PickMe, an integrated multi-service digital platform facilitating mobility, delivery, and logistics solutions across Sri Lanka. Its platform ecosystem connects consumers, independent drivers, and merchants across ride-hailing, food delivery, on-demand trucking, express parcel delivery, island-wide courier services, marketplace solutions, rental and long-distance transport, and real-time event bookings."
+    },
+    {
+      "base_symbol": "PLC",
+      "primary_symbol": "PLC.N0000",
+      "symbols": [
+        "PLC.N0000"
+      ],
+      "name": "PEOPLE'S LEASING & FINANCE PLC",
+      "gics_sector_code": "4020",
+      "gics_sector_name": "Diversified Financials",
+      "cse_sector_symbol": "DF",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": null
+    },
+    {
+      "base_symbol": "PLR",
+      "primary_symbol": "PLR.N0000",
+      "symbols": [
+        "PLR.N0000"
+      ],
+      "name": "PRIME LANDS RESIDENCIES PLC",
+      "gics_sector_code": "6020",
+      "gics_sector_name": "Real Estate Management & Development",
+      "cse_sector_symbol": "RE",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "The primary activity of the company is focused on residential real estate, and is involved in the development and sale of condominium and gated housing properties catering to all market segments and economic brackets of Sri Lanka."
+    },
+    {
+      "base_symbol": "PMB",
+      "primary_symbol": "PMB.N0000",
+      "symbols": [
+        "PMB.N0000"
+      ],
+      "name": "PMF FINANCE PLC",
+      "gics_sector_code": "4020",
+      "gics_sector_name": "Diversified Financials",
+      "cse_sector_symbol": "DF",
+      "secondary_sectors": [
+        "4010",
+        "6020"
+      ],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Lease Financing, Trade Financing, Corporate Finance and related Advisory Services, Investment Banking and Real estate Development."
+    },
+    {
+      "base_symbol": "RAL",
+      "primary_symbol": "RAL.N0000",
+      "symbols": [
+        "RAL.N0000"
+      ],
+      "name": "RENUKA AGRI FOODS PLC",
+      "gics_sector_code": "3020",
+      "gics_sector_name": "Food, Beverage & Tobacco",
+      "cse_sector_symbol": "FBT",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Involved in the manufacture of Coconut and other agricultural based food and beverage products for the local and International markets."
+    },
+    {
+      "base_symbol": "RCH",
+      "primary_symbol": "RCH.N0000",
+      "symbols": [
+        "RCH.N0000"
+      ],
+      "name": "RENUKA HOTELS PLC",
+      "gics_sector_code": "2530",
+      "gics_sector_name": "Consumer Services",
+      "cse_sector_symbol": "CS",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": null
+    },
+    {
+      "base_symbol": "RCL",
+      "primary_symbol": "RCL.N0000",
+      "symbols": [
+        "RCL.N0000"
+      ],
+      "name": "ROYAL CERAMICS LANKA PLC",
+      "gics_sector_code": "2010",
+      "gics_sector_name": "Capital Goods",
+      "cse_sector_symbol": "CG",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Manufacturer and dealers of Porcelain Ceramic Tiles."
+    },
+    {
+      "base_symbol": "REEF",
+      "primary_symbol": "REEF.N0000",
+      "symbols": [
+        "REEF.N0000"
+      ],
+      "name": "CITRUS LEISURE PLC",
+      "gics_sector_code": "2530",
+      "gics_sector_name": "Consumer Services",
+      "cse_sector_symbol": "CS",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Hoteliering, Owners & Operators of Hotel \" Reefcomber \" in Hikkaduwa."
+    },
+    {
+      "base_symbol": "RENU",
+      "primary_symbol": "RENU.N0000",
+      "symbols": [
+        "RENU.N0000"
+      ],
+      "name": "RENUKA CITY HOTELS PLC.",
+      "gics_sector_code": "2530",
+      "gics_sector_name": "Consumer Services",
+      "cse_sector_symbol": "CS",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Owners and Operators of \"Renuka City Hotels\"."
+    },
+    {
+      "base_symbol": "REXP",
+      "primary_symbol": "REXP.N0000",
+      "symbols": [
+        "REXP.N0000"
+      ],
+      "name": "RICHARD PIERIS EXPORTS PLC",
+      "gics_sector_code": "1510",
+      "gics_sector_name": "Materials",
+      "cse_sector_symbol": "MAT",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Manufacturing & Export of Rubber based products & manufacture of fillers for the rubber industry."
+    },
+    {
+      "base_symbol": "RFL",
+      "primary_symbol": "RFL.N0000",
+      "symbols": [
+        "RFL.N0000"
+      ],
+      "name": "RAMBODA FALLS PLC",
+      "gics_sector_code": "2530",
+      "gics_sector_name": "Consumer Services",
+      "cse_sector_symbol": "CS",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": null
+    },
+    {
+      "base_symbol": "RGEM",
+      "primary_symbol": "RGEM.N0000",
+      "symbols": [
+        "RGEM.N0000"
+      ],
+      "name": "RADIANT GEMS INTERNATIONAL PLC",
+      "gics_sector_code": "2520",
+      "gics_sector_name": "Consumer Durables & Apparel",
+      "cse_sector_symbol": "CDA",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Deals in Cutting, Polishing Heat Treatment & Marketing of Gem Stones."
+    },
+    {
+      "base_symbol": "RHL",
+      "primary_symbol": "RHL.N0000",
+      "symbols": [
+        "RHL.N0000",
+        "RHL.X0000"
+      ],
+      "name": "RENUKA HOLDINGS PLC",
+      "gics_sector_code": "2010",
+      "gics_sector_name": "Capital Goods",
+      "cse_sector_symbol": "CG",
+      "secondary_sectors": [
+        "3020",
+        "6020"
+      ],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Holding company of businesses in the sectors of Food and Beverage - consisting of Agri Food Exports, Organic Plantations, Consumer Brands and Dairy; and Property and Investment - consisting of property development, portfolio management and management services."
+    },
+    {
+      "base_symbol": "RHTL",
+      "primary_symbol": "RHTL.N0000",
+      "symbols": [
+        "RHTL.N0000"
+      ],
+      "name": "THE FORTRESS RESORTS PLC",
+      "gics_sector_code": "2530",
+      "gics_sector_name": "Consumer Services",
+      "cse_sector_symbol": "CS",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Business of Hoteliers."
+    },
+    {
+      "base_symbol": "RICH",
+      "primary_symbol": "RICH.N0000",
+      "symbols": [
+        "RICH.N0000"
+      ],
+      "name": "RICHARD PIERIS AND COMPANY PLC",
+      "gics_sector_code": "2010",
+      "gics_sector_name": "Capital Goods",
+      "cse_sector_symbol": "CG",
+      "secondary_sectors": [
+        "2030"
+      ],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Manufacturing Household & Industrial Products, Trading in Household, Industrial, Agricultural, Transport Products including servicing of same, Retreading of Tyres & Management of Estates, Fully equipped motor vehicle repair yard with lubrication & servicing bays, tyre retreading & agriculture"
+    },
+    {
+      "base_symbol": "RIL",
+      "primary_symbol": "RIL.N0000",
+      "symbols": [
+        "RIL.N0000"
+      ],
+      "name": "R I L PROPERTY PLC",
+      "gics_sector_code": "2550",
+      "gics_sector_name": "Retailing",
+      "cse_sector_symbol": "RET",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "An owner, developer and manager of Grade \"A\" commercial office space in select core markets in Colombo."
+    },
+    {
+      "base_symbol": "RPBH",
+      "primary_symbol": "RPBH.N0000",
+      "symbols": [
+        "RPBH.N0000"
+      ],
+      "name": "ROYAL PALMS BEACH HOTELS PLC",
+      "gics_sector_code": "2530",
+      "gics_sector_name": "Consumer Services",
+      "cse_sector_symbol": "CS",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Owners & Operators of \"Royal Palm Beach Hotel\" Waskaduwa."
+    },
+    {
+      "base_symbol": "RWSL",
+      "primary_symbol": "RWSL.N0000",
+      "symbols": [
+        "RWSL.N0000"
+      ],
+      "name": "RAIGAM WAYAMBA SALTERNS PLC",
+      "gics_sector_code": "3020",
+      "gics_sector_name": "Food, Beverage & Tobacco",
+      "cse_sector_symbol": "FBT",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": null
+    },
+    {
+      "base_symbol": "SAMP",
+      "primary_symbol": "SAMP.N0000",
+      "symbols": [
+        "SAMP.N0000"
+      ],
+      "name": "SAMPATH BANK PLC",
+      "gics_sector_code": "4010",
+      "gics_sector_name": "Banks",
+      "cse_sector_symbol": "BNK",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Commercial Banking."
+    },
+    {
+      "base_symbol": "SCAP",
+      "primary_symbol": "SCAP.N0000",
+      "symbols": [
+        "SCAP.N0000"
+      ],
+      "name": "SOFTLOGIC CAPITAL PLC",
+      "gics_sector_code": "4030",
+      "gics_sector_name": "Insurance",
+      "cse_sector_symbol": "INS",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": null
+    },
+    {
+      "base_symbol": "SDB",
+      "primary_symbol": "SDB.N0000",
+      "symbols": [
+        "SDB.N0000"
+      ],
+      "name": "SANASA DEVELOPMENT BANK PLC",
+      "gics_sector_code": "4010",
+      "gics_sector_name": "Banks",
+      "cse_sector_symbol": "BNK",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": null
+    },
+    {
+      "base_symbol": "SDF",
+      "primary_symbol": "SDF.N0000",
+      "symbols": [
+        "SDF.N0000"
+      ],
+      "name": "SARVODAYA DEVELOPMENT FINANCE PLC",
+      "gics_sector_code": "4020",
+      "gics_sector_name": "Diversified Financials",
+      "cse_sector_symbol": "DF",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": null
+    },
+    {
+      "base_symbol": "SEMB",
+      "primary_symbol": "SEMB.N0000",
+      "symbols": [
+        "SEMB.N0000",
+        "SEMB.X0000"
+      ],
+      "name": "SMB FINANCE PLC",
+      "gics_sector_code": "4020",
+      "gics_sector_name": "Diversified Financials",
+      "cse_sector_symbol": "DF",
+      "secondary_sectors": [
+        "6020"
+      ],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Money Market Activities, Property Development Activetes, Marketing of software Solutions."
+    },
+    {
+      "base_symbol": "SERV",
+      "primary_symbol": "SERV.N0000",
+      "symbols": [
+        "SERV.N0000"
+      ],
+      "name": "THE KINGSBURY PLC",
+      "gics_sector_code": "2530",
+      "gics_sector_name": "Consumer Services",
+      "cse_sector_symbol": "CS",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Hotelier"
+    },
+    {
+      "base_symbol": "SEYB",
+      "primary_symbol": "SEYB.N0000",
+      "symbols": [
+        "SEYB.N0000",
+        "SEYB.X0000"
+      ],
+      "name": "SEYLAN BANK PLC",
+      "gics_sector_code": "4010",
+      "gics_sector_name": "Banks",
+      "cse_sector_symbol": "BNK",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Commercial Banking."
+    },
+    {
+      "base_symbol": "SFCL",
+      "primary_symbol": "SFCL.N0000",
+      "symbols": [
+        "SFCL.N0000"
+      ],
+      "name": "SENKADAGALA FINANCE COMPANY PLC",
+      "gics_sector_code": "4020",
+      "gics_sector_name": "Diversified Financials",
+      "cse_sector_symbol": "DF",
+      "secondary_sectors": [
+        "6020"
+      ],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Provides financial accommodation in the form of finance leases, hire purchase and loans. Also provides real estate finance, trade finance, money market investment and accepts term deposits, Certificates of Deposit and savings accounts, which are operated by debit card at cash machines of nominated banks."
+    },
+    {
+      "base_symbol": "SFIN",
+      "primary_symbol": "SFIN.N0000",
+      "symbols": [
+        "SFIN.N0000"
+      ],
+      "name": "SINGER FINANCE LANKA PLC",
+      "gics_sector_code": "4020",
+      "gics_sector_name": "Diversified Financials",
+      "cse_sector_symbol": "DF",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": null
+    },
+    {
+      "base_symbol": "SHAW",
+      "primary_symbol": "SHAW.N0000",
+      "symbols": [
+        "SHAW.N0000"
+      ],
+      "name": "LEE HEDGES PLC",
+      "gics_sector_code": "6020",
+      "gics_sector_name": "Real Estate Management & Development",
+      "cse_sector_symbol": "RE",
+      "secondary_sectors": [
+        "3510"
+      ],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Importers, Agents and Distributors of Consumer Goods,Wines & Spirits, Pharmaceuticals and Automative Products. Manufacture and Export of Garments & manufacture of food products."
+    },
+    {
+      "base_symbol": "SHL",
+      "primary_symbol": "SHL.N0000",
+      "symbols": [
+        "SHL.N0000"
+      ],
+      "name": "SOFTLOGIC HOLDINGS PLC",
+      "gics_sector_code": "2010",
+      "gics_sector_name": "Capital Goods",
+      "cse_sector_symbol": "CG",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": null
+    },
+    {
+      "base_symbol": "SHOT",
+      "primary_symbol": "SHOT.N0000",
+      "symbols": [
+        "SHOT.N0000",
+        "SHOT.X0000"
+      ],
+      "name": "SERENDIB HOTELS PLC",
+      "gics_sector_code": "2530",
+      "gics_sector_name": "Consumer Services",
+      "cse_sector_symbol": "CS",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Hoteliers"
+    },
+    {
+      "base_symbol": "SIGV",
+      "primary_symbol": "SIGV.N0000",
+      "symbols": [
+        "SIGV.N0000"
+      ],
+      "name": "SIGIRIYA VILLAGE HOTELS PLC",
+      "gics_sector_code": "2530",
+      "gics_sector_name": "Consumer Services",
+      "cse_sector_symbol": "CS",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Hoteliers."
+    },
+    {
+      "base_symbol": "SIL",
+      "primary_symbol": "SIL.N0000",
+      "symbols": [
+        "SIL.N0000"
+      ],
+      "name": "SAMSON INTERNATIONAL PLC",
+      "gics_sector_code": "1510",
+      "gics_sector_name": "Materials",
+      "cse_sector_symbol": "MAT",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Manufacturing and export of unhardened vulcanized rubber products"
+    },
+    {
+      "base_symbol": "SING",
+      "primary_symbol": "SING.N0000",
+      "symbols": [
+        "SING.N0000"
+      ],
+      "name": "STANDARD CAPITAL PLC",
+      "gics_sector_code": "6020",
+      "gics_sector_name": "Real Estate Management & Development",
+      "cse_sector_symbol": "RE",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Manufacture and sale of Sulphuric Acid and Aluminium Sulphate."
+    },
+    {
+      "base_symbol": "SINH",
+      "primary_symbol": "SINH.N0000",
+      "symbols": [
+        "SINH.N0000"
+      ],
+      "name": "SINGHE HOSPITALS PLC",
+      "gics_sector_code": "3510",
+      "gics_sector_name": "Health Care Equipment & Services",
+      "cse_sector_symbol": "HES",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": null
+    },
+    {
+      "base_symbol": "SINS",
+      "primary_symbol": "SINS.N0000",
+      "symbols": [
+        "SINS.N0000"
+      ],
+      "name": "SINGER (SRI LANKA) PLC",
+      "gics_sector_code": "2550",
+      "gics_sector_name": "Retailing",
+      "cse_sector_symbol": "RET",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Trading in Sewing Machines , Industrial Machines , Electric & Electronic Equipments & Consumer Durables , Personal Computers , Agricultural Implements & Financial Services , Manufacturers of furniture & Agricultural Equipment"
+    },
+    {
+      "base_symbol": "SIRA",
+      "primary_symbol": "SIRA.N0000",
+      "symbols": [
+        "SIRA.N0000"
+      ],
+      "name": "SIERRA CABLES PLC",
+      "gics_sector_code": "2010",
+      "gics_sector_name": "Capital Goods",
+      "cse_sector_symbol": "CG",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Sierra Cables PLC is a leading Sri Lankan manufacturer of copper and aluminum cables for local and international markets, serving Asia, Eastern Europe, Oceania, North America, and Africa. Committed to quality and customer satisfaction, the company’s products meet applicable SLS, UL, IEC, BS, ASTM, AS, NZS, NFC and JIS standards, with operations supported by ISO-certified management systems. The company remains committed to delivering reliable cable solutions and exceptional service to customers worldwide."
+    },
+    {
+      "base_symbol": "SLND",
+      "primary_symbol": "SLND.N0000",
+      "symbols": [
+        "SLND.N0000"
+      ],
+      "name": "SERENDIB LAND PLC",
+      "gics_sector_code": "6020",
+      "gics_sector_name": "Real Estate Management & Development",
+      "cse_sector_symbol": "RE",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Property Developer."
+    },
+    {
+      "base_symbol": "SLTL",
+      "primary_symbol": "SLTL.N0000",
+      "symbols": [
+        "SLTL.N0000"
+      ],
+      "name": "SRI LANKA TELECOM PLC",
+      "gics_sector_code": "5010",
+      "gics_sector_name": "Telecommunication Services",
+      "cse_sector_symbol": "TEL",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "A broad portfolio of telecommunication services, the main activity being domestic & international Telephone Services."
+    },
+    {
+      "base_symbol": "SMOT",
+      "primary_symbol": "SMOT.N0000",
+      "symbols": [
+        "SMOT.N0000"
+      ],
+      "name": "SATHOSA MOTORS PLC",
+      "gics_sector_code": "2550",
+      "gics_sector_name": "Retailing",
+      "cse_sector_symbol": "RET",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Import and sell motor vehicles, spare parts, and marine engines, as well as provide vehicle repair and maintenance services."
+    },
+    {
+      "base_symbol": "SOY",
+      "primary_symbol": "SOY.N0000",
+      "symbols": [
+        "SOY.N0000"
+      ],
+      "name": "CONVENIENCE FOODS LANKA PLC",
+      "gics_sector_code": "3020",
+      "gics_sector_name": "Food, Beverage & Tobacco",
+      "cse_sector_symbol": "FBT",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Manufacture and Marketing of Textured Soya Protein (TSP) and other Food Products."
+    },
+    {
+      "base_symbol": "SPEN",
+      "primary_symbol": "SPEN.N0000",
+      "symbols": [
+        "SPEN.N0000"
+      ],
+      "name": "AITKEN SPENCE PLC",
+      "gics_sector_code": "2010",
+      "gics_sector_name": "Capital Goods",
+      "cse_sector_symbol": "CG",
+      "secondary_sectors": [
+        "2030",
+        "2530",
+        "6020"
+      ],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Tourism,Cargo Handling, Printing & Packing,Garment Manufacture, Property Development, Estate Management."
+    },
+    {
+      "base_symbol": "STAF",
+      "primary_symbol": "STAF.N0000",
+      "symbols": [
+        "STAF.N0000"
+      ],
+      "name": "DOLPHIN HOTELS PLC",
+      "gics_sector_code": "2530",
+      "gics_sector_name": "Consumer Services",
+      "cse_sector_symbol": "CS",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Owners and Operators of \" Club Hotels Dolphin \"."
+    },
+    {
+      "base_symbol": "SUN",
+      "primary_symbol": "SUN.N0000",
+      "symbols": [
+        "SUN.N0000"
+      ],
+      "name": "SUNSHINE HOLDINGS PLC",
+      "gics_sector_code": "3020",
+      "gics_sector_name": "Food, Beverage & Tobacco",
+      "cse_sector_symbol": "FBT",
+      "secondary_sectors": [
+        "3510"
+      ],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "A conglomerate operating in the Healthcare, Consumer Goods, and Agribusiness sectors."
+    },
+    {
+      "base_symbol": "SWAD",
+      "primary_symbol": "SWAD.N0000",
+      "symbols": [
+        "SWAD.N0000"
+      ],
+      "name": "SWADESHI INDUSTRIAL WORKS  PLC",
+      "gics_sector_code": "3030",
+      "gics_sector_name": "Household & Personal Products",
+      "cse_sector_symbol": "HPP",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Manufacturers of Toilets and Household Soaps, Talcum Powder, Toilet Requisites, Disinfectants,etc."
+    },
+    {
+      "base_symbol": "TAFL",
+      "primary_symbol": "TAFL.N0000",
+      "symbols": [
+        "TAFL.N0000"
+      ],
+      "name": "THREE ACRE FARMS PLC",
+      "gics_sector_code": "3020",
+      "gics_sector_name": "Food, Beverage & Tobacco",
+      "cse_sector_symbol": "FBT",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Poultry Farming and Sale of day old Chicks"
+    },
+    {
+      "base_symbol": "TAJ",
+      "primary_symbol": "TAJ.N0000",
+      "symbols": [
+        "TAJ.N0000"
+      ],
+      "name": "TAL LANKA HOTELS PLC",
+      "gics_sector_code": "2530",
+      "gics_sector_name": "Consumer Services",
+      "cse_sector_symbol": "CS",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Owners & operators of \"Taj Samudra \" hotel - Colombo"
+    },
+    {
+      "base_symbol": "TANG",
+      "primary_symbol": "TANG.N0000",
+      "symbols": [
+        "TANG.N0000"
+      ],
+      "name": "TANGERINE BEACH HOTELS PLC",
+      "gics_sector_code": "2530",
+      "gics_sector_name": "Consumer Services",
+      "cse_sector_symbol": "CS",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Hotelliering"
+    },
+    {
+      "base_symbol": "TAP",
+      "primary_symbol": "TAP.N0000",
+      "symbols": [
+        "TAP.N0000"
+      ],
+      "name": "AMBEON CAPITAL PLC",
+      "gics_sector_code": "2520",
+      "gics_sector_name": "Consumer Durables & Apparel",
+      "cse_sector_symbol": "CDA",
+      "secondary_sectors": [
+        "6020"
+      ],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Diversified investment holding company and the holding company of the Ambeon Group, with business interests spanning financial services, fast-moving consumer goods (FMCG), information technology, property development and strategic investments."
+    },
+    {
+      "base_symbol": "TESS",
+      "primary_symbol": "TESS.N0000",
+      "symbols": [
+        "TESS.N0000",
+        "TESS.X0000"
+      ],
+      "name": "TESS AGRO PLC",
+      "gics_sector_code": "3010",
+      "gics_sector_name": "Food & Staples Retailing",
+      "cse_sector_symbol": "FSR",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Provision of Cold Chain Facility for Perishables and export of fruits, Vegetables & marin Products."
+    },
+    {
+      "base_symbol": "TILE",
+      "primary_symbol": "TILE.N0000",
+      "symbols": [
+        "TILE.N0000"
+      ],
+      "name": "LANKA TILES PLC",
+      "gics_sector_code": "2010",
+      "gics_sector_name": "Capital Goods",
+      "cse_sector_symbol": "CG",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Manufactures and Sellers of Glazed Ceramic floor tiles."
+    },
+    {
+      "base_symbol": "TJL",
+      "primary_symbol": "TJL.N0000",
+      "symbols": [
+        "TJL.N0000"
+      ],
+      "name": "TEEJAY LANKA PLC",
+      "gics_sector_code": "2520",
+      "gics_sector_name": "Consumer Durables & Apparel",
+      "cse_sector_symbol": "CDA",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": null
+    },
+    {
+      "base_symbol": "TKYO",
+      "primary_symbol": "TKYO.N0000",
+      "symbols": [
+        "TKYO.N0000",
+        "TKYO.X0000"
+      ],
+      "name": "TOKYO CEMENT COMPANY (LANKA) PLC",
+      "gics_sector_code": "1510",
+      "gics_sector_name": "Materials",
+      "cse_sector_symbol": "MAT",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Manufactures of Portland Cement, Pozzolana cement, Masonry Cement and Ready Mixed Concrete."
+    },
+    {
+      "base_symbol": "TPL",
+      "primary_symbol": "TPL.N0000",
+      "symbols": [
+        "TPL.N0000"
+      ],
+      "name": "TALAWAKELLE TEA ESTATES PLC",
+      "gics_sector_code": "3020",
+      "gics_sector_name": "Food, Beverage & Tobacco",
+      "cse_sector_symbol": "FBT",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Cultivation & Manufacture of black tea."
+    },
+    {
+      "base_symbol": "TRAN",
+      "primary_symbol": "TRAN.N0000",
+      "symbols": [
+        "TRAN.N0000"
+      ],
+      "name": "TRANS ASIA HOTELS PLC",
+      "gics_sector_code": "2530",
+      "gics_sector_name": "Consumer Services",
+      "cse_sector_symbol": "CS",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Hoteliering"
+    },
+    {
+      "base_symbol": "TSML",
+      "primary_symbol": "TSML.N0000",
+      "symbols": [
+        "TSML.N0000"
+      ],
+      "name": "TEA SMALLHOLDER FACTORIES PLC",
+      "gics_sector_code": "3020",
+      "gics_sector_name": "Food, Beverage & Tobacco",
+      "cse_sector_symbol": "FBT",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Process green leaves purchased from tea smallholders and the sale of processed black tea."
+    },
+    {
+      "base_symbol": "TYRE",
+      "primary_symbol": "TYRE.N0000",
+      "symbols": [
+        "TYRE.N0000"
+      ],
+      "name": "KELANI TYRES PLC",
+      "gics_sector_code": "2510",
+      "gics_sector_name": "Automobiles & Components",
+      "cse_sector_symbol": "A&C",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Manufacturing tyres and tubes and marketing locally and internationally and in importing tyres of certain sizes to meet the market deficit."
+    },
+    {
+      "base_symbol": "UAL",
+      "primary_symbol": "UAL.N0000",
+      "symbols": [
+        "UAL.N0000"
+      ],
+      "name": "UNION ASSURANCE PLC",
+      "gics_sector_code": "4030",
+      "gics_sector_name": "Insurance",
+      "cse_sector_symbol": "INS",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Life Insurance"
+    },
+    {
+      "base_symbol": "UBC",
+      "primary_symbol": "UBC.N0000",
+      "symbols": [
+        "UBC.N0000"
+      ],
+      "name": "UNION BANK OF COLOMBO PLC",
+      "gics_sector_code": "4010",
+      "gics_sector_name": "Banks",
+      "cse_sector_symbol": "BNK",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": null
+    },
+    {
+      "base_symbol": "UBF",
+      "primary_symbol": "UBF.N0000",
+      "symbols": [
+        "UBF.N0000"
+      ],
+      "name": "UB FINANCE PLC",
+      "gics_sector_code": "4020",
+      "gics_sector_name": "Diversified Financials",
+      "cse_sector_symbol": "DF",
+      "secondary_sectors": [
+        "6020"
+      ],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "UB Finance Co. Ltd. is a Finance Company licensed by the Monetary Board of the Central Bank of Sri Lanka. The Company specializes in asset-backed financing for the Retail and SME including fixed deposits, savings, leasing, loans and mortgages to easy-draft, real estate and gold loan solutions."
+    },
+    {
+      "base_symbol": "UCAR",
+      "primary_symbol": "UCAR.N0000",
+      "symbols": [
+        "UCAR.N0000"
+      ],
+      "name": "UNION CHEMICALS LANKA PLC",
+      "gics_sector_code": "1510",
+      "gics_sector_name": "Materials",
+      "cse_sector_symbol": "MAT",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Manufacturing, Importing and Marketing of a Wide Range of Emulsions and Adhesives & Silicons, Surfactants for the Paint, Textile & Adhesive Industries in Sri Lanka."
+    },
+    {
+      "base_symbol": "UDPL",
+      "primary_symbol": "UDPL.N0000",
+      "symbols": [
+        "UDPL.N0000"
+      ],
+      "name": "UDAPUSSELLAWA  PLANTATIONS PLC",
+      "gics_sector_code": "3020",
+      "gics_sector_name": "Food, Beverage & Tobacco",
+      "cse_sector_symbol": "FBT",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Cultivation, Processing & Sale of Tea & Rubber, coconut & Other Miner Crops."
+    },
+    {
+      "base_symbol": "UML",
+      "primary_symbol": "UML.N0000",
+      "symbols": [
+        "UML.N0000"
+      ],
+      "name": "UNITED MOTORS LANKA PLC",
+      "gics_sector_code": "2550",
+      "gics_sector_name": "Retailing",
+      "cse_sector_symbol": "RET",
+      "secondary_sectors": [
+        "1010",
+        "5510"
+      ],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Import and distribution of brand new Mitsubishi and Fuso vehicles, genuine spare parts of brands represented by the Group, provision of workshop facilities for repairs and lubrication services of vehicles. Import and distribution of Valvoline lubricants and Simoniz and Eagleone car care products. Import and distribution of LiuGong concrete mixing equipment. Import and distribution of 3D printing equipment and providing related services. The Company also operate 2MW roof mounted solar power project in Ratmalana and Orugodawatte."
+    },
+    {
+      "base_symbol": "VFIN",
+      "primary_symbol": "VFIN.N0000",
+      "symbols": [
+        "VFIN.N0000"
+      ],
+      "name": "VALLIBEL FINANCE PLC",
+      "gics_sector_code": "4020",
+      "gics_sector_name": "Diversified Financials",
+      "cse_sector_symbol": "DF",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": null
+    },
+    {
+      "base_symbol": "VLL",
+      "primary_symbol": "VLL.N0000",
+      "symbols": [
+        "VLL.N0000",
+        "VLL.X0000"
+      ],
+      "name": "VIDULLANKA PLC",
+      "gics_sector_code": "5510",
+      "gics_sector_name": "Utilities",
+      "cse_sector_symbol": "UTI",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Produce And Transmit Electrical Energy To The National Grid"
+    },
+    {
+      "base_symbol": "VONE",
+      "primary_symbol": "VONE.N0000",
+      "symbols": [
+        "VONE.N0000"
+      ],
+      "name": "VALLIBEL ONE PLC",
+      "gics_sector_code": "5510",
+      "gics_sector_name": "Utilities",
+      "cse_sector_symbol": "UTI",
+      "secondary_sectors": [
+        "1510",
+        "2530",
+        "3510",
+        "4020"
+      ],
+      "operating_segments": [
+        "Lifestyle",
+        "Finance",
+        "Aluminium",
+        "Leisure",
+        "Consumer Goods",
+        "Healthcare",
+        "Packaging",
+        "Other"
+      ],
+      "macro_sensitivities": [
+        "Sri Lanka interest rates and credit conditions",
+        "Domestic consumer spending and construction activity",
+        "Sri Lanka tourist arrivals and leisure demand",
+        "Global aluminium and packaging raw material prices",
+        "LKR exchange rate and import costs"
+      ],
+      "business_summary": "Vallibel One PLC is a Sri Lankan diversified holding company with operating subsidiaries and associate businesses spanning multiple industrial, financial, and consumer sectors. Based on its sector reporting structure, the group's operations encompass lifestyle, finance, aluminium, leisure, consumer goods, healthcare, packaging, and other diversified activities."
+    },
+    {
+      "base_symbol": "VPEL",
+      "primary_symbol": "VPEL.N0000",
+      "symbols": [
+        "VPEL.N0000"
+      ],
+      "name": "VALLIBEL POWER ERATHNA PLC",
+      "gics_sector_code": "1010",
+      "gics_sector_name": "Energy",
+      "cse_sector_symbol": "EGY",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Generate and supply electric power to the national grid"
+    },
+    {
+      "base_symbol": "WAPO",
+      "primary_symbol": "WAPO.N0000",
+      "symbols": [
+        "WAPO.N0000"
+      ],
+      "name": "GALLE FACE CAPITAL PARTNERS PLC",
+      "gics_sector_code": "4020",
+      "gics_sector_name": "Diversified Financials",
+      "cse_sector_symbol": "DF",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Holding and managing of an investment portfolio"
+    },
+    {
+      "base_symbol": "WATA",
+      "primary_symbol": "WATA.N0000",
+      "symbols": [
+        "WATA.N0000"
+      ],
+      "name": "WATAWALA  PLANTATIONS  PLC",
+      "gics_sector_code": "3020",
+      "gics_sector_name": "Food, Beverage & Tobacco",
+      "cse_sector_symbol": "FBT",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "A diversified Agribusiness focusing on cultivation of Palm Oil and Dairy business."
+    },
+    {
+      "base_symbol": "WIND",
+      "primary_symbol": "WIND.N0000",
+      "symbols": [
+        "WIND.N0000"
+      ],
+      "name": "WINDFORCE PLC",
+      "gics_sector_code": "1010",
+      "gics_sector_name": "Energy",
+      "cse_sector_symbol": "EGY",
+      "secondary_sectors": [
+        "5510"
+      ],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "WindForce PLC is a diversified renewable energy company with a strong local and international footprint, engaged in the ownership, development, and operation of renewable energy assets and provides end-to-end EPC and O&M services across wind, solar, and small hydro technologies, develops advanced Battery Energy Storage Systems, and generates and delivers clean electrical energy to national grids."
+    },
+    {
+      "base_symbol": "WLTH",
+      "primary_symbol": "WLTH.N0000",
+      "symbols": [
+        "WLTH.N0000"
+      ],
+      "name": "WEALTHTRUST SECURITIES PLC",
+      "gics_sector_code": "4020",
+      "gics_sector_name": "Diversified Financials",
+      "cse_sector_symbol": "DF",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": null
+    },
+    {
+      "base_symbol": "YORK",
+      "primary_symbol": "YORK.N0000",
+      "symbols": [
+        "YORK.N0000"
+      ],
+      "name": "YORK ARCADE HOLDINGS PLC",
+      "gics_sector_code": "6020",
+      "gics_sector_name": "Real Estate Management & Development",
+      "cse_sector_symbol": "RE",
+      "secondary_sectors": [],
+      "operating_segments": [],
+      "macro_sensitivities": [],
+      "business_summary": "Development of Real Estate approved by the Urban Development Authority."
+    }
+  ]
+}
