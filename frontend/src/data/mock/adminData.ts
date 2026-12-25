@@ -14,6 +14,23 @@ export interface SystemConfig {
       pollingFrequencySeconds: number;
       status: 'Connected' | 'Degraded' | 'Offline';
     };
+    cseBackup: {
+      enabled: boolean;
+      providerName: string;
+      endpointUrl: string;
+      apiKey: string;
+      failoverThreshold: number;
+      recoveryCooldownSeconds: number;
+      status: 'Standby' | 'Active' | 'Degraded' | 'Offline';
+    };
+    newsApi: {
+      providerName: string;
+      apiKey: string;
+      baseUrl: string;
+      rateLimitPerMin: number;
+      syncIntervalMinutes: number;
+      status: 'Connected' | 'Degraded' | 'Offline';
+    };
   };
   ingestion: {
     maxBatchSize: number;
@@ -46,9 +63,26 @@ export const INITIAL_SYSTEM_CONFIG: SystemConfig = {
       status: 'Connected',
     },
     cseDataSource: {
-      endpointUrl: 'https://stream.cse.market.internal/v2/feed',
-      authToken: 'cse_sec_token_948a',
+      endpointUrl: 'https://www.cse.lk/api',
+      authToken: '',
       pollingFrequencySeconds: 15,
+      status: 'Connected',
+    },
+    cseBackup: {
+      enabled: true,
+      providerName: 'TradingView CSELK (Free Backup)',
+      endpointUrl: 'CSELK',
+      apiKey: '',
+      failoverThreshold: 3,
+      recoveryCooldownSeconds: 300,
+      status: 'Standby',
+    },
+    newsApi: {
+      providerName: 'EconomyNext / NewsAPI',
+      apiKey: '',
+      baseUrl: 'https://economynext.com/wp-json/wp/v2/posts',
+      rateLimitPerMin: 120,
+      syncIntervalMinutes: 15,
       status: 'Connected',
     },
   },

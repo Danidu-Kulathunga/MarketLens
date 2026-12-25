@@ -22,9 +22,13 @@ export const DataManagementPage: React.FC = () => {
     setTimeout(() => setIsRefreshing(false), 500);
   };
 
-  const handleRetryTwelveData = () => {
+  const handleRetrySource = (sourceId: string) => {
     setSources((prev) =>
-      prev.map((s) => (s.source === 'Twelve Data' ? { ...s, hasAlert: false } : s))
+      prev.map((s) =>
+        s.id === sourceId
+          ? { ...s, hasAlert: false, status: s.role === 'Backup' ? 'Standby' : 'Active', lastUpdated: 'Just now' }
+          : s
+      )
     );
   };
 
@@ -72,9 +76,9 @@ export const DataManagementPage: React.FC = () => {
         />
         <StatCard
           title="Active Ingestion Feeds"
-          value="4 Data Sources"
+          value={`${sources.length} Data Sources`}
           icon={<Database className="w-5 h-5 text-blue-600" />}
-          subtext="Twelve Data, CSE, SEC, CSV"
+          subtext="Universal, CSE Primary + Backup, News, CSV"
         />
         <StatCard
           title="Quality Issues"
@@ -87,7 +91,7 @@ export const DataManagementPage: React.FC = () => {
       </div>
 
       {/* Provider Cards */}
-      <DataSourceHealthCards sources={sources} onRetrySource={handleRetryTwelveData} />
+      <DataSourceHealthCards sources={sources} onRetrySource={handleRetrySource} />
 
       {/* Pipeline Progress and Tasks */}
       <PipelineProcessingTasks />
