@@ -1,0 +1,31 @@
+{
+  "quote": {
+    "symbol": "AAPL",
+    "exchange": "NASDAQ",
+    "currency": "USD",
+    "open": "222.50",
+    "high": "225.50",
+    "low": "222.10",
+    "close": "224.23",
+    "previous_close": "222.38",
+    "change": "1.85",
+    "percent_change": "0.83",
+    "volume": "48291000",
+    "timestamp": 1763629800
+  },
+  "time_series": {
+    "values": [
+      { "datetime": "2026-11-20", "open": "222.50", "high": "225.50", "low": "222.10", "close": "224.23", "volume": "48291000" },
+      { "datetime": "2026-11-19", "open": "220.00", "high": "223.00", "low": "219.50", "close": "222.38", "volume": "41000000" }
+    ]
+  },
+  "symbol_search": {
+    "data": [
+      { "symbol": "AAPL", "instrument_name": "Apple Inc", "exchange": "NASDAQ", "currency": "USD", "instrument_type": "Common Stock" }
+    ]
+  },
+  "api_usage": {
+    "current_usage": 12,
+    "plan_limit": 800
+  }
+}

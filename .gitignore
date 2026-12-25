@@ -62,6 +62,9 @@ uploaded_datasets/
 processed_data/
 model_weights/
 
+# Local historical market datasets
+2026 Q2 Data/
+
 # Editor and OS
 .vscode/*
 !.vscode/extensions.json
