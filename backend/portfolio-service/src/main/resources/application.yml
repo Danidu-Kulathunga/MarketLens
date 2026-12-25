@@ -22,6 +22,14 @@ spring:
 marketlens:
   auth:
     stub-enabled: ${AUTH_STUB_ENABLED:false}
+    jwt-secret: ${JWT_SECRET:dev-only-secret-change-me-0123456789abcdef}
+    jwt-issuer: ${JWT_ISSUER:marketlens-auth}
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
 
 management:
   endpoints:
