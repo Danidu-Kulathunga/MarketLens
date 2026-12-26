@@ -42,16 +42,20 @@ A canonical article is the standardized representation of a news article, regard
 
 ## 3. News API Endpoints
 
-**Base path:** `/api/v1`
+**Base path:** `/api/v1` (plus root `/health`)
 
-| Method | Endpoint | Purpose |
-|---|---|---|
-| GET | `/news/latest` | Retrieve the latest published articles |
-| GET | `/news/search` | Search articles using filters |
-| GET | `/news/companies/{symbol}` | Retrieve news related to a CSE company |
-| GET | `/news/{id}` | Retrieve one article by its unique ID |
+| Method | Endpoint | Response Model | Purpose |
+|---|---|---|---|
+| GET | `/health` | `HealthResponse` | Service liveness check (root path, outside `/api/v1`) |
+| GET | `/news/latest` | `ApiResponse[PaginatedArticles]` | Retrieve the latest published articles |
+| GET | `/news/search` | `ApiResponse[PaginatedArticles]` | Search articles using filters |
+| GET | `/news/companies/{symbol}` | `ApiResponse[PaginatedArticles]` | Retrieve news related to a CSE company |
+| GET | `/news/companies/{symbol}/context` | `ApiResponse[StockNewsContext]` | Retrieve deterministic 4-tier news intelligence context for a CSE company |
+| GET | `/news/{article_id}` | `ApiResponse[Article]` | Retrieve one article by its unique UUID |
+| GET | `/news/sentiment/{symbol}` | `SentimentOverview` | Retrieve live PostgreSQL-aggregated sentiment & risk stats for a symbol |
+| GET | `/news/articles` | `NewsArticle[]` | Legacy prototype mock route retained for `tests/test_news_service.py` compatibility |
 
-> **Routing Note:** All endpoints live under `/api/v1/news/` to align with `infrastructure/nginx/nginx.conf` routing (`news-service:8002`) and avoid colliding with future `/api/v1/companies/` market routes.
+> **Routing Note:** All news endpoints live under `/api/v1/news/` to align with `infrastructure/nginx/nginx.conf` routing (`news-service:8002`) and avoid colliding with future `/api/v1/companies/` market routes. In `app/routes.py`, `/companies/{symbol}/context` is registered before `/{article_id}` so path matching never collides.
 
 ### Example Requests
 
@@ -64,10 +68,14 @@ GET /api/v1/news/c47db4cf-674a-4d34-a8b5-740e5ab10d52
 **3. Company news**
 GET /api/v1/news/companies/COMB.N0000
 
-**4. Search news**
+**4. Company 4-tier news context**
+GET /api/v1/news/companies/COMB.N0000/context?days=14
+
+**5. Search news**
 GET /api/v1/news/search?keyword=banking
 
-All endpoints are proposed for v1 and subject to team contract review.
+**6. Company sentiment overview**
+GET /api/v1/news/sentiment/COMB.N0000?days=30
 
 
 
@@ -94,8 +102,11 @@ The `/news/latest`, `/news/search`, and `/news/companies/{symbol}` endpoints sup
 |---|---|---|
 | `GET /news/latest` | `source`, `category`, `page`, `pageSize` | Always sorted by `publishedAt` desc, `id` desc |
 | `GET /news/companies/{symbol}` | `source`, `category`, `from`, `to`, `sortBy`, `sortOrder`, `page`, `pageSize` | No `symbol` query param, since `{symbol}` is in the path |
+| `GET /news/companies/{symbol}/context` | `days` (`1..30`, default `14`) | Deterministic 4-tier context ranking (`stock`, `sector`, `sri_lanka`, `global`) |
 | `GET /news/search` | `keyword`, `symbol`, `source`, `category`, `from`, `to`, `sortBy`, `sortOrder`, `page`, `pageSize` | Supports full filtering, sorting, and pagination |
-| `GET /news/{id}` | None | Retrieves a single article by UUID |
+| `GET /news/{article_id}` | None | Retrieves a single article by UUID |
+| `GET /news/sentiment/{symbol}` | `days` (`1..365`, default `30`) | Aggregates non-market-wrap articles over the trailing window |
+| `GET /news/articles` | `ticker`, `limit` | Legacy prototype mock endpoint |
 
 ### Example Requests
 
@@ -159,12 +170,15 @@ News APIs follow the shared M1-01 response envelope.
 
 ### Standard Error Codes
 
-| Error Code | HTTP Status (Provisional) | Description |
+| Error Code | HTTP Status | Description |
 |---|---|---|
-| VALIDATION_ERROR | `400` (or `422`, pending M1-01) | Invalid search filters, dates or pagination |
-| NOT_FOUND | `404` | Requested article does not exist |
-| INVALID_SYMBOL | `400` | Invalid or unsupported company symbol |
+| VALIDATION_ERROR | `400` | Invalid search filters, dates, UUIDs, pagination, or unsupported query parameters |
+| NOT_FOUND | `404` | Requested article or company symbol does not exist |
+| INVALID_SYMBOL | `400` | Invalid or unsupported company symbol format (expected e.g. `COMB.N0000`) |
 | PROVIDER_ERROR | `502` | External news provider encountered an error |
+| INTERNAL_SERVER_ERROR | `500` | Unexpected server error (full traceback logged server-side) |
+
+All FastAPI validation errors (`RequestValidationError`), `StarletteHTTPException` responses, and unhandled server exceptions return the standard `ApiResponse` error envelope.
 
 ### Contract Alignment
 
@@ -217,3 +231,25 @@ Example response for:
 - `totalPages` is calculated from `totalItems` and `pageSize`.
 - Empty results return an empty `items` array.
 - The pagination structure is provisional until confirmed with M1-01.
+
+
+## 7. Intelligence Context & Sentiment Endpoints
+
+### `GET /api/v1/news/companies/{symbol}/context?days=14`
+
+Returns `ApiResponse[StockNewsContext]` with `camelCase` fields:
+
+- `companyProfile`: `symbol`, `name`, `baseSymbol`, `gicsSectorCode`, `gicsSectorName`, `secondarySectors`, `operatingSegments`, `macroSensitivities`
+- `windowDays`: Lookback window (`1..30`)
+- `generatedAt`: UTC ISO 8601 timestamp ending in `Z`
+- `tierCounts`: Counts by tier (`stock`, `sector`, `sri_lanka`, `global`)
+- `droppedNoiseCounts`: Filtered noise counts by tier
+- `dedupedStoryCount`: Near-duplicate stories suppressed by 48-hour Jaccard deduplication
+- `contextHashSha256`: Deterministic SHA-256 fingerprint of the selected context
+- `items`: Ranked `NewsContextItem[]` (`refId`, `tier`, `articleId`, `source`, `publishedAt`, `title`, `summary`, `url`, `sectorCodes`, `eventTypes`, `polarityScore`, `uncertaintyRiskScore`, `relevanceScore`, `selectionReason`)
+
+### `GET /api/v1/news/sentiment/{symbol}?days=30`
+
+Returns `SentimentOverview` (direct JSON object for backward compatibility with existing consumers/tests):
+
+- `symbol`, `overall_sentiment` (`bullish` | `bearish` | `neutral`), `average_score`, `article_count`, `bullish_pct`, `bearish_pct`, `neutral_pct`, `avg_uncertainty_risk`, `window_days`
