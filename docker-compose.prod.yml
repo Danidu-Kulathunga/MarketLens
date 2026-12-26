@@ -14,6 +14,7 @@ services:
       - news-service
       - pipeline-service
       - ai-service
+      - portfolio-service
     networks:
       - marketlens-network
     deploy:
@@ -49,6 +50,36 @@ services:
       - DB_NAME=${POSTGRES_DB}
       - DB_USER=${POSTGRES_USER}
       - DB_PASSWORD=${POSTGRES_PASSWORD}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - marketlens-network
+    deploy:
+      resources:
+        limits:
+          cpus: '1.5'
+          memory: 1024M
+
+  portfolio-service:
+    build:
+      context: backend/portfolio-service
+      dockerfile: Dockerfile
+    container_name: marketlens-portfolio-service-prod
+    restart: always
+    environment:
+      - PORT=8005
+      - DB_HOST=postgres
+      - DB_PORT=5432
+      - DB_NAME=${POSTGRES_DB}
+      - DB_USER=${POSTGRES_USER}
+      - DB_PASSWORD=${POSTGRES_PASSWORD}
+      - JWT_SECRET=${JWT_SECRET}
+      - JWT_ISSUER=${JWT_ISSUER:-marketlens-auth}
+      - AUTH_STUB_ENABLED=false
+      - MARKET_SERVICE_URL=http://market-service:8001
+      - MARKET_STUB_ENABLED=false
+      - MARKET_FALLBACK_TO_STUB=false
     depends_on:
       postgres:
         condition: service_healthy

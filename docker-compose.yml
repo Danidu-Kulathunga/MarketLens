@@ -21,6 +21,8 @@ services:
         condition: service_healthy
       ai-service:
         condition: service_healthy
+      portfolio-service:
+        condition: service_healthy
     networks:
       - marketlens-network
 
@@ -79,7 +81,37 @@ services:
       - marketlens-network
 
   # ============================================================================
-  # 4. Market Data Service (Member 1: Python)
+  # 4. Portfolio, Watchlist & Alert Service (Member 2: Java + Spring Boot)
+  # ============================================================================
+  portfolio-service:
+    build:
+      context: backend/portfolio-service
+      dockerfile: Dockerfile
+    container_name: marketlens-portfolio-service
+    restart: unless-stopped
+    environment:
+      - PORT=8005
+      - DB_HOST=postgres
+      - DB_PORT=5432
+      - DB_NAME=${POSTGRES_DB:-marketlens}
+      - DB_USER=${POSTGRES_USER:-marketlens_admin}
+      - DB_PASSWORD=${POSTGRES_PASSWORD:-marketlens_secret}
+      - JWT_SECRET=${JWT_SECRET:-dev-only-secret-change-me-0123456789abcdef}
+      - JWT_ISSUER=${JWT_ISSUER:-marketlens-auth}
+      - AUTH_STUB_ENABLED=${AUTH_STUB_ENABLED:-false}
+      - MARKET_SERVICE_URL=http://market-service:8001
+      - MARKET_STUB_ENABLED=${MARKET_STUB_ENABLED:-false}
+      - MARKET_FALLBACK_TO_STUB=${MARKET_FALLBACK_TO_STUB:-true}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "${PORTFOLIO_SERVICE_PORT:-8005}:8005"
+    networks:
+      - marketlens-network
+
+  # ============================================================================
+  # 5. Market Data Service (Member 1: Python)
   # ============================================================================
   market-service:
     build:
