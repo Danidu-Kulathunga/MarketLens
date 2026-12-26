@@ -19,6 +19,7 @@ import { WatchlistPage } from '@/features/watchlist/WatchlistPage';
 import { NewsPage } from '@/features/news/NewsPage';
 import { AIAnalystPage } from '@/features/ai/AIAnalystPage';
 import { APIAccessPage } from '@/features/api-access/APIAccessPage';
+import { NotificationsPage } from '@/features/notifications/NotificationsPage';
 
 // Data Manager Pages
 import { DataManagementPage } from '@/features/data-management/DataManagementPage';
@@ -125,6 +126,9 @@ export const AppRoutes: React.FC = () => {
         }
       >
         <Route index element={<RootRedirect />} />
+
+        {/* Shared Authenticated Routes (All Roles) */}
+        <Route path="notifications" element={<NotificationsPage />} />
 
         {/* Analyst Routes */}
         <Route
