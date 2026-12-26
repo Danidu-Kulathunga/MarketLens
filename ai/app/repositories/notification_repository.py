@@ -25,6 +25,7 @@ class NotificationRepository:
         title: str,
         message: str,
         link: Optional[str] = None,
+        created_at: Optional[datetime] = None,
     ) -> Notification:
         notification = Notification(
             user_id=user_id,
@@ -33,6 +34,8 @@ class NotificationRepository:
             message=message,
             link=link,
         )
+        if created_at is not None:
+            notification.created_at = created_at
         self.db.add(notification)
         self.db.commit()
         self.db.refresh(notification)
@@ -46,6 +49,10 @@ class NotificationRepository:
             Notification.user_id == user_id,
         )
         return self.db.scalars(stmt).first()
+
+    def exists_by_id(self, notification_id: uuid.UUID) -> bool:
+        stmt = select(Notification.id).where(Notification.id == notification_id)
+        return self.db.scalar(stmt) is not None
 
     def list_notifications(
         self,

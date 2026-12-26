@@ -1,9 +1,14 @@
 /**
  * MarketLens Unified API Client
  * Connects frontend features to the Nginx API Gateway (/api/v1/...)
- * Supports optional fallback data for legacy mock-backed callers, AbortSignal cancellation,
- * and typed error parsing for backend `{ success: false, error: { code, message } }` envelopes.
+ * Preserves structured MarketLens error codes (ApiError), supports AbortSignal cancellation,
+ * handles `{ success: false, error }` envelopes, and supports optional mock fallbacks.
  */
+
+export interface ApiErrorDetail {
+  field?: string | null;
+  issue: string;
+}
 
 export interface ApiResponse<T> {
   status?: 'success' | 'error';
@@ -12,11 +17,12 @@ export interface ApiResponse<T> {
   error?: {
     code: string;
     message: string;
-    details?: unknown;
+    details?: ApiErrorDetail[];
   } | null;
   meta?: {
     timestamp: string;
     version?: string;
+    requestId?: string;
   };
 }
 
@@ -27,12 +33,19 @@ export interface ApiRequestOptions {
 export class ApiError extends Error {
   public readonly status: number;
   public readonly code: string;
+  public readonly details: ApiErrorDetail[];
 
-  constructor(status: number, code: string, message: string) {
+  constructor(
+    status: number,
+    code: string,
+    message: string,
+    details: ApiErrorDetail[] = []
+  ) {
     super(message);
     this.name = 'ApiError';
     this.status = status;
     this.code = code;
+    this.details = details;
   }
 }
 
@@ -61,32 +74,63 @@ class ApiClient {
     };
   }
 
-  private async parseResponse<T>(response: Response): Promise<T> {
-    let json: ApiResponse<T> | null = null;
+  private async request<T>(
+    method: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE',
+    endpoint: string,
+    body?: unknown,
+    fallbackData?: T,
+    options?: ApiRequestOptions
+  ): Promise<T> {
     try {
-      json = (await response.json()) as ApiResponse<T>;
-    } catch {
-      json = null;
-    }
+      const response = await fetch(`${this.baseUrl}${endpoint}`, {
+        method,
+        headers: this.getHeaders(),
+        ...(body !== undefined ? { body: JSON.stringify(body) } : {}),
+        ...(options?.signal ? { signal: options.signal } : {}),
+      });
 
-    if (!response.ok) {
-      const code = json?.error?.code || 'HTTP_ERROR';
-      const message =
-        json?.error?.message || `HTTP error! status: ${response.status}`;
-      throw new ApiError(response.status, code, message);
-    }
+      let json: ApiResponse<T> | null = null;
+      try {
+        json = (await response.json()) as ApiResponse<T>;
+      } catch {
+        json = null;
+      }
 
-    if (json && json.success === false) {
-      const code = json.error?.code || 'API_ERROR';
-      const message = json.error?.message || 'The API request failed.';
-      throw new ApiError(response.status, code, message);
-    }
+      if (!response.ok) {
+        const code = json?.error?.code || `HTTP_${response.status}`;
+        const message =
+          json?.error?.message || `Request failed with status ${response.status}.`;
+        const details = json?.error?.details || [];
+        throw new ApiError(response.status, code, message, details);
+      }
 
-    if (json && json.data !== undefined) {
-      return json.data;
-    }
+      if (json && json.success === false) {
+        const code = json.error?.code || 'API_ERROR';
+        const message = json.error?.message || 'The API request failed.';
+        const details = json.error?.details || [];
+        throw new ApiError(response.status, code, message, details);
+      }
 
-    return json as unknown as T;
+      if (json && json.data !== undefined) {
+        return json.data;
+      }
+      return json as unknown as T;
+    } catch (error) {
+      if (isAbortError(error)) {
+        throw error;
+      }
+      if (fallbackData !== undefined) {
+        return fallbackData;
+      }
+      if (error instanceof ApiError) {
+        throw error;
+      }
+      throw new ApiError(
+        0,
+        'NETWORK_ERROR',
+        'Unable to reach the MarketLens server. Check your connection and try again.'
+      );
+    }
   }
 
   async get<T>(
@@ -94,49 +138,42 @@ class ApiClient {
     fallbackData?: T,
     options?: ApiRequestOptions
   ): Promise<T> {
-    try {
-      const response = await fetch(`${this.baseUrl}${endpoint}`, {
-        method: 'GET',
-        headers: this.getHeaders(),
-        signal: options?.signal,
-      });
-
-      return await this.parseResponse<T>(response);
-    } catch (error) {
-      if (isAbortError(error)) {
-        throw error;
-      }
-      if (fallbackData !== undefined) {
-        return fallbackData;
-      }
-      throw error;
-    }
+    return this.request<T>('GET', endpoint, undefined, fallbackData, options);
   }
 
   async post<T>(
     endpoint: string,
-    body: unknown,
+    body?: unknown,
     fallbackData?: T,
     options?: ApiRequestOptions
   ): Promise<T> {
-    try {
-      const response = await fetch(`${this.baseUrl}${endpoint}`, {
-        method: 'POST',
-        headers: this.getHeaders(),
-        body: JSON.stringify(body),
-        signal: options?.signal,
-      });
+    return this.request<T>('POST', endpoint, body, fallbackData, options);
+  }
 
-      return await this.parseResponse<T>(response);
-    } catch (error) {
-      if (isAbortError(error)) {
-        throw error;
-      }
-      if (fallbackData !== undefined) {
-        return fallbackData;
-      }
-      throw error;
-    }
+  async put<T>(
+    endpoint: string,
+    body?: unknown,
+    fallbackData?: T,
+    options?: ApiRequestOptions
+  ): Promise<T> {
+    return this.request<T>('PUT', endpoint, body, fallbackData, options);
+  }
+
+  async patch<T>(
+    endpoint: string,
+    body?: unknown,
+    fallbackData?: T,
+    options?: ApiRequestOptions
+  ): Promise<T> {
+    return this.request<T>('PATCH', endpoint, body, fallbackData, options);
+  }
+
+  async delete<T>(
+    endpoint: string,
+    fallbackData?: T,
+    options?: ApiRequestOptions
+  ): Promise<T> {
+    return this.request<T>('DELETE', endpoint, undefined, fallbackData, options);
   }
 }
 
