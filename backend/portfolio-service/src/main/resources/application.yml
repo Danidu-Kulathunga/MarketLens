@@ -24,6 +24,11 @@ marketlens:
     stub-enabled: ${AUTH_STUB_ENABLED:false}
     jwt-secret: ${JWT_SECRET:dev-only-secret-change-me-0123456789abcdef}
     jwt-issuer: ${JWT_ISSUER:marketlens-auth}
+  market:
+    base-url: ${MARKET_SERVICE_URL:http://market-service:8001}
+    stub-enabled: ${MARKET_STUB_ENABLED:false}
+    fallback-to-stub: ${MARKET_FALLBACK_TO_STUB:true}
+    timeout-ms: ${MARKET_TIMEOUT_MS:3000}
 
 springdoc:
   api-docs:
