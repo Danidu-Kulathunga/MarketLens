@@ -49,4 +49,4 @@ jobs:
 
       - name: Build Core Development Images
         run: |
-          docker compose build --parallel frontend api-gateway market-service news-service pipeline-service ai-service
+          docker compose build --parallel frontend api-gateway portfolio-service market-service news-service pipeline-service ai-service
