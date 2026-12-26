@@ -60,7 +60,7 @@ class ApiClient {
   }
 
   private async request<T>(
-    method: 'GET' | 'POST' | 'PATCH' | 'DELETE',
+    method: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE',
     endpoint: string,
     body?: unknown,
     fallbackData?: T
@@ -112,6 +112,10 @@ class ApiClient {
 
   async post<T>(endpoint: string, body?: unknown, fallbackData?: T): Promise<T> {
     return this.request<T>('POST', endpoint, body, fallbackData);
+  }
+
+  async put<T>(endpoint: string, body?: unknown, fallbackData?: T): Promise<T> {
+    return this.request<T>('PUT', endpoint, body, fallbackData);
   }
 
   async patch<T>(endpoint: string, body?: unknown, fallbackData?: T): Promise<T> {
