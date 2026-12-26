@@ -12,3 +12,9 @@ spring:
     enabled: true
     locations: classpath:db/migration/common
     table: portfolio_schema_history
+
+marketlens:
+  auth:
+    stub-enabled: false
+    jwt-secret: test-only-secret-change-me-0123456789abcdef
+    jwt-issuer: marketlens-auth
