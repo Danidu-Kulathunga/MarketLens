@@ -64,3 +64,31 @@ export interface CompanyOption {
   symbol: string;
   name: string;
 }
+
+export type BookmarkTag = 'Research' | 'Watch' | 'Bullish' | 'Bearish';
+
+export interface NewsBookmark {
+  id: number;
+  articleId: string;
+  tag: BookmarkTag;
+  note: string;
+  createdAt: string;
+  updatedAt: string;
+  article: CanonicalArticle;
+}
+
+export interface CreateBookmarkInput {
+  articleId: string;
+  tag?: BookmarkTag;
+  note?: string;
+}
+
+export interface UpdateBookmarkInput {
+  tag?: BookmarkTag;
+  note?: string;
+}
+
+export interface DeleteBookmarkResult {
+  deleted: boolean;
+  id: number;
+}

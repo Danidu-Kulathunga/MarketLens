@@ -2,16 +2,25 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import {
   ArrowLeft,
+  Bookmark,
+  Check,
   Clock,
   ExternalLink,
   Newspaper,
+  StickyNote,
   Tag,
+  Trash2,
 } from 'lucide-react';
 import { Badge, Button, Card, EmptyState, Skeleton } from '@/components/ui';
 import { ApiError, newsService } from '@/services/newsService';
-import { CanonicalArticle } from '@/types';
+import { BookmarkTag, CanonicalArticle, NewsBookmark } from '@/types';
 import { formatDate, formatRelativeTime } from '@/utils/formatters';
 import { NewsErrorState } from './components/NewsErrorState';
+import {
+  BOOKMARK_NOTE_MAX_LENGTH,
+  BOOKMARK_TAGS,
+  BOOKMARK_TAG_VARIANTS,
+} from './components/SavedArticleCard';
 
 function getSafeExternalUrl(url: string): string | null {
   try {
@@ -40,6 +49,14 @@ export const ArticleDetailPage: React.FC = () => {
     null
   );
   const [retryToken, setRetryToken] = useState(0);
+
+  const [bookmark, setBookmark] = useState<NewsBookmark | null>(null);
+  const [bookmarkBusy, setBookmarkBusy] = useState(false);
+  const [draftTag, setDraftTag] = useState<BookmarkTag>('Research');
+  const [draftNote, setDraftNote] = useState('');
+  const [noteSaving, setNoteSaving] = useState(false);
+  const [noteSavedFeedback, setNoteSavedFeedback] = useState(false);
+  const [bookmarkError, setBookmarkError] = useState<string | null>(null);
 
   useEffect(() => {
     if (!articleId.trim()) {
@@ -94,6 +111,119 @@ export const ArticleDetailPage: React.FC = () => {
   const handleRetry = useCallback(() => {
     setRetryToken((prev) => prev + 1);
   }, []);
+
+  // Load current bookmark state for this article without disrupting article display on error
+  useEffect(() => {
+    if (!article?.id) {
+      setBookmark(null);
+      return;
+    }
+
+    const controller = new AbortController();
+    newsService
+      .getBookmarks(undefined, controller.signal)
+      .then((list) => {
+        if (controller.signal.aborted) return;
+        const match = list.find((item) => item.articleId === article.id) ?? null;
+        setBookmark(match);
+        if (match) {
+          setDraftTag(match.tag);
+          setDraftNote(match.note);
+        }
+      })
+      .catch(() => {
+        // Silently ignore background bookmark fetch errors
+      });
+
+    return () => {
+      controller.abort();
+    };
+  }, [article?.id]);
+
+  const handleToggleBookmark = useCallback(async () => {
+    if (!article || bookmarkBusy) return;
+    setBookmarkBusy(true);
+    setBookmarkError(null);
+    setNoteSavedFeedback(false);
+    try {
+      if (bookmark) {
+        await newsService.deleteBookmark(bookmark.id);
+        setBookmark(null);
+        setDraftTag('Research');
+        setDraftNote('');
+      } else {
+        const created = await newsService.createBookmark({
+          articleId: article.id,
+          tag: 'Research',
+          note: '',
+        });
+        setBookmark(created);
+        setDraftTag(created.tag);
+        setDraftNote(created.note);
+      }
+    } catch (err: unknown) {
+      setBookmarkError(
+        err instanceof Error ? err.message : 'Unable to update bookmark.'
+      );
+    } finally {
+      setBookmarkBusy(false);
+    }
+  }, [article, bookmark, bookmarkBusy]);
+
+  const handleSaveNote = useCallback(
+    async (e: React.FormEvent) => {
+      e.preventDefault();
+      if (!bookmark || noteSaving) return;
+
+      const trimmed = draftNote.trim();
+      if (trimmed.length > BOOKMARK_NOTE_MAX_LENGTH) {
+        setBookmarkError(
+          `Research note must be at most ${BOOKMARK_NOTE_MAX_LENGTH} characters.`
+        );
+        return;
+      }
+
+      setNoteSaving(true);
+      setBookmarkError(null);
+      setNoteSavedFeedback(false);
+      try {
+        const updated = await newsService.updateBookmark(bookmark.id, {
+          tag: draftTag,
+          note: trimmed,
+        });
+        setBookmark(updated);
+        setDraftTag(updated.tag);
+        setDraftNote(updated.note);
+        setNoteSavedFeedback(true);
+      } catch (err: unknown) {
+        setBookmarkError(
+          err instanceof Error ? err.message : 'Failed to save research note.'
+        );
+      } finally {
+        setNoteSaving(false);
+      }
+    },
+    [bookmark, draftNote, draftTag, noteSaving]
+  );
+
+  const handleRemoveBookmark = useCallback(async () => {
+    if (!bookmark || bookmarkBusy) return;
+    setBookmarkBusy(true);
+    setBookmarkError(null);
+    setNoteSavedFeedback(false);
+    try {
+      await newsService.deleteBookmark(bookmark.id);
+      setBookmark(null);
+      setDraftTag('Research');
+      setDraftNote('');
+    } catch (err: unknown) {
+      setBookmarkError(
+        err instanceof Error ? err.message : 'Failed to remove bookmark.'
+      );
+    } finally {
+      setBookmarkBusy(false);
+    }
+  }, [bookmark, bookmarkBusy]);
 
   const externalUrl = article ? getSafeExternalUrl(article.url) : null;
 
@@ -170,11 +300,30 @@ export const ArticleDetailPage: React.FC = () => {
                 </time>
               </div>
 
-              {article.category && (
-                <Badge variant="info" size="md">
-                  {article.category}
-                </Badge>
-              )}
+              <div className="flex items-center gap-2">
+                {article.category && (
+                  <Badge variant="info" size="md">
+                    {article.category}
+                  </Badge>
+                )}
+                <button
+                  type="button"
+                  aria-label={bookmark ? 'Saved' : 'Save'}
+                  aria-pressed={Boolean(bookmark)}
+                  disabled={bookmarkBusy}
+                  onClick={handleToggleBookmark}
+                  className={
+                    bookmark
+                      ? 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#111827] bg-[#111827] text-white text-xs font-semibold hover:bg-black transition-colors disabled:opacity-50'
+                      : 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#E5E7EB] bg-white text-gray-700 text-xs font-semibold hover:text-gray-900 hover:bg-gray-50 transition-colors disabled:opacity-50'
+                  }
+                >
+                  <Bookmark
+                    className={bookmark ? 'w-3.5 h-3.5 fill-current' : 'w-3.5 h-3.5'}
+                  />
+                  <span>{bookmark ? 'Saved' : 'Save'}</span>
+                </button>
+              </div>
             </div>
 
             {/* Headline & summary */}
@@ -231,6 +380,128 @@ export const ArticleDetailPage: React.FC = () => {
                 </p>
               )}
             </div>
+
+            {/* Inline Research Note & Tag panel when bookmarked */}
+            {bookmark && (
+              <div className="pt-4 border-t border-gray-100">
+                <form
+                  onSubmit={handleSaveNote}
+                  className="rounded-xl border border-gray-200 bg-gray-50/80 p-4 space-y-3"
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex items-center gap-2">
+                      <StickyNote className="w-4 h-4 text-gray-600" />
+                      <h2 className="text-xs font-bold text-gray-900 uppercase tracking-wide">
+                        Research Note & Tag
+                      </h2>
+                      <Badge
+                        variant={BOOKMARK_TAG_VARIANTS[bookmark.tag]}
+                        size="sm"
+                        dot
+                      >
+                        {bookmark.tag}
+                      </Badge>
+                    </div>
+
+                    <div className="flex items-center gap-2">
+                      <label
+                        htmlFor="detail-bookmark-tag"
+                        className="text-[11px] font-semibold text-gray-500"
+                      >
+                        Tag
+                      </label>
+                      <select
+                        id="detail-bookmark-tag"
+                        aria-label="Bookmark tag"
+                        value={draftTag}
+                        onChange={(e) => {
+                          setDraftTag(e.target.value as BookmarkTag);
+                          setNoteSavedFeedback(false);
+                        }}
+                        disabled={noteSaving || bookmarkBusy}
+                        className="bg-white border border-[#E5E7EB] text-xs text-[#111827] rounded-lg px-2.5 py-1.5 focus:outline-none focus:ring-1 focus:ring-black focus:border-black"
+                      >
+                        {BOOKMARK_TAGS.map((tagOption) => (
+                          <option key={tagOption} value={tagOption}>
+                            {tagOption}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                  </div>
+
+                  <div>
+                    <div className="flex items-center justify-between mb-1">
+                      <label
+                        htmlFor="detail-bookmark-note"
+                        className="text-[11px] font-semibold text-gray-600"
+                      >
+                        Analyst Note
+                      </label>
+                      <span className="text-[11px] text-gray-400">
+                        {draftNote.trim().length}/{BOOKMARK_NOTE_MAX_LENGTH}
+                      </span>
+                    </div>
+                    <textarea
+                      id="detail-bookmark-note"
+                      aria-label="Research note"
+                      rows={3}
+                      maxLength={BOOKMARK_NOTE_MAX_LENGTH}
+                      value={draftNote}
+                      onChange={(e) => {
+                        setDraftNote(e.target.value);
+                        setNoteSavedFeedback(false);
+                      }}
+                      disabled={noteSaving || bookmarkBusy}
+                      placeholder="Capture key earnings drivers, valuation implications, or follow-up checks..."
+                      className="w-full bg-white border border-[#E5E7EB] text-xs text-[#111827] placeholder-[#9CA3AF] rounded-lg px-3 py-2 focus:outline-none focus:ring-1 focus:ring-black focus:border-black resize-y"
+                    />
+                  </div>
+
+                  {bookmarkError && (
+                    <p className="text-xs font-medium text-rose-600">
+                      {bookmarkError}
+                    </p>
+                  )}
+
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <Button
+                      type="button"
+                      variant="danger"
+                      size="sm"
+                      icon={<Trash2 className="w-3.5 h-3.5" />}
+                      onClick={handleRemoveBookmark}
+                      loading={bookmarkBusy}
+                      disabled={noteSaving}
+                    >
+                      Remove Bookmark
+                    </Button>
+
+                    <div className="flex items-center gap-2">
+                      {noteSavedFeedback && (
+                        <span className="inline-flex items-center gap-1 text-xs font-medium text-emerald-700">
+                          <Check className="w-3.5 h-3.5" />
+                          <span>Saved</span>
+                        </span>
+                      )}
+                      <Button
+                        type="submit"
+                        variant="primary"
+                        size="sm"
+                        loading={noteSaving}
+                        disabled={bookmarkBusy}
+                      >
+                        Save Note
+                      </Button>
+                    </div>
+                  </div>
+                </form>
+              </div>
+            )}
+
+            {!bookmark && bookmarkError && (
+              <p className="text-xs font-medium text-rose-600">{bookmarkError}</p>
+            )}
 
             {/* External publisher CTA */}
             {externalUrl && (

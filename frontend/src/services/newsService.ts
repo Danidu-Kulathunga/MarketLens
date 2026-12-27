@@ -5,12 +5,17 @@ import {
   SECTOR_SENTIMENTS,
 } from '@/data/mock/newsData';
 import {
+  BookmarkTag,
   CanonicalArticle,
   CompanyNewsParams,
+  CreateBookmarkInput,
+  DeleteBookmarkResult,
   NewsArticle,
+  NewsBookmark,
   NewsLatestParams,
   NewsSearchParams,
   PaginatedArticles,
+  UpdateBookmarkInput,
 } from '@/types';
 
 export { ApiError };
@@ -116,6 +121,53 @@ export const newsService = {
   ): Promise<CanonicalArticle> {
     return apiClient.get<CanonicalArticle>(
       `/news/${encodeURIComponent(articleId.trim())}`,
+      undefined,
+      { signal }
+    );
+  },
+
+  /** GET /api/v1/news/bookmarks */
+  async getBookmarks(
+    tag?: BookmarkTag,
+    signal?: AbortSignal
+  ): Promise<NewsBookmark[]> {
+    const qs = tag ? `?tag=${encodeURIComponent(tag)}` : '';
+    return apiClient.get<NewsBookmark[]>(`/news/bookmarks${qs}`, undefined, {
+      signal,
+    });
+  },
+
+  /** POST /api/v1/news/bookmarks */
+  async createBookmark(
+    input: CreateBookmarkInput,
+    signal?: AbortSignal
+  ): Promise<NewsBookmark> {
+    return apiClient.post<NewsBookmark>('/news/bookmarks', input, undefined, {
+      signal,
+    });
+  },
+
+  /** PATCH /api/v1/news/bookmarks/{bookmark_id} */
+  async updateBookmark(
+    bookmarkId: number,
+    input: UpdateBookmarkInput,
+    signal?: AbortSignal
+  ): Promise<NewsBookmark> {
+    return apiClient.patch<NewsBookmark>(
+      `/news/bookmarks/${bookmarkId}`,
+      input,
+      undefined,
+      { signal }
+    );
+  },
+
+  /** DELETE /api/v1/news/bookmarks/{bookmark_id} */
+  async deleteBookmark(
+    bookmarkId: number,
+    signal?: AbortSignal
+  ): Promise<DeleteBookmarkResult> {
+    return apiClient.delete<DeleteBookmarkResult>(
+      `/news/bookmarks/${bookmarkId}`,
       undefined,
       { signal }
     );

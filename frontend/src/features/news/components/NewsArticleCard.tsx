@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { Clock, ExternalLink, ArrowUpRight } from 'lucide-react';
+import { Clock, ExternalLink, ArrowUpRight, Bookmark } from 'lucide-react';
 import { Badge, Card } from '@/components/ui';
 import { CanonicalArticle } from '@/types';
 import { formatDate, formatRelativeTime } from '@/utils/formatters';
@@ -9,6 +9,9 @@ export interface NewsArticleCardProps {
   article: CanonicalArticle;
   compact?: boolean;
   onSymbolClick?: (symbol: string) => void;
+  isBookmarked?: boolean;
+  bookmarkBusy?: boolean;
+  onToggleBookmark?: (article: CanonicalArticle) => void;
 }
 
 function getSafeExternalUrl(url: string): string | null {
@@ -27,6 +30,9 @@ export const NewsArticleCard: React.FC<NewsArticleCardProps> = ({
   article,
   compact = false,
   onSymbolClick,
+  isBookmarked = false,
+  bookmarkBusy = false,
+  onToggleBookmark,
 }) => {
   const navigate = useNavigate();
   const location = useLocation();
@@ -79,11 +85,33 @@ export const NewsArticleCard: React.FC<NewsArticleCardProps> = ({
           </time>
         </div>
 
-        {article.category && (
-          <Badge variant="info" size="sm">
-            {article.category}
-          </Badge>
-        )}
+        <div className="flex items-center gap-2">
+          {article.category && (
+            <Badge variant="info" size="sm">
+              {article.category}
+            </Badge>
+          )}
+          {onToggleBookmark && (
+            <button
+              type="button"
+              aria-label={isBookmarked ? 'Saved' : 'Save'}
+              aria-pressed={isBookmarked}
+              title={isBookmarked ? 'Remove from Saved Articles' : 'Save Article'}
+              disabled={bookmarkBusy}
+              onClick={() => onToggleBookmark(article)}
+              className={
+                isBookmarked
+                  ? 'inline-flex items-center gap-1 px-2 py-1 rounded-lg border border-[#111827] bg-[#111827] text-white text-[11px] font-semibold hover:bg-black transition-colors disabled:opacity-50'
+                  : 'inline-flex items-center gap-1 px-2 py-1 rounded-lg border border-[#E5E7EB] bg-white text-gray-600 text-[11px] font-semibold hover:text-gray-900 hover:border-gray-300 hover:bg-gray-50 transition-colors disabled:opacity-50'
+              }
+            >
+              <Bookmark
+                className={isBookmarked ? 'w-3.5 h-3.5 fill-current' : 'w-3.5 h-3.5'}
+              />
+              <span>{isBookmarked ? 'Saved' : 'Save'}</span>
+            </button>
+          )}
+        </div>
       </div>
 
       <div>
