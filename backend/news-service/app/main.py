@@ -2,6 +2,7 @@
 MarketLens - Financial News & Market Intelligence Microservice
 Owner: Member 3 (Financial News & Market Intelligence)
 """
+from contextlib import asynccontextmanager
 import logging
 import os
 from datetime import datetime, timezone
@@ -15,7 +16,7 @@ import psycopg
 from pydantic import BaseModel
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
-from app.db import get_db
+from app.db import ensure_news_schema, get_db
 from app.repository import get_company_sentiment_stats
 from app.routes import error_response, news_router
 
@@ -40,10 +41,22 @@ _HTTP_STATUS_ERROR_CODES: dict[int, str] = {
     503: "SERVICE_UNAVAILABLE",
 }
 
+
+@asynccontextmanager
+async def _lifespan(_app: FastAPI):
+    if not os.getenv("PYTEST_CURRENT_TEST"):
+        try:
+            ensure_news_schema()
+        except Exception:
+            logger.exception("Failed to apply news-service SQL migrations on startup.")
+    yield
+
+
 app = FastAPI(
     title="MarketLens News & Intelligence Service",
     description="Financial news aggregation, NLP-based sentiment analysis, and entity correlation",
-    version="1.0.0"
+    version="1.0.0",
+    lifespan=_lifespan,
 )
 
 app.add_middleware(

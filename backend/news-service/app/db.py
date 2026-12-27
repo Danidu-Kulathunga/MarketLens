@@ -4,10 +4,17 @@ Owner: Member 3 (Financial News & Market Intelligence)
 """
 from collections.abc import Iterator
 from contextlib import contextmanager
+import logging
 import os
+from pathlib import Path
 
 import psycopg
 from psycopg.rows import dict_row
+
+logger = logging.getLogger(__name__)
+
+MIGRATIONS_DIR = Path(__file__).resolve().parent.parent / "sql"
+MIGRATION_LOCK_KEY = 3003003
 
 REQUIRED_DB_ENV_VARS: tuple[str, ...] = (
     "DB_HOST",
@@ -74,3 +81,25 @@ def get_db() -> Iterator[psycopg.Connection]:
     """FastAPI dependency that yields a managed PostgreSQL connection."""
     with get_db_connection() as conn:
         yield conn
+
+
+def ensure_news_schema() -> list[str]:
+    """Idempotently apply news-service SQL migrations (001..003) on startup."""
+    if not MIGRATIONS_DIR.is_dir():
+        return []
+
+    sql_files = sorted(MIGRATIONS_DIR.glob("*.sql"))
+    if not sql_files:
+        return []
+
+    applied: list[str] = []
+    with get_db_connection() as conn:
+        with conn.cursor() as cur:
+            cur.execute("SELECT pg_advisory_xact_lock(%s)", (MIGRATION_LOCK_KEY,))
+            for sql_file in sql_files:
+                cur.execute(sql_file.read_text(encoding="utf-8"))
+                applied.append(sql_file.name)
+        conn.commit()
+
+    logger.info("Verified news-service SQL migrations: %s", ", ".join(applied))
+    return applied
