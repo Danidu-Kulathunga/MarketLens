@@ -9,17 +9,32 @@ import re
 from typing import Literal, Optional
 from uuid import UUID
 
-from fastapi import APIRouter, Depends, Query, Request
+from fastapi import APIRouter, Depends, Path, Query, Request
 from fastapi.responses import JSONResponse
 import psycopg
 
+from app.auth import get_current_user_id
 from app.db import get_db
 from app.intelligence.context_selector import get_stock_news_context
-from app.repository import get_article_by_id, list_articles
+from app.repository import (
+    AlreadyBookmarkedError,
+    ArticleNotFoundError,
+    create_bookmark,
+    delete_bookmark,
+    get_article_by_id,
+    list_articles,
+    list_bookmarks,
+    update_bookmark,
+)
 from app.schemas import (
     ApiResponse,
     Article,
+    BookmarkCreateRequest,
+    BookmarkDeleteResult,
+    BookmarkTag,
+    BookmarkUpdateRequest,
     ErrorDetail,
+    NewsBookmark,
     PaginatedArticles,
     Pagination,
     StockNewsContext,
@@ -53,6 +68,7 @@ COMPANY_NEWS_ALLOWED_PARAMS: set[str] = {
     "pageSize",
 }
 COMPANY_CONTEXT_ALLOWED_PARAMS: set[str] = {"days"}
+BOOKMARKS_LIST_ALLOWED_PARAMS: set[str] = {"tag"}
 
 
 def error_response(status_code: int, code: str, message: str) -> JSONResponse:
@@ -302,6 +318,137 @@ def get_company_news_context(
     return ApiResponse[StockNewsContext](
         success=True,
         data=context,
+        error=None,
+    )
+
+
+@news_router.post(
+    "/bookmarks",
+    status_code=201,
+    response_model=ApiResponse[NewsBookmark],
+)
+def create_news_bookmark(
+    payload: BookmarkCreateRequest,
+    request: Request,
+    user_id: str = Depends(get_current_user_id),
+    conn: psycopg.Connection = Depends(get_db),
+) -> ApiResponse[NewsBookmark] | JSONResponse:
+    """Save an article to the current user's bookmarks with optional tag and research note."""
+    unsupported_err = _reject_unsupported_params(request, set())
+    if unsupported_err is not None:
+        return unsupported_err
+
+    try:
+        bookmark = create_bookmark(
+            conn,
+            user_id=user_id,
+            article_id=payload.article_id,
+            tag=payload.tag,
+            note=payload.note,
+        )
+    except ArticleNotFoundError:
+        return error_response(
+            404,
+            "ARTICLE_NOT_FOUND",
+            "The requested article was not found.",
+        )
+    except AlreadyBookmarkedError:
+        return error_response(
+            409,
+            "ALREADY_BOOKMARKED",
+            "This article is already saved in your bookmarks.",
+        )
+
+    return ApiResponse[NewsBookmark](
+        success=True,
+        data=bookmark,
+        error=None,
+    )
+
+
+@news_router.get("/bookmarks", response_model=ApiResponse[list[NewsBookmark]])
+def list_news_bookmarks(
+    request: Request,
+    tag: Optional[BookmarkTag] = Query(default=None),
+    user_id: str = Depends(get_current_user_id),
+    conn: psycopg.Connection = Depends(get_db),
+) -> ApiResponse[list[NewsBookmark]] | JSONResponse:
+    """Retrieve the current user's saved article bookmarks ordered by updatedAt desc."""
+    unsupported_err = _reject_unsupported_params(request, BOOKMARKS_LIST_ALLOWED_PARAMS)
+    if unsupported_err is not None:
+        return unsupported_err
+
+    bookmarks = list_bookmarks(conn, user_id=user_id, tag=tag)
+    return ApiResponse[list[NewsBookmark]](
+        success=True,
+        data=bookmarks,
+        error=None,
+    )
+
+
+@news_router.patch(
+    "/bookmarks/{bookmark_id}",
+    response_model=ApiResponse[NewsBookmark],
+)
+def update_news_bookmark(
+    payload: BookmarkUpdateRequest,
+    request: Request,
+    bookmark_id: int = Path(ge=1),
+    user_id: str = Depends(get_current_user_id),
+    conn: psycopg.Connection = Depends(get_db),
+) -> ApiResponse[NewsBookmark] | JSONResponse:
+    """Update the tag and/or research note on a bookmark owned by the current user."""
+    unsupported_err = _reject_unsupported_params(request, set())
+    if unsupported_err is not None:
+        return unsupported_err
+
+    bookmark = update_bookmark(
+        conn,
+        user_id=user_id,
+        bookmark_id=bookmark_id,
+        tag=payload.tag,
+        note=payload.note,
+    )
+    if bookmark is None:
+        return error_response(
+            404,
+            "BOOKMARK_NOT_FOUND",
+            "The requested bookmark was not found.",
+        )
+
+    return ApiResponse[NewsBookmark](
+        success=True,
+        data=bookmark,
+        error=None,
+    )
+
+
+@news_router.delete(
+    "/bookmarks/{bookmark_id}",
+    response_model=ApiResponse[BookmarkDeleteResult],
+)
+def delete_news_bookmark(
+    request: Request,
+    bookmark_id: int = Path(ge=1),
+    user_id: str = Depends(get_current_user_id),
+    conn: psycopg.Connection = Depends(get_db),
+) -> ApiResponse[BookmarkDeleteResult] | JSONResponse:
+    """Remove a bookmark owned by the current user."""
+    unsupported_err = _reject_unsupported_params(request, set())
+    if unsupported_err is not None:
+        return unsupported_err
+
+    deleted = delete_bookmark(conn, user_id=user_id, bookmark_id=bookmark_id)
+    if not deleted:
+        return error_response(
+            404,
+            "BOOKMARK_NOT_FOUND",
+            "The requested bookmark was not found.",
+        )
+
+    return ApiResponse[BookmarkDeleteResult](
+        success=True,
+        data=BookmarkDeleteResult(deleted=True, id=bookmark_id),
         error=None,
     )
 

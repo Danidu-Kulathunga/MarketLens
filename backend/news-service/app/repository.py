@@ -11,7 +11,16 @@ from psycopg.types.json import Jsonb
 
 from app.intelligence.catalog import get_company_by_symbol
 from app.intelligence.entity_linker import SymbolMatch
-from app.schemas import Article
+from app.schemas import Article, NewsBookmark
+
+
+class ArticleNotFoundError(Exception):
+    """Raised when a target article does not exist in news_articles."""
+
+
+class AlreadyBookmarkedError(Exception):
+    """Raised when a user attempts to bookmark an already-saved article."""
+
 
 SORT_COLUMNS: dict[str, str] = {
     "publishedAt": "a.published_at",
@@ -535,3 +544,179 @@ def get_company_sentiment_stats(
         "avg_uncertainty_risk": avg_uncertainty_risk,
         "sentiment_label": sentiment_label,
     }
+
+
+def _row_to_bookmark(row: dict[str, Any], article: Article) -> NewsBookmark:
+    """Map a news_bookmarks database row and joined Article to NewsBookmark."""
+    return NewsBookmark(
+        id=int(row["bookmark_id"]),
+        article_id=row["article_id"],
+        tag=row["tag"],
+        note=row["note"],
+        created_at=row["bookmark_created_at"],
+        updated_at=row["bookmark_updated_at"],
+        article=article,
+    )
+
+
+def create_bookmark(
+    conn: psycopg.Connection,
+    *,
+    user_id: str,
+    article_id: UUID,
+    tag: str = "Research",
+    note: str = "",
+) -> NewsBookmark:
+    """Create a bookmark for a user on an existing article."""
+    article = get_article_by_id(conn, article_id)
+    if article is None:
+        raise ArticleNotFoundError(f"Article not found: {article_id}")
+
+    query = """
+        INSERT INTO news_bookmarks (user_id, article_id, tag, note)
+        VALUES (%s, %s, %s, %s)
+        RETURNING
+            id AS bookmark_id,
+            article_id,
+            tag,
+            note,
+            created_at AS bookmark_created_at,
+            updated_at AS bookmark_updated_at
+    """
+    try:
+        with conn.cursor() as cur:
+            cur.execute(query, (user_id, article_id, tag, note))
+            row = cur.fetchone()
+        conn.commit()
+    except psycopg.errors.UniqueViolation as exc:
+        conn.rollback()
+        raise AlreadyBookmarkedError("Article is already bookmarked.") from exc
+    except psycopg.errors.ForeignKeyViolation as exc:
+        conn.rollback()
+        raise ArticleNotFoundError(f"Article not found: {article_id}") from exc
+
+    if row is None:
+        raise RuntimeError("Failed to create news_bookmarks record")
+
+    return _row_to_bookmark(row, article)
+
+
+def list_bookmarks(
+    conn: psycopg.Connection,
+    *,
+    user_id: str,
+    tag: Optional[str] = None,
+) -> list[NewsBookmark]:
+    """List a user's saved bookmarks ordered by updated_at DESC, joined with articles."""
+    where_clauses = ["b.user_id = %s"]
+    params: list[Any] = [user_id]
+    if tag is not None:
+        where_clauses.append("b.tag = %s")
+        params.append(tag)
+
+    where_sql = " AND ".join(where_clauses)
+    query = f"""
+        SELECT
+            b.id AS bookmark_id,
+            b.article_id,
+            b.tag,
+            b.note,
+            b.created_at AS bookmark_created_at,
+            b.updated_at AS bookmark_updated_at,
+            a.id,
+            a.title,
+            a.source,
+            a.published_at,
+            a.url,
+            a.summary,
+            a.category
+        FROM news_bookmarks b
+        JOIN news_articles a ON a.id = b.article_id
+        WHERE {where_sql}
+        ORDER BY b.updated_at DESC, b.id DESC
+    """
+    with conn.cursor() as cur:
+        cur.execute(query, params)
+        rows = cur.fetchall()
+
+    article_ids = [row["id"] for row in rows]
+    symbols_by_id = _fetch_symbols_by_article_ids(conn, article_ids)
+    return [
+        _row_to_bookmark(row, _row_to_article(row, symbols_by_id.get(row["id"], [])))
+        for row in rows
+    ]
+
+
+def update_bookmark(
+    conn: psycopg.Connection,
+    *,
+    user_id: str,
+    bookmark_id: int,
+    tag: Optional[str] = None,
+    note: Optional[str] = None,
+) -> Optional[NewsBookmark]:
+    """Update a bookmark's tag and/or note while enforcing user ownership."""
+    set_clauses: list[str] = []
+    params: list[Any] = []
+
+    if tag is not None:
+        set_clauses.append("tag = %s")
+        params.append(tag)
+    if note is not None:
+        set_clauses.append("note = %s")
+        params.append(note)
+
+    if not set_clauses:
+        raise ValueError("At least one of 'tag' or 'note' must be provided.")
+
+    set_clauses.append("updated_at = NOW()")
+    set_sql = ", ".join(set_clauses)
+
+    query = f"""
+        UPDATE news_bookmarks
+        SET {set_sql}
+        WHERE id = %s AND user_id = %s
+        RETURNING
+            id AS bookmark_id,
+            article_id,
+            tag,
+            note,
+            created_at AS bookmark_created_at,
+            updated_at AS bookmark_updated_at
+    """
+    with conn.cursor() as cur:
+        cur.execute(query, [*params, bookmark_id, user_id])
+        row = cur.fetchone()
+
+    if row is None:
+        return None
+
+    conn.commit()
+    article = get_article_by_id(conn, row["article_id"])
+    if article is None:
+        return None
+
+    return _row_to_bookmark(row, article)
+
+
+def delete_bookmark(
+    conn: psycopg.Connection,
+    *,
+    user_id: str,
+    bookmark_id: int,
+) -> bool:
+    """Delete a bookmark owned by the given user, returning True if deleted."""
+    query = """
+        DELETE FROM news_bookmarks
+        WHERE id = %s AND user_id = %s
+        RETURNING id
+    """
+    with conn.cursor() as cur:
+        cur.execute(query, (bookmark_id, user_id))
+        row = cur.fetchone()
+
+    if row is None:
+        return False
+
+    conn.commit()
+    return True

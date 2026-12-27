@@ -51,11 +51,15 @@ A canonical article is the standardized representation of a news article, regard
 | GET | `/news/search` | `ApiResponse[PaginatedArticles]` | Search articles using filters |
 | GET | `/news/companies/{symbol}` | `ApiResponse[PaginatedArticles]` | Retrieve news related to a CSE company |
 | GET | `/news/companies/{symbol}/context` | `ApiResponse[StockNewsContext]` | Retrieve deterministic 4-tier news intelligence context for a CSE company |
+| POST | `/news/bookmarks` | `ApiResponse[NewsBookmark]` | Save an article with optional tag and research note (`201 Created`) |
+| GET | `/news/bookmarks` | `ApiResponse[NewsBookmark[]]` | List the current user's saved articles (optional `tag` filter), ordered by `updatedAt` desc |
+| PATCH | `/news/bookmarks/{bookmark_id}` | `ApiResponse[NewsBookmark]` | Update the `tag` and/or `note` on a bookmark owned by the current user |
+| DELETE | `/news/bookmarks/{bookmark_id}` | `ApiResponse[BookmarkDeleteResult]` | Remove a bookmark owned by the current user (`200 OK`) |
 | GET | `/news/{article_id}` | `ApiResponse[Article]` | Retrieve one article by its unique UUID |
 | GET | `/news/sentiment/{symbol}` | `SentimentOverview` | Retrieve live PostgreSQL-aggregated sentiment & risk stats for a symbol |
 | GET | `/news/articles` | `NewsArticle[]` | Legacy prototype mock route retained for `tests/test_news_service.py` compatibility |
 
-> **Routing Note:** All news endpoints live under `/api/v1/news/` to align with `infrastructure/nginx/nginx.conf` routing (`news-service:8002`) and avoid colliding with future `/api/v1/companies/` market routes. In `app/routes.py`, `/companies/{symbol}/context` is registered before `/{article_id}` so path matching never collides.
+> **Routing Note:** All news endpoints live under `/api/v1/news/` to align with `infrastructure/nginx/nginx.conf` routing (`news-service:8002`) and avoid colliding with future `/api/v1/companies/` market routes. In `app/routes.py`, `/companies/{symbol}/context` and `/bookmarks*` are registered before `/{article_id}` so path matching never collides.
 
 ### Example Requests
 
@@ -105,6 +109,10 @@ The `/news/latest`, `/news/search`, and `/news/companies/{symbol}` endpoints sup
 | `GET /news/companies/{symbol}/context` | `days` (`1..30`, default `14`) | Deterministic 4-tier context ranking (`stock`, `sector`, `sri_lanka`, `global`) |
 | `GET /news/search` | `keyword`, `symbol`, `source`, `category`, `from`, `to`, `sortBy`, `sortOrder`, `page`, `pageSize` | Supports full filtering, sorting, and pagination |
 | `GET /news/{article_id}` | None | Retrieves a single article by UUID |
+| `POST /news/bookmarks` | None | JSON body `{ articleId, tag?, note? }` |
+| `GET /news/bookmarks` | `tag` (`Research` \| `Watch` \| `Bullish` \| `Bearish`) | Lists current user's bookmarks joined with canonical article summary |
+| `PATCH /news/bookmarks/{bookmark_id}` | None | JSON body `{ tag?, note? }` (at least one field required) |
+| `DELETE /news/bookmarks/{bookmark_id}` | None | Deletes bookmark owned by current user |
 | `GET /news/sentiment/{symbol}` | `days` (`1..365`, default `30`) | Aggregates non-market-wrap articles over the trailing window |
 | `GET /news/articles` | `ticker`, `limit` | Legacy prototype mock endpoint |
 
@@ -174,6 +182,9 @@ News APIs follow the shared M1-01 response envelope.
 |---|---|---|
 | VALIDATION_ERROR | `400` | Invalid search filters, dates, UUIDs, pagination, or unsupported query parameters |
 | NOT_FOUND | `404` | Requested article or company symbol does not exist |
+| ARTICLE_NOT_FOUND | `404` | Target article does not exist when creating a bookmark |
+| BOOKMARK_NOT_FOUND | `404` | Bookmark does not exist or is owned by another user |
+| ALREADY_BOOKMARKED | `409` | Article is already saved by the current user |
 | INVALID_SYMBOL | `400` | Invalid or unsupported company symbol format (expected e.g. `COMB.N0000`) |
 | PROVIDER_ERROR | `502` | External news provider encountered an error |
 | INTERNAL_SERVER_ERROR | `500` | Unexpected server error (full traceback logged server-side) |
@@ -253,3 +264,59 @@ Returns `ApiResponse[StockNewsContext]` with `camelCase` fields:
 Returns `SentimentOverview` (direct JSON object for backward compatibility with existing consumers/tests):
 
 - `symbol`, `overall_sentiment` (`bullish` | `bearish` | `neutral`), `average_score`, `article_count`, `bullish_pct`, `bearish_pct`, `neutral_pct`, `avg_uncertainty_risk`, `window_days`
+
+
+## 8. Saved Articles & Research Notes (`news_bookmarks`)
+
+User identity is extracted from the `Authorization: Bearer <jwt>` header (`sub` or `user_id` claim), falling back to `"demo-analyst"` in unauthenticated local development. All bookmark operations are strictly scoped to the resolved `user_id`.
+
+### Allowed Tag Values
+
+`Research` (default) | `Watch` | `Bullish` | `Bearish`
+
+### Endpoints
+
+1. **`POST /api/v1/news/bookmarks` (`201 Created`)**
+   - Body: `{ "articleId": "<uuid>", "tag": "Research", "note": "Optional note (max 1000 chars)" }`
+   - Errors: `400 VALIDATION_ERROR`, `404 ARTICLE_NOT_FOUND`, `409 ALREADY_BOOKMARKED`
+   - Returns `ApiResponse[NewsBookmark]` with joined canonical `article`.
+
+2. **`GET /api/v1/news/bookmarks?tag=Bullish` (`200 OK`)**
+   - Optional `tag` filter (`Research`, `Watch`, `Bullish`, `Bearish`).
+   - Returns `ApiResponse[NewsBookmark[]]` ordered by `updatedAt DESC, id DESC`.
+
+3. **`PATCH /api/v1/news/bookmarks/{bookmark_id}` (`200 OK`)**
+   - Body: `{ "tag"?: "...", "note"?: "..." }` (at least one field required; `note` trimmed, max 1000 chars).
+   - Updates `updatedAt` and enforces ownership.
+   - Errors: `400 VALIDATION_ERROR`, `404 BOOKMARK_NOT_FOUND`.
+
+4. **`DELETE /api/v1/news/bookmarks/{bookmark_id}` (`200 OK`)**
+   - Enforces ownership and returns `{ "success": true, "data": { "deleted": true, "id": 12 }, "error": null }`.
+   - Errors: `400 VALIDATION_ERROR`, `404 BOOKMARK_NOT_FOUND`.
+
+### Example `NewsBookmark` Payload
+
+```json
+{
+  "success": true,
+  "data": {
+    "id": 12,
+    "articleId": "c47db4cf-674a-4d34-a8b5-740e5ab10d52",
+    "tag": "Bullish",
+    "note": "Strong NIM expansion; revisit ahead of Q4 earnings.",
+    "createdAt": "2026-12-27T08:00:00Z",
+    "updatedAt": "2026-12-27T08:15:00Z",
+    "article": {
+      "id": "c47db4cf-674a-4d34-a8b5-740e5ab10d52",
+      "title": "Commercial Bank announces quarterly financial results",
+      "source": "EconomyNext",
+      "publishedAt": "2026-11-17T09:30:00Z",
+      "url": "https://example.com/news/commercial-bank-results",
+      "summary": "Commercial Bank has published its latest quarterly financial results.",
+      "companySymbols": ["COMB.N0000"],
+      "category": "Banking"
+    }
+  },
+  "error": null
+}
+```
