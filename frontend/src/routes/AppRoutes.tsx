@@ -17,6 +17,7 @@ import { SingleStockPage } from '@/features/market/SingleStockPage';
 import { PortfolioPage } from '@/features/portfolio/PortfolioPage';
 import { WatchlistPage } from '@/features/watchlist/WatchlistPage';
 import { NewsPage } from '@/features/news/NewsPage';
+import { ArticleDetailPage } from '@/features/news/ArticleDetailPage';
 import { AIAnalystPage } from '@/features/ai/AIAnalystPage';
 import { APIAccessPage } from '@/features/api-access/APIAccessPage';
 import { NotificationsPage } from '@/features/notifications/NotificationsPage';
@@ -176,6 +177,14 @@ export const AppRoutes: React.FC = () => {
           element={
             <RoleGuard allowedRoles={['ROLE_ANALYST', 'ROLE_ADMIN']}>
               <NewsPage />
+            </RoleGuard>
+          }
+        />
+        <Route
+          path="news/:articleId"
+          element={
+            <RoleGuard allowedRoles={['ROLE_ANALYST', 'ROLE_ADMIN']}>
+              <ArticleDetailPage />
             </RoleGuard>
           }
         />
