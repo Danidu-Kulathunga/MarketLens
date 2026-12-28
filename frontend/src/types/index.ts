@@ -235,3 +235,5 @@ export interface APIEndpointDoc {
   exampleCurl: string;
   exampleResponse: string;
 }
+
+export * from './news';

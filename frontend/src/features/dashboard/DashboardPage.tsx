@@ -11,6 +11,7 @@ import { IntradayChart } from './components/IntradayChart';
 import { TopMoversCard } from './components/TopMoversCard';
 import { DashboardSentimentCard } from './components/DashboardSentimentCard';
 import { AIMarketBriefCard } from './components/AIMarketBriefCard';
+import { DashboardNotificationsCard } from '@/features/notifications/components/DashboardNotificationsCard';
 
 export const DashboardPage: React.FC = () => {
   const navigate = useNavigate();
@@ -127,8 +128,9 @@ export const DashboardPage: React.FC = () => {
           </div>
         </div>
 
-        {/* Right 1/3: Top Movers, Sentiment & AI Brief */}
+        {/* Right 1/3: Notifications, Top Movers, Sentiment & AI Brief */}
         <div className="space-y-6">
+          <DashboardNotificationsCard />
           <TopMoversCard activeTab={moversTab} onTabChange={setMoversTab} />
           <DashboardSentimentCard />
           <AIMarketBriefCard />

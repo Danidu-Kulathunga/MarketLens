@@ -10,6 +10,7 @@ import { StockMetricsGrid } from './components/StockMetricsGrid';
 import { StockPriceChart } from './components/StockPriceChart';
 import { PeerComparisonTable } from './components/PeerComparisonTable';
 import { AddToPortfolioModal } from './components/AddToPortfolioModal';
+import { CompanyNewsSection } from '@/features/news/components/CompanyNewsSection';
 
 export const SingleStockPage: React.FC = () => {
   const { symbol = 'AAPL' } = useParams<{ symbol: string }>();
@@ -70,6 +71,7 @@ export const SingleStockPage: React.FC = () => {
             onTimeRangeChange={setTimeRange}
           />
           <PeerComparisonTable peers={PEER_BENCHMARKS} />
+          <CompanyNewsSection symbol={symbol} companyName={stock.name} />
         </div>
 
         {/* Right Sidebar: Technical Indicators & AI Summary */}
