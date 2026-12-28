@@ -106,3 +106,11 @@ These `error.code` values are returned by the Auth service and by any service va
 | `TOKEN_EXPIRED` | 401 | Valid token but expired; call `/api/v1/auth/refresh` and retry once |
 | `INVALID_CREDENTIALS` | 401 | Wrong email or password at login |
 | `FORBIDDEN` | 403 | Valid token, but the role or ownership check failed |
+
+---
+
+## 6. Market Data Provider Routing & Admin Health Telemetry
+
+MarketLens keeps a **Universal Data Provider API key** (e.g., Twelve Data for global markets) while silently routing Colombo Stock Exchange (CSE) tickers to the keyless CSE primary feed with automatic failover to a backup feed. Operational health and failover state are reported to Admins via `/api/v1/market/providers/health`, `/api/v1/market/providers/{code}/test`, and `/api/v1/market/providers/{code}/sync`.
+
+See [MARKET_DATA_PROVIDER_STRATEGY.md](../architecture/MARKET_DATA_PROVIDER_STRATEGY.md) for the full backend adapter layout, failover circuit-breaker rules, and TimescaleDB provenance conventions.

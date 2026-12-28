@@ -30,9 +30,11 @@ export const SystemSettingsPage: React.FC = () => {
   const [testStatus, setTestStatus] = useState<{ [key: string]: 'idle' | 'testing' | 'success' | 'failed' }>({
     twelveData: 'idle',
     cse: 'idle',
+    cseBackup: 'idle',
+    newsApi: 'idle',
   });
 
-  const handleProviderChange = (provider: 'twelveData' | 'cseDataSource', field: string, value: any) => {
+  const handleProviderChange = (provider: 'twelveData' | 'cseDataSource' | 'cseBackup' | 'newsApi', field: string, value: any) => {
     setFormData(prev => ({
       ...prev,
       providers: {
@@ -107,7 +109,7 @@ export const SystemSettingsPage: React.FC = () => {
     }
   };
 
-  const runConnectionTest = (target: 'twelveData' | 'cse') => {
+  const runConnectionTest = (target: 'twelveData' | 'cse' | 'cseBackup' | 'newsApi') => {
     setTestStatus(prev => ({ ...prev, [target]: 'testing' }));
     setTimeout(() => {
       setTestStatus(prev => ({ ...prev, [target]: 'success' }));
@@ -207,8 +209,8 @@ export const SystemSettingsPage: React.FC = () => {
                   12D
                 </div>
                 <div>
-                  <h3 className="text-base font-semibold text-gray-900">Twelve Data API (Global Markets)</h3>
-                  <p className="text-xs text-gray-500">Real-time quotes, technical indicators, and historical candle stream</p>
+                  <h3 className="text-base font-semibold text-gray-900">Universal Data Provider API (Twelve Data — Global Markets)</h3>
+                  <p className="text-xs text-gray-500">Global multi-market quotes, indicators, and historical bars (non-CSE exchanges)</p>
                 </div>
               </div>
               <div className="flex items-center gap-3">
@@ -287,8 +289,8 @@ export const SystemSettingsPage: React.FC = () => {
                   CSE
                 </div>
                 <div>
-                  <h3 className="text-base font-semibold text-gray-900">CSE Local Feed (Internal Direct Gateway)</h3>
-                  <p className="text-xs text-gray-500">Colombo Stock Exchange high-frequency order book and trade broadcast</p>
+                  <h3 className="text-base font-semibold text-gray-900">CSE Primary Feed (Silent Backend Default)</h3>
+                  <p className="text-xs text-gray-500">Silently serves Colombo Stock Exchange equities & indices in the backend; health reported to Admin</p>
                 </div>
               </div>
               <div className="flex items-center gap-3">
@@ -324,15 +326,17 @@ export const SystemSettingsPage: React.FC = () => {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
               <Input
-                label="Stream Endpoint URL"
+                label="CSE API Base URL"
                 value={formData.providers.cseDataSource.endpointUrl}
                 onChange={e => handleProviderChange('cseDataSource', 'endpointUrl', e.target.value)}
               />
               <Input
-                label="Private Authorization Token"
+                label="Optional Auth Token (Keyless by Default)"
                 type="password"
+                placeholder="Not required for public cse.lk/api endpoints"
                 value={formData.providers.cseDataSource.authToken}
                 onChange={e => handleProviderChange('cseDataSource', 'authToken', e.target.value)}
+                helperText="Leave blank for free public CSE portal endpoints"
               />
               <Input
                 label="Polling Frequency (Seconds)"
@@ -340,6 +344,178 @@ export const SystemSettingsPage: React.FC = () => {
                 value={formData.providers.cseDataSource.pollingFrequencySeconds}
                 onChange={e => handleProviderChange('cseDataSource', 'pollingFrequencySeconds', parseInt(e.target.value) || 5)}
                 helperText="Default: 15s during trading hours (09:30 - 14:30 SLT)"
+              />
+            </div>
+          </div>
+
+          {/* CSE Backup & Auto-Failover API */}
+          <div className="bg-white border border-gray-200 rounded-xl p-6 space-y-5 shadow-sm">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-gray-100">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-lg bg-cyan-50 border border-cyan-100 flex items-center justify-center text-cyan-700 font-bold text-sm">
+                  BKP
+                </div>
+                <div>
+                  <h3 className="text-base font-semibold text-gray-900">CSE Backup & Auto-Failover API</h3>
+                  <p className="text-xs text-gray-500">Automatic failover & historical gap-fill provider when CSE Primary degrades or times out</p>
+                </div>
+              </div>
+              <div className="flex items-center gap-3">
+                <Badge variant={formData.providers.cseBackup.enabled ? 'info' : 'error'}>
+                  {formData.providers.cseBackup.enabled ? formData.providers.cseBackup.status : 'Disabled'}
+                </Badge>
+                <Button
+                  size="sm"
+                  variant="outline"
+                  className="text-xs"
+                  onClick={() => runConnectionTest('cseBackup')}
+                  disabled={testStatus.cseBackup === 'testing' || !formData.providers.cseBackup.enabled}
+                >
+                  {testStatus.cseBackup === 'testing' ? (
+                    <>
+                      <RefreshCw className="w-3.5 h-3.5 mr-1.5 animate-spin" />
+                      Testing Ping...
+                    </>
+                  ) : testStatus.cseBackup === 'success' ? (
+                    <>
+                      <CheckCircle2 className="w-3.5 h-3.5 mr-1.5 text-emerald-600" />
+                      Latency: 62ms (Standby OK)
+                    </>
+                  ) : (
+                    <>
+                      <Wifi className="w-3.5 h-3.5 mr-1.5 text-gray-500" />
+                      Test Backup
+                    </>
+                  )}
+                </Button>
+              </div>
+            </div>
+
+            <div className="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+              <div>
+                <p className="text-sm font-semibold text-gray-900">Enable Automatic Failover for CSE</p>
+                <p className="text-xs text-gray-500">
+                  Silently switch CSE ingestion to the backup feed if CSE Primary fails consecutively, and alert Admin on the API Health page.
+                </p>
+              </div>
+              <label className="relative inline-flex items-center cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={formData.providers.cseBackup.enabled}
+                  onChange={e => handleProviderChange('cseBackup', 'enabled', e.target.checked)}
+                  className="sr-only peer"
+                />
+                <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-600"></div>
+              </label>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+              <Input
+                label="Backup Provider / Exchange Adapter"
+                value={formData.providers.cseBackup.providerName}
+                onChange={e => handleProviderChange('cseBackup', 'providerName', e.target.value)}
+              />
+              <Input
+                label="Backup Endpoint / Exchange Code"
+                value={formData.providers.cseBackup.endpointUrl}
+                onChange={e => handleProviderChange('cseBackup', 'endpointUrl', e.target.value)}
+                helperText="Default: CSELK (TradingView feed) or custom backup base URL"
+              />
+              <Input
+                label="Optional Backup API Key"
+                type="password"
+                placeholder="Leave blank for keyless free backup feed"
+                value={formData.providers.cseBackup.apiKey}
+                onChange={e => handleProviderChange('cseBackup', 'apiKey', e.target.value)}
+              />
+              <div className="grid grid-cols-2 gap-3">
+                <Input
+                  label="Failure Threshold"
+                  type="number"
+                  value={formData.providers.cseBackup.failoverThreshold}
+                  onChange={e => handleProviderChange('cseBackup', 'failoverThreshold', parseInt(e.target.value) || 1)}
+                  helperText="Consecutive errors"
+                />
+                <Input
+                  label="Recovery Cooldown (sec)"
+                  type="number"
+                  value={formData.providers.cseBackup.recoveryCooldownSeconds}
+                  onChange={e => handleProviderChange('cseBackup', 'recoveryCooldownSeconds', parseInt(e.target.value) || 60)}
+                  helperText="Primary re-check"
+                />
+              </div>
+            </div>
+          </div>
+
+          {/* Financial News API Source */}
+          <div className="bg-white border border-gray-200 rounded-xl p-6 space-y-5 shadow-sm">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-gray-100">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-lg bg-amber-50 border border-amber-100 flex items-center justify-center text-amber-700 font-bold text-sm">
+                  NWS
+                </div>
+                <div>
+                  <h3 className="text-base font-semibold text-gray-900">Financial News API (EconomyNext / NewsAPI)</h3>
+                  <p className="text-xs text-gray-500">Sri Lankan & global market news ingestion for NLP sentiment and ticker correlation</p>
+                </div>
+              </div>
+              <div className="flex items-center gap-3">
+                <Badge variant={formData.providers.newsApi.status === 'Connected' ? 'success' : 'error'}>
+                  {formData.providers.newsApi.status}
+                </Badge>
+                <Button
+                  size="sm"
+                  variant="outline"
+                  className="text-xs"
+                  onClick={() => runConnectionTest('newsApi')}
+                  disabled={testStatus.newsApi === 'testing'}
+                >
+                  {testStatus.newsApi === 'testing' ? (
+                    <>
+                      <RefreshCw className="w-3.5 h-3.5 mr-1.5 animate-spin" />
+                      Testing Ping...
+                    </>
+                  ) : testStatus.newsApi === 'success' ? (
+                    <>
+                      <CheckCircle2 className="w-3.5 h-3.5 mr-1.5 text-emerald-600" />
+                      Latency: 45ms (OK)
+                    </>
+                  ) : (
+                    <>
+                      <Wifi className="w-3.5 h-3.5 mr-1.5 text-gray-500" />
+                      Test Connection
+                    </>
+                  )}
+                </Button>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+              <Input
+                label="News API Key / Secret"
+                type="password"
+                placeholder="Leave blank for keyless feeds (e.g. EconomyNext)"
+                value={formData.providers.newsApi.apiKey}
+                onChange={e => handleProviderChange('newsApi', 'apiKey', e.target.value)}
+                helperText="Optional for keyless feeds (EconomyNext); encrypted in vault for NewsAPI"
+              />
+              <Input
+                label="News API Base URL"
+                value={formData.providers.newsApi.baseUrl}
+                onChange={e => handleProviderChange('newsApi', 'baseUrl', e.target.value)}
+              />
+              <Input
+                label="Rate Limit (Requests / min)"
+                type="number"
+                value={formData.providers.newsApi.rateLimitPerMin}
+                onChange={e => handleProviderChange('newsApi', 'rateLimitPerMin', parseInt(e.target.value) || 0)}
+              />
+              <Input
+                label="Sync Interval (min)"
+                type="number"
+                value={formData.providers.newsApi.syncIntervalMinutes}
+                onChange={e => handleProviderChange('newsApi', 'syncIntervalMinutes', parseInt(e.target.value) || 1)}
+                helperText="Default: 15 min for news feed ingestion"
               />
             </div>
           </div>

@@ -145,11 +145,16 @@ export interface NewsArticle {
 
 export interface DataSourceItem {
   id: string;
+  code?: string;
   source: string;
   type: 'API' | 'CSV / JSON';
-  status: 'Active' | 'Available' | 'Degraded';
+  role?: 'Universal' | 'Silent Primary' | 'Backup' | 'News' | 'Fallback';
+  status: 'Active' | 'Available' | 'Standby' | 'Degraded' | 'Failover Active';
   lastUpdated: string;
   records: string | number;
+  latencyMs?: number;
+  failoverTarget?: string;
+  routingNote?: string;
   hasAlert?: boolean;
   alertTitle?: string;
   alertMessage?: string;

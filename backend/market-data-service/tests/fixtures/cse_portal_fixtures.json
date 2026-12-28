@@ -1,0 +1,56 @@
+{
+  "marketStatus": {
+    "status": "Market Closed"
+  },
+  "tradeSummary": {
+    "reqTradeSummery": [
+      {
+        "symbol": "COMB.N0000",
+        "name": "COMMERCIAL BANK OF CEYLON PLC",
+        "price": 120.5,
+        "openingPrice": 119.0,
+        "high": 121.0,
+        "low": 118.5,
+        "previousClose": 119.5,
+        "change": 1.0,
+        "percentageChange": 0.84,
+        "sharevolume": 5000,
+        "turnover": 602500.0
+      },
+      {
+        "symbol": "COMB.X0000",
+        "name": "COMMERCIAL BANK OF CEYLON PLC (NON-VOTING)",
+        "price": 102.0,
+        "openingPrice": 101.0,
+        "high": 103.0,
+        "low": 100.5,
+        "previousClose": 101.5,
+        "change": 0.5,
+        "percentageChange": 0.49,
+        "sharevolume": 2000,
+        "turnover": 204000.0
+      }
+    ]
+  },
+  "companyInfoSummery": {
+    "reqSymbolInfo": {
+      "symbol": "COMB.N0000",
+      "lastTradedPrice": 120.5,
+      "openingPrice": 119.0,
+      "hiTrade": 121.0,
+      "lowTrade": 118.5,
+      "previousClose": 119.5,
+      "change": 1.0,
+      "changePercentage": 0.84,
+      "tdyShareVolume": 5000,
+      "tdyTurnover": 602500.0,
+      "lastTradedTime": 1763629800000
+    }
+  },
+  "chartData": {
+    "chartData": [
+      { "t": 1763543400000, "o": 118.0, "h": 120.0, "l": 117.5, "p": 119.5, "q": 4200 },
+      { "t": 1763629800000, "o": 119.0, "h": 121.0, "l": 118.5, "p": 120.5, "q": 5000 }
+    ]
+  }
+}
