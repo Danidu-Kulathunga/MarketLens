@@ -2,10 +2,10 @@
 
 **Version:** 1.0.0  
 **Status:** Approved / Frozen for Sprint 1  
-**Author:** Member 1 (Market Exploration & Stock Analysis)  
+**Author:** Member 1 (Market Exploration, Financial Data, Data Management & Stock Analysis)  
 **Target Exchange:** Colombo Stock Exchange (CSE)  
 **Base Currency:** LKR (Sri Lankan Rupee)  
-**Consumers:** Member 2 (Portfolio & Alerts), Member 3 (News), Member 4 (Data Ingestion), Member 5 (ML Analytics), Frontend
+**Consumers:** Member 2 (Portfolio & Alerts), Member 3 (News), Member 4 (AI Assistant & Dashboard), Member 5 (Predictive Analytics), Frontend
 
 ---
 
@@ -284,5 +284,6 @@ interface SyncRecord {
 
 - **For Member 2 (Portfolio & Alerts):** Internal Python method `get_latest_price(symbol: str) -> float` will be exposed directly by the service layer for synchronous price lookups.
 - **For Member 3 (News):** Symbol list and alias mappings will be exposed via a lightweight cached lookup to correlate article entities with tickers.
-- **For Member 4 (Data Ingestion):** The `PriceBar` schema defined above is the exact schema that the CSV/JSON ingestion pipeline must output.
-- **For Member 5 (AI Prediction):** `GET /api/v1/market/history/{symbol}` guarantees clean, ascending or descending chronological bars without missing days or negative volumes.
+- **For Member 1 (Data Ingestion & Pipeline):** The `PriceBar` schema defined above is the exact schema that the CSV/JSON ingestion pipeline must output.
+- **For Member 4 (AI Assistant & Dashboard):** Market summaries, movers, historical prices, indicators, and momentum endpoints provide structured context for the Personal Dashboard and AI Financial Assistant.
+- **For Member 5 (Predictive Analytics):** `GET /api/v1/market/history/{symbol}` guarantees clean, ascending or descending chronological bars without missing days or negative volumes.

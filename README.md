@@ -75,11 +75,11 @@ Each developer vertically owns their assigned functional module across frontend,
 
 | Member | Module Domain | Frontend Scope | Backend Microservice Scope | Primary Technologies |
 | :--- | :--- | :--- | :--- | :--- |
-| **Member 1** | **Market Exploration & Stock Analysis** | `/markets`, `/markets/:symbol`, interactive charts, SMA 50/200, RSI, MACD | `backend/market-data-service`: Quotes, OHLCV candles, technical indicators | React, Python, FastAPI, Recharts |
-| **Member 2** | **Portfolio, Watchlist & Alerts** | `/portfolio`, `/watchlist`, holding modals, real-time P&L, price trigger alerts | PostgreSQL relational models: portfolios, holdings, watchlists | React, PostgreSQL, Java/Python |
-| **Member 3** | **Financial News & Intelligence** | `/news`, sentiment breakdown, trending tickers, category filters | `backend/news-service`: NewsAPI ingestion, NLP sentiment, ticker correlation | React, Python, FastAPI, NLP |
-| **Member 4** | **Data Management & Pipeline** | `/data-management`, `/data-import`, `/data-quality`, 3-step upload wizard | `data-pipeline`: Dual ingestion (Twelve Data, CSE, CSV/JSON uploads), anomaly triage | React, Python, FastAPI, Pandas, TimescaleDB |
-| **Member 5** | **AI Prediction & Analytics** | `/ai-analyst`, thesis evidence matrix, prediction confidence gauges | `ai`: LSTM trend classifier, XGBoost volatility, grounding engine | React, Python, FastAPI, Scikit-learn, PyTorch |
+| **Member 1** | **Market Exploration, Financial Data, Data Management & Stock Analysis** | `/markets`, `/markets/:symbol`, Asset Comparison, technical indicators (SMA, WMA, EMA, RSI, MACD, Bollinger Bands), `/data-management`, `/data-import`, `/data-quality` | `backend/market-data-service` & `data-pipeline`: Quotes, OHLCV candles, technical indicators, momentum analysis, Twelve Data/CSE sync, ETL, CSV/JSON upload & data quality | React, Python, FastAPI, Pandas, Recharts, TimescaleDB |
+| **Member 2** | **Portfolio, Watchlist & Alert Management** | `/portfolio`, Portfolio Details, Holdings, Transactions (BUY/SELL), `/watchlist`, Alert Management | PostgreSQL relational services: portfolios, holdings, transactions, cost basis, P&L, risk metrics, watchlists, alert-rule evaluation engine | React, PostgreSQL, Java/Python |
+| **Member 3** | **Financial News & Market Intelligence** | `/news`, sentiment breakdown, sentiment-trend charts, trending tickers/topics, category filters | `backend/news-service`: NewsAPI ingestion, news ETL & deduplication, NLP sentiment, entity/ticker correlation, relevance scoring | React, Python, FastAPI, NLP |
+| **Member 4** | **AI Financial Assistant, Decision Support, Personal Dashboard & Notification Integration** | `/ai-analyst` (AI chat/assistant), `/dashboard` (Personal Dashboard & AI Market Brief), Notification Center | `ai` (AI Assistant, Dashboard aggregation & Notification Management): LLM orchestration, context retrieval (Members 1–3), Dashboard APIs, Notification subsystem | React, Python, FastAPI, LLM APIs, PostgreSQL |
+| **Member 5** | **User Accounts, Administration, API Access & Predictive Analytics** | Auth pages, User Profile, Frontend RBAC, `/admin/**`, `/api-access/**` (Developer Portal), Predictive Analytics views | `backend/user-auth-service` (Java/Spring Boot) & `ai` (Predictive Analytics): Auth, JWT/RBAC, admin, audit logs, API keys & usage; ML prediction models & evaluation | React, Java, Spring Boot, Python, FastAPI, Scikit-learn, PyTorch |
 
 *Detailed boundaries and integration workflows reside in [docs/development/TEAM_OWNERSHIP.md](file:///c:/Users/danid/OneDrive/Documents/Marketlens/docs/development/TEAM_OWNERSHIP.md).*
 
@@ -201,12 +201,12 @@ Marketlens/
 │   ├── ISSUE_TEMPLATE/       # Structured GitHub Issue templates
 │   ├── workflows/            # GitHub Actions CI/CD workflows
 │   └── pull_request_template.md # Professional PR template
-├── ai/                       # Member 5: AI & Prediction Service (Python)
+├── ai/                       # Member 4 (AI Assistant, Dashboard, Notifications) & Member 5 (Predictive Analytics) (Python)
 ├── backend/
-│   ├── market-data-service/  # Member 1: Quotes, Candles & Indicators (Python)
+│   ├── market-data-service/  # Member 1: Quotes, Candles, Indicators & Momentum (Python)
 │   ├── news-service/         # Member 3: News Aggregation & Sentiment (Python)
-│   └── user-auth-service/    # Enterprise User & Auth (Java / Spring Boot)
-├── data-pipeline/            # Member 4: Ingestion Pipeline & Upload Wizard (Python)
+│   └── user-auth-service/    # Member 5: Enterprise User, Auth, Admin & API Access (Java / Spring Boot)
+├── data-pipeline/            # Member 1: Ingestion Pipeline, Upload Wizard & Data Quality (Python)
 ├── docs/
 │   ├── api/                  # API contracts & inter-service specifications
 │   ├── architecture/         # System architecture & data flow diagrams
@@ -234,7 +234,7 @@ Marketlens/
 - **Git Command Guide**: [docs/development/GIT_WORKFLOW.md](file:///c:/Users/danid/OneDrive/Documents/Marketlens/docs/development/GIT_WORKFLOW.md)
 - **Docker Container Guide**: [docs/deployment/DOCKER_GUIDE.md](file:///c:/Users/danid/OneDrive/Documents/Marketlens/docs/deployment/DOCKER_GUIDE.md)
 - **API Design & Integration**: [docs/development/API_INTEGRATION.md](file:///c:/Users/danid/OneDrive/Documents/Marketlens/docs/development/API_INTEGRATION.md)
-- **Member 4 ➔ Member 5 Contract**: [docs/api/CONTRACT_MEMBER4_MEMBER5.md](file:///c:/Users/danid/OneDrive/Documents/Marketlens/docs/api/CONTRACT_MEMBER4_MEMBER5.md)
+- **Canonical Data ➔ Predictive Analytics Contract**: [docs/api/CONTRACT_MEMBER4_MEMBER5.md](file:///c:/Users/danid/OneDrive/Documents/Marketlens/docs/api/CONTRACT_MEMBER4_MEMBER5.md)
 - **Development & Governance**: [docs/development/DEVELOPMENT_GUIDELINES.md](file:///c:/Users/danid/OneDrive/Documents/Marketlens/docs/development/DEVELOPMENT_GUIDELINES.md)
 - **AI Agent Architectural Context**: [AGENTS.md](file:///c:/Users/danid/OneDrive/Documents/Marketlens/AGENTS.md)
 - **Exhaustive System Context**: [MARKETLENS_PROJECT_CONTEXT.md](file:///c:/Users/danid/OneDrive/Documents/Marketlens/MARKETLENS_PROJECT_CONTEXT.md)

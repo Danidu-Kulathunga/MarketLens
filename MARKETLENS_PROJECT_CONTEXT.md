@@ -1264,21 +1264,18 @@ ownership described in this document.
 
 # 32. Team Work Distribution
 
-The project is developed by a multi-member team.
+The project is developed by a five-member engineering team with full-stack vertical ownership per assigned module:
 
-The work distribution has been designed so that:
-
--   Each member has a clear primary responsibility.
--   Frontend contributions are distributed across all members where
-    appropriate.
--   Backend/domain modules have identifiable ownership.
--   Member 4 and Member 5 have a significant analytical/backend
-    relationship.
--   AI prediction models are assigned to Member 5.
--   Some responsibilities were moved from Member 5 to Member 4 to
-    balance workload.
--   UI design/frontend implementation is also part of each member's
-    contribution.
+-   **Member 1 — Market Exploration, Financial Data, Data Management & Stock Analysis**:
+    Owns the Markets, Asset Detail/Stock Analysis, Asset Comparison, Momentum Analysis, Data Management, Data Import/Upload, and Data Quality interfaces and backend services (`backend/market-data-service/`, `data-pipeline/`), including external market-data providers, ETL, CSV/JSON upload & validation, data-quality checks, technical indicators (SMA, WMA, EMA, RSI, MACD, Bollinger Bands), and PostgreSQL/TimescaleDB canonical storage.
+-   **Member 2 — Portfolio, Watchlist & Alert Management**:
+    Owns Portfolio, Portfolio Details, Holdings, Transaction Management (simulated BUY/SELL), Watchlist, and Alert Management UI and backend services, including cost basis, realized/unrealized P&L, allocation, risk metrics, and the alert-rule evaluation engine (emitting alert-trigger events to Member 4's Notification subsystem).
+-   **Member 3 — Financial News & Market Intelligence**:
+    Owns the News Intelligence, Market Sentiment, trending companies/topics, and news-to-market movement interfaces and backend (`backend/news-service/`), including external news ingestion, ETL & deduplication, entity/ticker mapping, NLP sentiment classification, relevance scoring, and news-data quality rules.
+-   **Member 4 — AI Financial Assistant, Decision Support, Personal Dashboard & Notification Integration**:
+    Owns the AI Analyst chat/assistant interface, Personal Dashboard (frontend + cross-module aggregation backend combining Modules 1–4), and Notification Center / Notification Management subsystem (receiving alert-trigger events from Member 2), plus external LLM orchestration, context retrieval from Members 1–3, and AI conversation/analysis history.
+-   **Member 5 — User Accounts, Administration, API Access & Predictive Analytics**:
+    Owns Authentication pages, User Profile, Frontend & Backend RBAC (`ROLE_ANALYST`, `ROLE_DATA_MANAGER`, `ROLE_ADMIN`), User Management, System Settings, Audit Logging, API Access / Developer Portal (`backend/user-auth-service/`), and the Predictive Analytics subsystem (ML prediction pipeline consuming Member 1 market/indicator data and Member 3 sentiment, prediction history, predicted-vs-actual visualizations, and model evaluation metrics).
 
 When implementing a feature, agents should preserve module ownership
 rather than moving unrelated responsibilities between team members

@@ -7,7 +7,7 @@ assignees: ''
 ---
 
 ### Module & Primary Owner
-- **Assigned Module**: <!-- Choose: Market Exploration, Portfolio/Watchlist, News/Intelligence, Data Pipeline, AI Prediction, Shared/Infrastructure -->
+- **Assigned Module**: <!-- Choose: Market Exploration & Data Management, Portfolio/Watchlist/Alerts, News/Intelligence, AI Assistant/Dashboard/Notifications, Auth/Admin/API Access/Predictive Analytics, Shared/Infrastructure -->
 - **Primary Owner**: <!-- Choose: Member 1, Member 2, Member 3, Member 4, Member 5, Maintainer -->
 - **Component Layer**: <!-- Choose: Frontend, Backend, Database, Full-Stack -->
 

@@ -4,7 +4,7 @@
 <!-- Provide a clear, high-level summary of what this PR accomplishes. -->
 
 ### 2. Module & Ownership
-- **Target Module**: <!-- Market Exploration | Portfolio/Watchlist | News/Intelligence | Data Pipeline | AI Prediction | Infrastructure/Shared -->
+- **Target Module**: <!-- Market Exploration & Data Management | Portfolio/Watchlist/Alerts | News/Intelligence | AI Assistant/Dashboard/Notifications | Auth/Admin/API Access/Predictive Analytics | Infrastructure/Shared -->
 - **Primary Member Owner**: <!-- Member 1 | Member 2 | Member 3 | Member 4 | Member 5 | Repository Maintainer -->
 - **Related GitHub Issue**: Fixes #<!-- issue number -->
 
