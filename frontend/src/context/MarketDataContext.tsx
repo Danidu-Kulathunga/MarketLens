@@ -113,7 +113,42 @@ export const MarketDataProvider: React.FC<{ children: React.ReactNode }> = ({ ch
   // System Settings
   const [systemConfig, setSystemConfig] = useState<SystemConfig>(() => {
     const saved = localStorage.getItem('marketlens_sys_config');
-    return saved ? JSON.parse(saved) : INITIAL_SYSTEM_CONFIG;
+    if (!saved) return INITIAL_SYSTEM_CONFIG;
+    const parsed = JSON.parse(saved);
+    return {
+      ...INITIAL_SYSTEM_CONFIG,
+      ...parsed,
+      providers: {
+        twelveData: {
+          ...INITIAL_SYSTEM_CONFIG.providers.twelveData,
+          ...(parsed.providers?.twelveData || {}),
+        },
+        cseDataSource: {
+          ...INITIAL_SYSTEM_CONFIG.providers.cseDataSource,
+          ...(parsed.providers?.cseDataSource || {}),
+        },
+        cseBackup: {
+          ...INITIAL_SYSTEM_CONFIG.providers.cseBackup,
+          ...(parsed.providers?.cseBackup || {}),
+        },
+        newsApi: {
+          ...INITIAL_SYSTEM_CONFIG.providers.newsApi,
+          ...(parsed.providers?.newsApi || {}),
+        },
+      },
+      ingestion: {
+        ...INITIAL_SYSTEM_CONFIG.ingestion,
+        ...(parsed.ingestion || {}),
+      },
+      security: {
+        ...INITIAL_SYSTEM_CONFIG.security,
+        ...(parsed.security || {}),
+      },
+      notifications: {
+        ...INITIAL_SYSTEM_CONFIG.notifications,
+        ...(parsed.notifications || {}),
+      },
+    };
   });
 
   // Audit Logs

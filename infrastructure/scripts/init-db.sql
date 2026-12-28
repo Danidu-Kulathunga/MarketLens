@@ -17,34 +17,10 @@ END $$;
 -- user-auth-service Flyway migrations (V1, V2). The foreign keys from the tables
 -- below to users(id) are added by migration V3 of that service.
 
--- 3. Portfolios, Holdings & Watchlists (Member 2)
-CREATE TABLE IF NOT EXISTS portfolios (
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
-    user_id UUID,   -- FK to users(id) added by auth-service migration V3
-    name VARCHAR(100) NOT NULL,
-    currency VARCHAR(10) DEFAULT 'USD',
-    created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
-);
-
-CREATE TABLE IF NOT EXISTS portfolio_holdings (
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
-    portfolio_id UUID REFERENCES portfolios(id) ON DELETE CASCADE,
-    symbol VARCHAR(20) NOT NULL,
-    shares NUMERIC(15, 4) NOT NULL,
-    cost_basis NUMERIC(15, 4) NOT NULL,
-    acquired_date DATE NOT NULL,
-    created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
-);
-
-CREATE TABLE IF NOT EXISTS watchlists (
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
-    user_id UUID,   -- FK to users(id) added by auth-service migration V3
-    symbol VARCHAR(20) NOT NULL,
-    notes TEXT,
-    alert_high NUMERIC(15, 4),
-    alert_low NUMERIC(15, 4),
-    created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
-);
+-- 3. Portfolios, Holdings, Watchlists & Alerts (Member 2)
+-- MOVED: portfolios, portfolio_holdings, transactions, watchlists, watchlist_items,
+-- alert_rules, and alert_trigger_events are now created and managed by
+-- portfolio-service Flyway migrations (portfolio_schema_history).
 
 -- 4. Canonical Market Data Hypertable (Member 4 & Member 1)
 CREATE TABLE IF NOT EXISTS market_ticks (

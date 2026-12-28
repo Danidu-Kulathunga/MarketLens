@@ -7,9 +7,12 @@ from datetime import datetime, timezone
 from typing import Generic, Literal, Optional, TypeVar
 from uuid import UUID
 
-from pydantic import BaseModel, ConfigDict, Field, field_serializer
+from pydantic import BaseModel, ConfigDict, Field, field_serializer, field_validator, model_validator
 
 T = TypeVar("T")
+
+BookmarkTag = Literal["Research", "Watch", "Bullish", "Bearish"]
+BOOKMARK_NOTE_MAX_LENGTH = 1000
 
 
 def _serialize_utc_datetime(value: datetime) -> str:
@@ -118,6 +121,85 @@ class PaginatedArticles(BaseModel):
 
     items: list[Article]
     pagination: Pagination
+
+
+class BookmarkCreateRequest(BaseModel):
+    """Request payload for creating a saved article bookmark with optional tag and research note."""
+
+    model_config = ConfigDict(populate_by_name=True, extra="forbid")
+
+    article_id: UUID = Field(alias="articleId")
+    tag: BookmarkTag = "Research"
+    note: str = ""
+
+    @field_validator("note", mode="before")
+    @classmethod
+    def validate_note(cls, value: object) -> str:
+        if value is None:
+            return ""
+        if not isinstance(value, str):
+            raise ValueError("note must be a string")
+        cleaned = value.strip()
+        if len(cleaned) > BOOKMARK_NOTE_MAX_LENGTH:
+            raise ValueError(
+                f"note must be at most {BOOKMARK_NOTE_MAX_LENGTH} characters"
+            )
+        return cleaned
+
+
+class BookmarkUpdateRequest(BaseModel):
+    """Request payload for updating a saved article's tag and/or research note."""
+
+    model_config = ConfigDict(populate_by_name=True, extra="forbid")
+
+    tag: Optional[BookmarkTag] = None
+    note: Optional[str] = None
+
+    @field_validator("note", mode="before")
+    @classmethod
+    def validate_note(cls, value: object) -> Optional[str]:
+        if value is None:
+            return None
+        if not isinstance(value, str):
+            raise ValueError("note must be a string")
+        cleaned = value.strip()
+        if len(cleaned) > BOOKMARK_NOTE_MAX_LENGTH:
+            raise ValueError(
+                f"note must be at most {BOOKMARK_NOTE_MAX_LENGTH} characters"
+            )
+        return cleaned
+
+    @model_validator(mode="after")
+    def require_at_least_one_field(self) -> "BookmarkUpdateRequest":
+        if self.tag is None and self.note is None:
+            raise ValueError("At least one of 'tag' or 'note' must be provided.")
+        return self
+
+
+class NewsBookmark(BaseModel):
+    """Saved article bookmark joined with canonical article summary fields."""
+
+    model_config = ConfigDict(populate_by_name=True)
+
+    id: int
+    article_id: UUID = Field(alias="articleId")
+    tag: BookmarkTag
+    note: str
+    created_at: datetime = Field(alias="createdAt")
+    updated_at: datetime = Field(alias="updatedAt")
+    article: Article
+
+    @field_serializer("created_at", "updated_at")
+    def serialize_timestamps(self, value: datetime) -> str:
+        """Serialize bookmark timestamps as UTC ISO 8601 strings ending in 'Z'."""
+        return _serialize_utc_datetime(value)
+
+
+class BookmarkDeleteResult(BaseModel):
+    """Confirmation payload returned when deleting a bookmark."""
+
+    deleted: bool = True
+    id: int
 
 
 class ErrorDetail(BaseModel):

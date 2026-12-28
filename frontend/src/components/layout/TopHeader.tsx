@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
-import { Search, Bell, Menu, X, ArrowUpRight, CheckCircle2 } from 'lucide-react';
+import { Search, Menu, X } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
-import { useMarketData } from '@/context/MarketDataContext';
 import { useNavigate } from 'react-router-dom';
+import { NotificationBell } from '@/features/notifications/components/NotificationBell';
 
 interface TopHeaderProps {
   onToggleMobileMenu?: () => void;
@@ -14,9 +14,7 @@ export const TopHeader: React.FC<TopHeaderProps> = ({
   isMobileMenuOpen,
 }) => {
   const { user, logout } = useAuth();
-  const { triggeredAlerts, dismissTriggeredAlert } = useMarketData();
   const [searchQuery, setSearchQuery] = useState('');
-  const [showNotifications, setShowNotifications] = useState(false);
   const [showUserMenu, setShowUserMenu] = useState(false);
   const navigate = useNavigate();
 
@@ -65,80 +63,8 @@ export const TopHeader: React.FC<TopHeaderProps> = ({
           <span>Market Data Live</span>
         </div>
 
-        {/* Notification Bell */}
-        <div className="relative">
-          <button
-            onClick={() => setShowNotifications(!showNotifications)}
-            className="p-2 rounded-full text-gray-500 hover:text-gray-900 hover:bg-gray-100 transition-colors relative"
-            aria-label="Notifications"
-          >
-            <Bell className="w-5 h-5" />
-            {triggeredAlerts.length > 0 && (
-              <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-red-500 rounded-full" />
-            )}
-          </button>
-
-          {/* Notifications Dropdown */}
-          {showNotifications && (
-            <div className="absolute right-0 mt-2 w-80 sm:w-96 bg-white rounded-2xl shadow-xl border border-gray-200 p-4 z-50 animate-in fade-in zoom-in-95 duration-100">
-              <div className="flex items-center justify-between pb-3 border-b border-gray-100">
-                <div className="flex items-center gap-2">
-                  <h4 className="text-sm font-semibold text-gray-900">Notifications & Alerts</h4>
-                  <span className="text-[11px] px-2 py-0.5 bg-gray-100 text-gray-700 rounded-full font-medium">
-                    {triggeredAlerts.length}
-                  </span>
-                </div>
-                <button
-                  onClick={() => setShowNotifications(false)}
-                  className="text-xs text-gray-500 hover:text-gray-900"
-                >
-                  Close
-                </button>
-              </div>
-
-              <div className="divide-y divide-gray-100 max-h-80 overflow-y-auto mt-2">
-                {triggeredAlerts.length === 0 ? (
-                  <div className="py-6 text-center text-xs text-gray-500">
-                    <CheckCircle2 className="w-8 h-8 text-emerald-500 mx-auto mb-2 opacity-80" />
-                    All market alerts clear. No pending notifications.
-                  </div>
-                ) : (
-                  triggeredAlerts.map((alt) => (
-                    <div key={alt.id} className="py-3 flex items-start justify-between gap-3">
-                      <div>
-                        <div className="flex items-center gap-2">
-                          <span className="text-xs font-semibold text-gray-900">{alt.title}</span>
-                          <span className="text-[10px] text-gray-400">{alt.time}</span>
-                        </div>
-                        <p className="text-xs text-gray-500 mt-1 leading-relaxed">
-                          {alt.description}
-                        </p>
-                        <div className="mt-2 flex items-center gap-3">
-                          <button
-                            onClick={() => {
-                              setShowNotifications(false);
-                              navigate(`/markets/${alt.symbol}`);
-                            }}
-                            className="text-[11px] font-medium text-emerald-600 hover:text-emerald-700 flex items-center gap-0.5"
-                          >
-                            <span>View {alt.symbol}</span>
-                            <ArrowUpRight className="w-3 h-3" />
-                          </button>
-                          <button
-                            onClick={() => dismissTriggeredAlert(alt.id)}
-                            className="text-[11px] text-gray-400 hover:text-gray-600"
-                          >
-                            Dismiss
-                          </button>
-                        </div>
-                      </div>
-                    </div>
-                  ))
-                )}
-              </div>
-            </div>
-          )}
-        </div>
+        {/* Notification Bell (M4-08) */}
+        <NotificationBell />
 
         {/* Profile Avatar Button */}
         <div className="relative">
