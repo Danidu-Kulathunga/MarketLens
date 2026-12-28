@@ -2,7 +2,6 @@
 MarketLens - Market Data & Stock Analysis Microservice
 Owner: Member 1 (Market Exploration & Stock Analysis)
 """
-from fastapi import Depends, FastAPI, HTTPException, Query
 from pydantic import BaseModel
 from sqlalchemy.orm import Session
 from typing import List, Literal, Optional
@@ -11,11 +10,16 @@ from datetime import date, datetime, timezone
 from app.db import get_db
 from app.etl.pipeline import MarketDataPipeline
 from app.etl.schemas import SyncSummary
-from app.exceptions import ProviderError
-from app.providers.router import MarketDataRouter
 from app.repositories.instrument_repo import InstrumentRepository
 from app.repositories.price_repo import HistoricalPriceRepository
 from app.repositories.sync_repo import SyncRepository
+
+from fastapi import Depends, FastAPI, HTTPException, Query, Request
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
+from app.api.market_router import router as market_router
+from app.exceptions import InvalidSymbolError, ProviderError
+from app.schemas.api import ApiErrorBody, ApiErrorResponse, ErrorDetail
 
 app = FastAPI(
     title="MarketLens Market Data Service",
@@ -23,6 +27,49 @@ app = FastAPI(
     version="1.0.0"
 )
 
+@app.exception_handler(InvalidSymbolError)
+def handle_invalid_symbol(_request: Request, exc: InvalidSymbolError) -> JSONResponse:
+    body = ApiErrorResponse(
+        error=ApiErrorBody(
+            code=exc.code,
+            message=exc.message,
+            details=[ErrorDetail(field="symbol", issue="Unknown ticker or invalid format")],
+        )
+    )
+    return JSONResponse(status_code=404, content=body.model_dump(mode="json"))
+
+
+@app.exception_handler(RequestValidationError)
+def handle_validation_error(_request: Request, exc: RequestValidationError) -> JSONResponse:
+    details = [
+        ErrorDetail(
+            field=".".join(str(loc) for loc in err.get("loc", ())),
+            issue=str(err.get("msg", "Invalid parameter")),
+        )
+        for err in exc.errors()
+    ]
+    body = ApiErrorResponse(
+        error=ApiErrorBody(
+            code="VALIDATION_ERROR",
+            message="Request parameter validation failed.",
+            details=details,
+        )
+    )
+    return JSONResponse(status_code=400, content=body.model_dump(mode="json"))
+
+
+@app.exception_handler(ProviderError)
+def handle_provider_error(_request: Request, exc: ProviderError) -> JSONResponse:
+    body = ApiErrorResponse(
+        error=ApiErrorBody(
+            code=exc.code,
+            message=str(exc),
+        )
+    )
+    return JSONResponse(status_code=502, content=body.model_dump(mode="json"))
+
+
+app.include_router(market_router)
 class HealthResponse(BaseModel):
     status: str
     service: str
