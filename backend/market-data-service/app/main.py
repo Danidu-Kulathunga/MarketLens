@@ -2,10 +2,20 @@
 MarketLens - Market Data & Stock Analysis Microservice
 Owner: Member 1 (Market Exploration & Stock Analysis)
 """
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import Depends, FastAPI, HTTPException, Query
 from pydantic import BaseModel
-from typing import List, Optional
-from datetime import datetime
+from sqlalchemy.orm import Session
+from typing import List, Literal, Optional
+from datetime import date, datetime, timezone
+
+from app.db import get_db
+from app.etl.pipeline import MarketDataPipeline
+from app.etl.schemas import SyncSummary
+from app.exceptions import ProviderError
+from app.providers.router import MarketDataRouter
+from app.repositories.instrument_repo import InstrumentRepository
+from app.repositories.price_repo import HistoricalPriceRepository
+from app.repositories.sync_repo import SyncRepository
 
 app = FastAPI(
     title="MarketLens Market Data Service",
@@ -66,6 +76,44 @@ def get_quote(symbol: str):
         "volume": 48291000,
         "timestamp": datetime.utcnow().isoformat()
     }
+
+class SyncTriggerRequest(BaseModel):
+    symbols: Optional[List[str]] = None
+    mode: Literal["quotes", "history"] = "quotes"
+    start: Optional[date] = None
+    end: Optional[date] = None
+    interval: str = "1d"
+
+
+@app.post("/api/v1/market/sync", response_model=SyncSummary)
+def trigger_manual_sync(
+    payload: SyncTriggerRequest,
+    db: Session = Depends(get_db),
+):
+    """Manual trigger to run the MarketLens ETL pipeline for a symbol list."""
+    pipeline = MarketDataPipeline(
+        instrument_repo=InstrumentRepository(db),
+        price_repo=HistoricalPriceRepository(db),
+        sync_repo=SyncRepository(db),
+        router=MarketDataRouter(),
+    )
+    try:
+        summary, _rejected = pipeline.run_api_sync(
+            symbols=payload.symbols,
+            mode=payload.mode,
+            start=payload.start,
+            end=payload.end,
+            interval=payload.interval,
+        )
+        return summary
+    except ProviderError as exc:
+        raise HTTPException(
+            status_code=502,
+            detail={"code": exc.code, "message": str(exc)},
+        ) from exc
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+
 
 @app.get("/api/v1/market/indicators/{symbol}", response_model=IndicatorResponse)
 def get_indicators(symbol: str):

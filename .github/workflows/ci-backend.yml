@@ -57,7 +57,7 @@ jobs:
       - name: Run Pytest
         run: |
           cd ${{ matrix.service }}
-          pytest -v
+          python -m pytest -v
 
   test-java-auth-service:
     name: Java Auth Service Build & Tests

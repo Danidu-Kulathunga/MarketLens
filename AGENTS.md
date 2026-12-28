@@ -66,30 +66,30 @@ The platform implements a polyglot microservice and containerized cloud architec
 
 Each developer vertically owns their assigned module across UI, API, microservice, and database schemas:
 
-1. **Member 1 (Market Exploration & Stock Analysis)**:
-   - Frontend: `frontend/src/features/market/`, `frontend/src/features/dashboard/`
-   - Microservice: `backend/market-data-service/` (FastAPI :8001)
-   - Scope: Real-time quotes, OHLCV candles, technical indicators (SMA, EMA, RSI, MACD).
+1. **Member 1 (Market Exploration, Financial Data, Data Management & Stock Analysis)**:
+   - Frontend: `frontend/src/features/market/`, `frontend/src/features/data-management/`, `frontend/src/features/data-import/`, `frontend/src/features/data-quality/`
+   - Microservices: `backend/market-data-service/` (FastAPI :8001), `data-pipeline/` (FastAPI :8003)
+   - Scope: Market exploration, quotes, OHLCV candles, technical indicators (SMA, WMA, EMA, RSI, MACD, Bollinger Bands), momentum analysis, external market-data providers (Twelve Data, CSE), ETL pipeline, CSV/JSON data import & validation, data quality management, canonical PostgreSQL/TimescaleDB storage.
 
 2. **Member 2 (Portfolio, Watchlist & Alert Management)**:
    - Frontend: `frontend/src/features/portfolio/`, `frontend/src/features/watchlist/`
-   - Database: `portfolios`, `portfolio_holdings`, `watchlists` tables in PostgreSQL.
-   - Scope: Real-time cost basis, unrealized P&L, price trigger alerts, sparklines.
+   - Database: `portfolios`, `portfolio_holdings`, `transactions`, `watchlists`, `watchlist_items`, `alert_rules`, `alert_trigger_events` tables in PostgreSQL.
+   - Scope: Real-world portfolio tracking, simulated BUY/SELL transactions, cost basis, realized/unrealized P&L, allocation & risk metrics, watchlists, alert-rule evaluation engine (emits alert events to Member 4's Notification subsystem).
 
 3. **Member 3 (Financial News & Market Intelligence)**:
    - Frontend: `frontend/src/features/news/`
    - Microservice: `backend/news-service/` (FastAPI :8002)
-   - Scope: NewsAPI ingestion, NLP-based sentiment analysis, ticker correlation.
+   - Scope: External financial-news ingestion (NewsAPI), news ETL & deduplication, entity/ticker mapping, NLP sentiment classification, relevance scoring, trending companies/topics, and news-to-market movement analysis.
 
-4. **Member 4 (Data Management & Ingestion Pipeline)**:
-   - Frontend: `frontend/src/features/data-management/`, `frontend/src/features/data-import/`, `frontend/src/features/data-quality/`
-   - Microservice: `data-pipeline/` (FastAPI :8003)
-   - Scope: Dual ingestion (APIs + CSV uploads), anomaly triage drawer, canonical model storage.
+4. **Member 4 (AI Financial Assistant, Decision Support, Personal Dashboard & Notification Integration)**:
+   - Frontend: `frontend/src/features/ai/` (AI Analyst chat/assistant), `frontend/src/features/dashboard/` (Personal Dashboard), Notification Center UI.
+   - Microservice: `ai/` (FastAPI :8004 — AI Assistant, Dashboard aggregation, Notification Management subsystem).
+   - Scope: Context-aware AI Financial Assistant (LLM orchestration, context retrieval from Members 1–3, conversation/analysis history), Personal Dashboard aggregation backend, and Notification Management subsystem (consumes alert-trigger events from Member 2).
 
-5. **Member 5 (AI Prediction & Advanced Analytics)**:
-   - Frontend: `frontend/src/features/ai/`
-   - Microservice: `ai/` (FastAPI :8004)
-   - Scope: LSTM trend classifier, XGBoost volatility model, analyst thesis grounding.
+5. **Member 5 (User Accounts, Administration, API Access & Predictive Analytics)**:
+   - Frontend: Authentication pages (`/login`, `/register`, `/forgot-password`, `/reset-password`, `/session-expired`), User Profile, Frontend RBAC, Admin pages (`/admin/users`, `/admin/settings`, `/admin/audit`), Developer Portal (`/api-access/**`), and Predictive Analytics UI (prediction results, history, predicted-vs-actual charts, model evaluation metrics).
+   - Microservices: `backend/user-auth-service/` (Java + Spring Boot :8080) and `ai/` (FastAPI :8004 — Predictive Analytics subsystem).
+   - Scope: Authentication, JWT/session handling, RBAC (`ROLE_ANALYST`, `ROLE_DATA_MANAGER`, `ROLE_ADMIN`), user & role administration, system settings, audit logging, API-key management & usage tracking, and ML prediction models/pipeline (consuming Member 1 historical/indicator data and Member 3 sentiment).
 
 ---
 

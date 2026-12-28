@@ -64,6 +64,7 @@ model_weights/
 
 # Local historical market datasets
 2026 Q2 Data/
+data/
 
 # Editor and OS
 .vscode/*

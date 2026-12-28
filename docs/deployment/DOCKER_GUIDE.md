@@ -95,7 +95,7 @@ When editing code in a specific service, hot-reloading handles most changes. If 
 # Rebuild and restart only Member 1's Market Data Service
 docker compose up -d --build market-service
 
-# Rebuild only Member 5's AI Service
+# Rebuild only Member 4/5's AI Service
 docker compose up -d --build ai-service
 
 # Restart the API Gateway after changing nginx.conf
