@@ -3,6 +3,9 @@
   "version": "1.0.0",
   "private": true,
   "description": "MarketLens Financial Market Intelligence & Analytics Platform",
+  "workspaces": [
+    "frontend"
+  ],
   "scripts": {
     "dev": "npm --prefix frontend run dev",
     "build": "npm --prefix frontend run build",
