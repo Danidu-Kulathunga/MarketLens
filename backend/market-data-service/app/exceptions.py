@@ -70,3 +70,13 @@ class ProviderUnconfiguredError(ProviderError):
             retryable=False,
             status_code=None,
         )
+
+class InvalidSymbolError(Exception):
+    """Raised when a requested ticker symbol does not exist or has invalid format."""
+
+    code: str = "INVALID_SYMBOL"
+
+    def __init__(self, symbol: str, message: str | None = None) -> None:
+        self.symbol = symbol
+        self.message = message or f"The requested ticker symbol '{symbol}' was not found in market catalog."
+        super().__init__(self.message)
