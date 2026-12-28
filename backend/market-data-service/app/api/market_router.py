@@ -1,6 +1,8 @@
 from fastapi import APIRouter, Depends, Query
 from sqlalchemy.orm import Session
 
+from datetime import date
+from typing import Literal
 from app.db import get_db
 from app.repositories.instrument_repo import InstrumentRepository
 from app.repositories.price_repo import HistoricalPriceRepository
@@ -10,6 +12,7 @@ from app.schemas.api import (
     QuoteData,
     SearchResultsData,
     StockDetailData,
+    HistoricalPricesData,
 )
 from app.services.market_service import MarketService
 
@@ -76,3 +79,26 @@ def get_stock_quote(
 ) -> ApiResponse[QuoteData]:
     """Return latest price, change, % change, volume, and timestamp for a symbol."""
     return ApiResponse(data=service.get_quote(symbol))
+
+
+@router.get(
+    "/stocks/{symbol}/history",
+    response_model=ApiResponse[HistoricalPricesData],
+    summary="Get historical OHLCV bars",
+)
+def get_stock_history(
+    symbol: str,
+    from_date: date | None = Query(default=None, alias="from", description="Start date (YYYY-MM-DD)"),
+    to_date: date | None = Query(default=None, alias="to", description="End date (YYYY-MM-DD)"),
+    interval: Literal["1d", "1w", "1mo"] = Query(default="1d", description="Candle interval: 1d, 1w, or 1mo"),
+    service: MarketService = Depends(get_market_service),
+) -> ApiResponse[HistoricalPricesData]:
+    """Return historical OHLCV bars for a symbol with date-range filtering and 1w/1mo aggregation."""
+    return ApiResponse(
+        data=service.get_historical_prices(
+            symbol,
+            from_date=from_date,
+            to_date=to_date,
+            interval=interval,
+        )
+    )

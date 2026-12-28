@@ -20,6 +20,7 @@ from fastapi.responses import JSONResponse
 from app.api.market_router import router as market_router
 from app.exceptions import InvalidSymbolError, ProviderError
 from app.schemas.api import ApiErrorBody, ApiErrorResponse, ErrorDetail
+from app.exceptions import InvalidDateRangeError, InvalidSymbolError, ProviderError
 
 app = FastAPI(
     title="MarketLens Market Data Service",
@@ -38,6 +39,16 @@ def handle_invalid_symbol(_request: Request, exc: InvalidSymbolError) -> JSONRes
     )
     return JSONResponse(status_code=404, content=body.model_dump(mode="json"))
 
+@app.exception_handler(InvalidDateRangeError)
+def handle_invalid_date_range(_request: Request, exc: InvalidDateRangeError) -> JSONResponse:
+    body = ApiErrorResponse(
+        error=ApiErrorBody(
+            code=exc.code,
+            message=exc.message,
+            details=[ErrorDetail(field=exc.field, issue=exc.message)],
+        )
+    )
+    return JSONResponse(status_code=400, content=body.model_dump(mode="json"))
 
 @app.exception_handler(RequestValidationError)
 def handle_validation_error(_request: Request, exc: RequestValidationError) -> JSONResponse:

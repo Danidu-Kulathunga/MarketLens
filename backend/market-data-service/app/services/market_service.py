@@ -1,12 +1,14 @@
-from datetime import datetime
+from datetime import date, datetime, time, timedelta, timezone
 from decimal import Decimal
 
-from app.exceptions import InvalidSymbolError
+from app.exceptions import InvalidDateRangeError, InvalidSymbolError
 from app.models import HistoricalPrice, Instrument
 from app.providers.normalizer import normalize_symbol
 from app.repositories.instrument_repo import InstrumentRepository
 from app.repositories.price_repo import HistoricalPriceRepository
 from app.schemas.api import (
+    HistoricalPricesData,
+    HistoryBar,
     InstrumentSummary,
     MarketIndexSnapshot,
     MarketOverviewData,
@@ -63,12 +65,72 @@ def _bars_to_quote(inst: Instrument, bars: list[HistoricalPrice]) -> QuoteData |
         timestamp=latest.timestamp,
     )
 
+_MAX_HISTORY_RANGE_DAYS = 3650  # 10-year guard against unbounded queries
+_BUCKET_WIDTHS: dict[str, str] = {
+    "1w": "1 week",
+    "1mo": "1 month",
+}
 
 class MarketService:
     """
     Business-logic service for market exploration, search, quotes, and overview.
     Enforces Controller -> Service -> Repository layering.
     """
+
+    def get_historical_prices(
+        self,
+        symbol: str,
+        *,
+        from_date: date | None = None,
+        to_date: date | None = None,
+        interval: str = "1d",
+    ) -> HistoricalPricesData:
+        """
+        Return ascending OHLCV history for a symbol, validating date bounds and
+        delegating 1w/1mo aggregation to TimescaleDB time_bucket.
+        """
+        if interval != "1d" and interval not in _BUCKET_WIDTHS:
+            raise InvalidDateRangeError(
+                f"Unsupported interval '{interval}'. Allowed: 1d, 1w, 1mo.",
+                field="interval",
+            )
+
+        resolved_to = to_date or datetime.now(timezone.utc).date()
+        resolved_from = from_date or (resolved_to - timedelta(days=365))
+
+        if resolved_from > resolved_to:
+            raise InvalidDateRangeError(
+                f"'from' date ({resolved_from.isoformat()}) must be <= 'to' date ({resolved_to.isoformat()}).",
+                field="from",
+            )
+
+        if (resolved_to - resolved_from).days > _MAX_HISTORY_RANGE_DAYS:
+            raise InvalidDateRangeError(
+                f"Date range exceeds maximum allowed {_MAX_HISTORY_RANGE_DAYS} days.",
+                field="from",
+            )
+
+        inst = self._resolve_instrument(symbol)
+
+        start_dt = datetime.combine(resolved_from, time.min, tzinfo=timezone.utc)
+        end_dt = datetime.combine(resolved_to, time.max, tzinfo=timezone.utc)
+
+        if interval == "1d":
+            raw_bars = self._price_repo.get_range_daily(inst.id, start_dt, end_dt)
+        else:
+            raw_bars = self._price_repo.get_aggregated_history(
+                inst.id, _BUCKET_WIDTHS[interval], start_dt, end_dt
+            )
+
+        bars = [HistoryBar(**row) for row in raw_bars]
+        return HistoricalPricesData(
+            symbol=inst.symbol,
+            interval=interval,
+            from_date=start_dt,
+            to_date=end_dt,
+            count=len(bars),
+            bars=bars,
+        )    
 
     def __init__(
         self,

@@ -98,3 +98,21 @@ class SearchResultsData(BaseModel):
     limit: int
     offset: int
     items: list[InstrumentSummary] = Field(default_factory=list)
+
+class HistoryBar(BaseModel):
+    timestamp: datetime
+    open: Decimal
+    high: Decimal
+    low: Decimal
+    close: Decimal
+    volume: int
+    turnover: Decimal | None = None
+
+
+class HistoricalPricesData(BaseModel):
+    symbol: str
+    interval: str
+    from_date: datetime
+    to_date: datetime
+    count: int
+    bars: list[HistoryBar] = Field(default_factory=list)

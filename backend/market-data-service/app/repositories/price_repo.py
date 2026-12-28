@@ -65,3 +65,89 @@ class HistoricalPriceRepository:
         result = self.db.execute(stmt)
         self.db.commit()
         return result.rowcount if result.rowcount is not None else len(bars)
+
+    def get_range_daily(
+        self,
+        instrument_id: uuid.UUID,
+        start_date: datetime,
+        end_date: datetime,
+    ) -> list[dict]:
+        """Fetch daily OHLCV bars in ascending chronological order using the (instrument_id, timestamp) index."""
+        stmt = (
+            select(HistoricalPrice)
+            .where(
+                HistoricalPrice.instrument_id == instrument_id,
+                HistoricalPrice.interval == "1d",
+                HistoricalPrice.timestamp >= start_date,
+                HistoricalPrice.timestamp <= end_date,
+            )
+            .order_by(HistoricalPrice.timestamp.asc())
+        )
+        rows = list(self.db.scalars(stmt))
+        return [
+            {
+                "timestamp": r.timestamp,
+                "open": r.open,
+                "high": r.high,
+                "low": r.low,
+                "close": r.close,
+                "volume": r.volume,
+                "turnover": r.turnover,
+            }
+            for r in rows
+        ]
+
+    def get_aggregated_history(
+        self,
+        instrument_id: uuid.UUID,
+        bucket_width: str,
+        start_date: datetime,
+        end_date: datetime,
+    ) -> list[dict]:
+        """
+        Aggregate daily bars into weekly ('1 week') or monthly ('1 month') OHLCV candles
+        using TimescaleDB time_bucket(), first(), and last().
+        """
+        if bucket_width not in ("1 week", "1 month"):
+            raise ValueError(f"Unsupported TimescaleDB bucket width: {bucket_width!r}")
+
+        sql = text(
+            f"""
+            SELECT
+                time_bucket('{bucket_width}', timestamp) AS bucket,
+                first(open, timestamp)  AS open,
+                MAX(high)               AS high,
+                MIN(low)                AS low,
+                last(close, timestamp)  AS close,
+                SUM(volume)             AS volume,
+                SUM(turnover)           AS turnover
+            FROM historical_prices
+            WHERE instrument_id = :instrument_id
+              AND interval = '1d'
+              AND timestamp >= :start_date
+              AND timestamp <= :end_date
+            GROUP BY bucket
+            ORDER BY bucket ASC
+            """
+        )
+        rows = self.db.execute(
+            sql,
+            {
+                "instrument_id": instrument_id,
+                "start_date": start_date,
+                "end_date": end_date,
+            },
+        ).mappings()
+
+        return [
+            {
+                "timestamp": row["bucket"],
+                "open": row["open"],
+                "high": row["high"],
+                "low": row["low"],
+                "close": row["close"],
+                "volume": int(row["volume"] or 0),
+                "turnover": row["turnover"],
+            }
+            for row in rows
+        ]

@@ -80,3 +80,13 @@ class InvalidSymbolError(Exception):
         self.symbol = symbol
         self.message = message or f"The requested ticker symbol '{symbol}' was not found in market catalog."
         super().__init__(self.message)
+
+class InvalidDateRangeError(Exception):
+    """Raised when from/to date query parameters are invalid or exceed max range."""
+
+    code: str = "VALIDATION_ERROR"
+
+    def __init__(self, message: str, *, field: str = "from") -> None:
+        self.message = message
+        self.field = field
+        super().__init__(message)
