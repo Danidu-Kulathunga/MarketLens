@@ -1,0 +1,18 @@
+{
+  "config_version": "1.0.0",
+  "seed": 42,
+  "interval": "1d",
+  "symbols": ["JKH.N0000", "COMB.N0000", "DIAL.N0000", "ASPI"],
+  "start_date": "2025-11-01",
+  "end_date": "2026-11-20",
+  "horizon_days": 1,
+  "sma_windows": [5, 10, 20],
+  "volatility_windows": [5, 20],
+  "split": {
+    "train_ratio": 0.70,
+    "val_ratio": 0.15,
+    "test_ratio": 0.15,
+    "purge_gap": 0
+  },
+  "future_indicators": ["rsi_14", "macd", "signal"]
+}
