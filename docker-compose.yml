@@ -169,7 +169,7 @@ services:
       - PIPELINE_SERVICE_URL=http://pipeline-service:8003
       - MARKET_SERVICE_URL=http://market-service:8001
       - DATABASE_URL=postgresql+psycopg2://${POSTGRES_USER:-marketlens_admin}:${POSTGRES_PASSWORD:-marketlens_secret}@postgres:5432/${POSTGRES_DB:-marketlens}
-      - JWT_SECRET=${JWT_SECRET:-super_secret_jwt_signing_key_at_least_256_bits_long_marketlens_key}
+      - JWT_SECRET=${JWT_SECRET:-dev-only-secret-change-me-0123456789abcdef}
       - AUTH_STUB_ENABLED=${AUTH_STUB_ENABLED:-false}
       - INTERNAL_API_KEY=${INTERNAL_API_KEY:-marketlens-internal-dev-key}
       - LLM_PROVIDER=${LLM_PROVIDER:-openai-compatible}

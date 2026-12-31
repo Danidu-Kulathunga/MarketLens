@@ -20,9 +20,14 @@ from app.schemas.common import PaginationMeta
 from app.services.market_context import MarketContextClient
 
 
+MAX_CONVERSATION_TITLE_LENGTH: int = 80
+DEFAULT_CONVERSATIONS_PAGE_LIMIT: int = 20
+
+
 def _build_conversation_title(symbol: str, message: str) -> str:
+    """Create a concise, bounded conversation title prefixed with the detected symbol."""
     prefix = f"{symbol}: "
-    max_body = 80 - len(prefix)
+    max_body = MAX_CONVERSATION_TITLE_LENGTH - len(prefix)
     snippet = message.strip()
     if len(snippet) > max_body:
         snippet = snippet[: max_body - 3].rstrip() + "..."
@@ -138,7 +143,7 @@ class AIChatService:
         self,
         *,
         user_id: uuid.UUID,
-        limit: int = 20,
+        limit: int = DEFAULT_CONVERSATIONS_PAGE_LIMIT,
         offset: int = 0,
     ) -> AIConversationListOut:
         items = self.repo.list_conversations(user_id=user_id, limit=limit, offset=offset)
