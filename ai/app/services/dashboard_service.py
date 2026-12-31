@@ -10,6 +10,8 @@ from app.schemas.dashboard import DashboardOut, WidgetEnvelopeOut, WidgetErrorOu
 from app.services.notification_service import NotificationService
 
 DEFAULT_OVERVIEW_SYMBOLS: tuple[str, ...] = ("AAPL", "MSFT", "NVDA", "SPY")
+DEFAULT_WIDGET_TIMEOUT_SECONDS: float = 3.0
+DASHBOARD_RECENT_NOTIFICATIONS_LIMIT: int = 5
 
 
 def _unwrap_data(payload: Any) -> Any:
@@ -40,7 +42,7 @@ class DashboardService:
         self._widget_timeout_seconds = (
             widget_timeout_seconds
             if widget_timeout_seconds is not None
-            else float(os.getenv("DASHBOARD_WIDGET_TIMEOUT_SECONDS", "3.0"))
+            else float(os.getenv("DASHBOARD_WIDGET_TIMEOUT_SECONDS", str(DEFAULT_WIDGET_TIMEOUT_SECONDS)))
         )
         self._market_transport = market_transport
         self._notification_service = notification_service or NotificationService(db)
@@ -108,7 +110,7 @@ class DashboardService:
         unread = self._notification_service.get_unread_count(user_id)
         recent = self._notification_service.list_notifications(
             user_id=user_id,
-            limit=5,
+            limit=DASHBOARD_RECENT_NOTIFICATIONS_LIMIT,
             offset=0,
             include_archived=False,
         )
