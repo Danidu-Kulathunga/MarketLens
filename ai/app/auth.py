@@ -12,6 +12,9 @@ from app.core.errors import AppError
 ROLES = {"ROLE_ANALYST", "ROLE_DATA_MANAGER", "ROLE_ADMIN"}
 JWT_ISSUER = "marketlens-auth"
 JWT_ALGORITHM = "HS256"
+DEFAULT_DEV_STUB_USER_ID = "00000000-0000-0000-0000-000000000001"
+DEFAULT_DEV_STUB_EMAIL = "stub@marketlens.io"
+DEFAULT_DEV_STUB_ROLE = "ROLE_ANALYST"
 
 bearer_scheme = HTTPBearer(auto_error=False)
 
@@ -64,10 +67,10 @@ def _resolve_dev_stub(
 ) -> AuthUser:
     if x_debug_role not in ROLES:
         raise AppError("UNAUTHENTICATED", "Unknown role.", status_code=401)
-    raw_id = x_debug_user_id or "00000000-0000-0000-0000-000000000001"
+    raw_id = x_debug_user_id or DEFAULT_DEV_STUB_USER_ID
     return AuthUser(
         id=_parse_user_uuid(raw_id),
-        email="stub@marketlens.io",
+        email=DEFAULT_DEV_STUB_EMAIL,
         role=x_debug_role,
     )
 
@@ -75,7 +78,7 @@ def _resolve_dev_stub(
 def get_current_user(
     credentials: Optional[HTTPAuthorizationCredentials] = Depends(bearer_scheme),
     x_debug_user_id: Optional[str] = Header(default=None, alias="X-Debug-User-Id"),
-    x_debug_role: str = Header(default="ROLE_ANALYST", alias="X-Debug-Role"),
+    x_debug_role: str = Header(default=DEFAULT_DEV_STUB_ROLE, alias="X-Debug-Role"),
 ) -> AuthUser:
     """Validate Bearer JWT (or optional local dev stub when AUTH_STUB_ENABLED=true)."""
     if credentials is not None and credentials.scheme.lower() == "bearer":
