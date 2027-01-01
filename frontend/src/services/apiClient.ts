@@ -18,7 +18,7 @@ const AUTH_ENDPOINTS_WITHOUT_REFRESH = new Set([
 
 export interface ApiErrorDetail {
   field?: string | null;
-  issue?: string;
+  issue: string;
   message?: string;
 }
 
