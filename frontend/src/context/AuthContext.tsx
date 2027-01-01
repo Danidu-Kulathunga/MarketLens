@@ -1,15 +1,33 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
 import { User, UserRole } from '@/types';
 import { MOCK_USERS } from '@/data/mock/users';
+import {
+  apiClient,
+  clearStoredTokens,
+  getStoredAccessToken,
+  storeTokens,
+} from '@/services/apiClient';
+import {
+  authService,
+  mapAuthErrorMessage,
+  mapAuthUserToUser,
+  RegisterRequest,
+} from '@/services/authService';
 
 interface AuthContextType {
   user: User | null;
   isAuthenticated: boolean;
-  login: (email?: string, password?: string, role?: UserRole) => boolean;
-  logout: () => void;
+  login: (email?: string, password?: string, role?: UserRole) => Promise<boolean>;
+  register: (payload: RegisterRequest) => Promise<boolean>;
+  logout: () => Promise<void>;
   switchRole: (role: UserRole) => void;
   sessionExpired: boolean;
   setSessionExpired: (expired: boolean) => void;
+  authLoading: boolean;
+  authError: string | null;
+  clearAuthError: () => void;
+  forbiddenMessage: string | null;
+  clearForbidden: () => void;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -19,18 +37,27 @@ const AUTH_STORAGE_KEY = 'marketlens_auth_user';
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [user, setUser] = useState<User | null>(() => {
     const saved = localStorage.getItem(AUTH_STORAGE_KEY);
-    if (saved) {
-      try {
-        return JSON.parse(saved);
-      } catch {
-        // fallback
-      }
+    if (!saved) return null;
+    try {
+      return JSON.parse(saved) as User;
+    } catch {
+      localStorage.removeItem(AUTH_STORAGE_KEY);
+      return null;
     }
-    // Default to Alex Silva (Market Analyst) for immediate exploration
-    return MOCK_USERS[0];
   });
 
   const [sessionExpired, setSessionExpired] = useState(false);
+  const [authLoading, setAuthLoading] = useState(false);
+  const [authError, setAuthError] = useState<string | null>(null);
+  const [forbiddenMessage, setForbiddenMessage] = useState<string | null>(null);
+
+  const clearSessionState = useCallback(() => {
+    setUser(null);
+    setAuthError(null);
+    setForbiddenMessage(null);
+    localStorage.removeItem(AUTH_STORAGE_KEY);
+    clearStoredTokens();
+  }, []);
 
   useEffect(() => {
     if (user) {
@@ -40,34 +67,99 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
   }, [user]);
 
-  const login = (email?: string, _password?: string, targetRole?: UserRole): boolean => {
-    let matchedUser: User | undefined;
-    if (targetRole) {
-      matchedUser = MOCK_USERS.find(u => u.role === targetRole);
-    } else if (email) {
-      matchedUser = MOCK_USERS.find(u => u.email.toLowerCase() === email.toLowerCase());
-    }
+  useEffect(() => {
+    apiClient.registerAuthHandlers({
+      onSessionExpired: () => {
+        clearSessionState();
+        setSessionExpired(true);
+      },
+      onForbidden: (message: string) => {
+        setForbiddenMessage(message);
+      },
+    });
+  }, [clearSessionState]);
 
-    if (!matchedUser) {
-      matchedUser = MOCK_USERS[0]; // fallback
-    }
+  const login = useCallback(
+    async (email?: string, password?: string, targetRole?: UserRole): Promise<boolean> => {
+      setAuthError(null);
+      setForbiddenMessage(null);
 
-    setUser(matchedUser);
+      // Explicit demo quick-login path (only when no credentials are supplied)
+      if (targetRole && !email && !password) {
+        const demoUser = MOCK_USERS.find((u) => u.role === targetRole);
+        if (!demoUser) {
+          setAuthError('Demo account not found.');
+          return false;
+        }
+        clearStoredTokens();
+        setUser(demoUser);
+        setSessionExpired(false);
+        return true;
+      }
+
+      if (!email || !password) {
+        setAuthError('Email and password are required.');
+        return false;
+      }
+
+      setAuthLoading(true);
+      try {
+        const payload = await authService.login(email, password);
+        storeTokens(payload.accessToken, payload.refreshToken);
+        setUser(mapAuthUserToUser(payload.user));
+        setSessionExpired(false);
+        return true;
+      } catch (error) {
+        setAuthError(mapAuthErrorMessage(error));
+        return false;
+      } finally {
+        setAuthLoading(false);
+      }
+    },
+    []
+  );
+
+  const register = useCallback(async (payload: RegisterRequest): Promise<boolean> => {
+    setAuthError(null);
+    setForbiddenMessage(null);
+    setAuthLoading(true);
+    try {
+      const response = await authService.register(payload);
+      storeTokens(response.accessToken, response.refreshToken);
+      setUser(mapAuthUserToUser(response.user));
+      setSessionExpired(false);
+      return true;
+    } catch (error) {
+      setAuthError(mapAuthErrorMessage(error));
+      return false;
+    } finally {
+      setAuthLoading(false);
+    }
+  }, []);
+
+  const logout = useCallback(async (): Promise<void> => {
+    const hadToken = Boolean(getStoredAccessToken());
+    if (hadToken) {
+      try {
+        await authService.logout();
+      } catch {
+        // Best-effort revocation; always clear local session state
+      }
+    }
+    clearSessionState();
     setSessionExpired(false);
-    return true;
-  };
+  }, [clearSessionState]);
 
-  const logout = () => {
-    setUser(null);
-    localStorage.removeItem(AUTH_STORAGE_KEY);
-  };
-
-  const switchRole = (role: UserRole) => {
-    const target = MOCK_USERS.find(u => u.role === role);
+  const switchRole = useCallback((role: UserRole) => {
+    const target = MOCK_USERS.find((u) => u.role === role);
     if (target) {
       setUser(target);
+      setForbiddenMessage(null);
     }
-  };
+  }, []);
+
+  const clearAuthError = useCallback(() => setAuthError(null), []);
+  const clearForbidden = useCallback(() => setForbiddenMessage(null), []);
 
   return (
     <AuthContext.Provider
@@ -75,10 +167,16 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         user,
         isAuthenticated: !!user && !sessionExpired,
         login,
+        register,
         logout,
         switchRole,
         sessionExpired,
         setSessionExpired,
+        authLoading,
+        authError,
+        clearAuthError,
+        forbiddenMessage,
+        clearForbidden,
       }}
     >
       {children}

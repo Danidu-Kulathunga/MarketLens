@@ -1,11 +1,13 @@
 import React from 'react';
-import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
+import { Routes, Route, Navigate, Link, useLocation } from 'react-router-dom';
 import { useAuth } from '@/context/AuthContext';
+import { getDefaultRouteForRole } from '@/services/authService';
 import { UserRole } from '@/types';
 import { AppLayout } from '@/components/layout/AppLayout';
 
 // Auth Pages
 import { LoginPage } from '@/features/auth/LoginPage';
+import { RegisterPage } from '@/features/auth/RegisterPage';
 import { ForgotPasswordPage } from '@/features/auth/ForgotPasswordPage';
 import { ResetPasswordPage } from '@/features/auth/ResetPasswordPage';
 import { SessionExpiredPage } from '@/features/auth/SessionExpiredPage';
@@ -32,24 +34,41 @@ import { UserManagementPage } from '@/features/admin/UserManagementPage';
 import { SystemSettingsPage } from '@/features/admin/SystemSettingsPage';
 import { AuditLogsPage } from '@/features/admin/AuditLogsPage';
 
-// Helper function to get default landing route per role
-export const getDefaultRouteForRole = (role?: UserRole): string => {
-  switch (role) {
-    case 'ROLE_ANALYST':
-      return '/dashboard';
-    case 'ROLE_DATA_MANAGER':
-      return '/data-management';
-    case 'ROLE_ADMIN':
-      return '/admin/users';
-    default:
-      return '/dashboard';
-  }
+export { getDefaultRouteForRole };
+
+export const ForbiddenPage: React.FC<{ role?: UserRole }> = ({ role }) => {
+  const targetRoute = getDefaultRouteForRole(role);
+
+  return (
+    <div
+      role="alert"
+      className="min-h-[60vh] flex flex-col items-center justify-center text-center p-6"
+    >
+      <div className="w-16 h-16 bg-red-50 rounded-full flex items-center justify-center text-2xl font-bold text-red-600 mb-4">
+        403
+      </div>
+      <h1 className="text-xl font-bold text-gray-900 mb-1">Access Forbidden</h1>
+      <p className="text-sm text-gray-500 max-w-sm mb-6">
+        Your current role does not have permission to view this page.
+      </p>
+      <Link
+        to={targetRoute}
+        className="px-4 py-2 bg-[#111827] text-white text-xs font-semibold rounded-lg hover:bg-black transition-colors"
+      >
+        Return to Home
+      </Link>
+    </div>
+  );
 };
 
 // Protected route wrapper
-const ProtectedRoute: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const { isAuthenticated } = useAuth();
+export const ProtectedRoute: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const { isAuthenticated, sessionExpired } = useAuth();
   const location = useLocation();
+
+  if (sessionExpired) {
+    return <Navigate to="/session-expired" replace />;
+  }
 
   if (!isAuthenticated) {
     return <Navigate to="/login" state={{ from: location }} replace />;
@@ -59,15 +78,14 @@ const ProtectedRoute: React.FC<{ children: React.ReactNode }> = ({ children }) =
 };
 
 // Role guard wrapper
-const RoleGuard: React.FC<{ allowedRoles: UserRole[]; children: React.ReactNode }> = ({
+export const RoleGuard: React.FC<{ allowedRoles: UserRole[]; children: React.ReactNode }> = ({
   allowedRoles,
   children,
 }) => {
   const { user } = useAuth();
 
   if (!user || !allowedRoles.includes(user.role)) {
-    // Redirect to the default route for the user's role
-    return <Navigate to={getDefaultRouteForRole(user?.role)} replace />;
+    return <ForbiddenPage role={user?.role} />;
   }
 
   return <>{children}</>;
@@ -75,7 +93,11 @@ const RoleGuard: React.FC<{ allowedRoles: UserRole[]; children: React.ReactNode 
 
 // Root redirect component
 const RootRedirect: React.FC = () => {
-  const { isAuthenticated, user } = useAuth();
+  const { isAuthenticated, user, sessionExpired } = useAuth();
+
+  if (sessionExpired) {
+    return <Navigate to="/session-expired" replace />;
+  }
 
   if (!isAuthenticated) {
     return <Navigate to="/login" replace />;
@@ -98,12 +120,12 @@ const NotFoundPage: React.FC = () => {
       <p className="text-sm text-gray-500 max-w-sm mb-6">
         The requested screen or resource could not be found. Please check the URL or return to your dashboard.
       </p>
-      <a
-        href={targetRoute}
+      <Link
+        to={targetRoute}
         className="px-4 py-2 bg-[#111827] text-white text-xs font-semibold rounded-lg hover:bg-black transition-colors"
       >
         Return to Dashboard
-      </a>
+      </Link>
     </div>
   );
 };
@@ -113,6 +135,7 @@ export const AppRoutes: React.FC = () => {
     <Routes>
       {/* Public Authentication Routes */}
       <Route path="/login" element={<LoginPage />} />
+      <Route path="/register" element={<RegisterPage />} />
       <Route path="/forgot-password" element={<ForgotPasswordPage />} />
       <Route path="/reset-password" element={<ResetPasswordPage />} />
       <Route path="/session-expired" element={<SessionExpiredPage />} />
