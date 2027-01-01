@@ -78,7 +78,7 @@ jobs:
       - name: Build with Maven
         run: |
           cd backend/user-auth-service
-          mvn clean test-compile
+          mvn clean test
 
   test-java-portfolio-service:
     name: Java Portfolio Service Build & Tests
