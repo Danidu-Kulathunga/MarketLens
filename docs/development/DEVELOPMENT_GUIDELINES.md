@@ -11,12 +11,12 @@ MarketLens is structured to provide clear module boundaries while maintaining a 
 ```text
 Marketlens/
 ├── .github/                 # Workflows, Issue templates, PR template
-├── ai/                      # Member 5: AI & Prediction Service
+├── ai/                      # Member 4 (AI Assistant, Dashboard, Notifications) & Member 5 (Predictive Analytics)
 ├── backend/                 # Backend microservices
-│   ├── market-data-service/ # Member 1: Market Exploration & Stock Analysis
+│   ├── market-data-service/ # Member 1: Market Exploration, Financial Data & Stock Analysis
 │   ├── news-service/        # Member 3: Financial News & Market Intelligence
-│   └── user-auth-service/   # Enterprise User & Auth Service (Java/Spring Boot)
-├── data-pipeline/           # Member 4: Data Management & Ingestion Pipeline
+│   └── user-auth-service/   # Member 5: User Accounts, Auth, Admin & API Access (Java/Spring Boot)
+├── data-pipeline/           # Member 1: Data Management, Ingestion Pipeline & Data Quality
 ├── docs/                    # Architecture, API contracts, deployment guides
 ├── frontend/                # React 18 TypeScript Frontend Application
 │   ├── src/                 # Features mapped by member, components, state

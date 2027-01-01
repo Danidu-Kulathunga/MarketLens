@@ -59,38 +59,40 @@ This document establishes the communication protocols, payload formats, error ha
 
 | Service | Routing Prefix | Lead Member | Example Route |
 | :--- | :--- | :--- | :--- |
-| **Auth & Users** | `/api/v1/auth` | User & Auth Service | `/api/v1/auth/roles` |
+| **Auth, Users, Admin & API Keys** | `/api/v1/auth`, `/api/v1/admin`, `/api/v1/api-keys` | Member 5 | `/api/v1/auth/me` |
 | **Market Data** | `/api/v1/market` | Member 1 | `/api/v1/market/quote/{symbol}` |
+| **Data Management & Pipeline** | `/api/v1/pipeline` | Member 1 | `/api/v1/pipeline/canonical/market-data/{symbol}` |
+| **Portfolio, Watchlist & Alerts** | `/api/v1/portfolio` | Member 2 | `/api/v1/portfolio/holdings` |
 | **News & Sentiment** | `/api/v1/news` | Member 3 | `/api/v1/news/articles` |
-| **Data Pipeline** | `/api/v1/pipeline` | Member 4 | `/api/v1/pipeline/canonical/market-data/{symbol}` |
-| **AI Prediction** | `/api/v1/ai` | Member 5 | `/api/v1/ai/predict/{symbol}` |
-| **Portfolio & Alerts** | `/api/v1/portfolio` | Member 2 | `/api/v1/portfolio/holdings` |
+| **AI Assistant, Dashboard & Notifications** | `/api/v1/ai` (chat/analysis), `/api/v1/dashboard`, `/api/v1/notifications` | Member 4 | `/api/v1/dashboard/summary` |
+| **Predictive Analytics** | `/api/v1/ai/predict`, `/api/v1/ai/predictions` | Member 5 | `/api/v1/ai/predict/{symbol}` |
 
 ---
 
-## 4. Cross-Module Communication: Member 4 to Member 5
+## 4. Cross-Module Communication: Member 1 ➔ Member 5 ➔ Member 4
 
-Member 5 (AI Prediction) does not ingest external APIs or parse CSV files. Instead, it queries Member 4's Data Pipeline service:
+Member 5 (Predictive Analytics) does not ingest external APIs or parse CSV files. Instead, it queries Member 1's Market Data & Pipeline services for canonical historical OHLCV data and technical indicators (and Member 3 for news sentiment), then exposes prediction outputs that Member 4's AI Financial Assistant can consume for context:
 
 ```text
 [External APIs / Uploaded CSV]
              │
              ▼
 ┌───────────────────────────────┐
-│ Member 4: Data Pipeline       │
+│ Member 1: Market & Pipeline   │
 │ (Cleans, validates, stores)   │
 └──────────────┬────────────────┘
                │  GET /api/v1/pipeline/canonical/market-data/{symbol}
+               │  GET /api/v1/market/history/{symbol}
                ▼
 ┌───────────────────────────────┐
-│ Member 5: AI Prediction       │
-│ (Feeds feature store, model)  │
+│ Member 5: Predictive Analytics│
+│ (Feature store, ML models)    │
 └──────────────┬────────────────┘
                │  GET /api/v1/ai/predict/{symbol}
                ▼
 ┌───────────────────────────────┐
-│ Member 5 / Frontend: UI       │
-│ (AI Analyst Dashboard)        │
+│ Member 4 / Member 5 Frontend  │
+│ (AI Assistant & Predictions)  │
 └───────────────────────────────┘
 ```
 

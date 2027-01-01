@@ -7,8 +7,8 @@ assignees: ''
 ---
 
 ### Involved Modules & Owners
-- **Provider Module**: <!-- e.g., Member 4 Data Pipeline -->
-- **Consumer Module**: <!-- e.g., Member 5 AI Prediction -->
+- **Provider Module**: <!-- e.g., Member 1 Market Data & Pipeline -->
+- **Consumer Module**: <!-- e.g., Member 5 Predictive Analytics, or Member 4 AI Assistant & Dashboard -->
 - **Frontend / Integration Lead**: <!-- e.g., Member 1, Member 2, etc. -->
 
 ### Integration Goal

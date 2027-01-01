@@ -1,6 +1,8 @@
-# API Contract Specification: Member 4 (Data Pipeline) ➔ Member 5 (AI Prediction)
+# API Contract Specification: Member 1 (Data Pipeline) ➔ Member 5 (Predictive Analytics)
 
-This document formalizes the inter-service integration contract between **Member 4 (Data Management & Pipeline)** and **Member 5 (AI Prediction & Analytics)**.
+> **Note:** Filename retained as `CONTRACT_MEMBER4_MEMBER5.md` for backward compatibility with existing links. Under the finalized five-member work distribution, **Member 1** owns the Data Management & Ingestion Pipeline (`data-pipeline/`), **Member 5** owns Predictive Analytics (and consumes this canonical data), and **Member 4** owns the AI Financial Assistant, Personal Dashboard & Notifications (and consumes Member 5's prediction outputs for AI context).
+
+This document formalizes the inter-service integration contract between **Member 1 (Market Exploration, Financial Data & Data Pipeline)** and **Member 5 (User Accounts, Administration, API Access & Predictive Analytics)**.
 
 ---
 
@@ -8,7 +10,7 @@ This document formalizes the inter-service integration contract between **Member
 
 Member 5 requires historical OHLCV data to compute technical feature vectors (moving averages, momentum indicators, volatility metrics) for machine learning prediction models (LSTM trend classifier and XGBoost volatility regressor).
 
-Member 4 provides a unified **Canonical Market Data API** that abstracts away whether the data originated from:
+Member 1 provides a unified **Canonical Market Data API** that abstracts away whether the data originated from:
 - External Market APIs (Twelve Data, Colombo Stock Exchange).
 - User-Uploaded CSV / JSON market datasets.
 
@@ -87,5 +89,5 @@ async def fetch_training_features(symbol: str, limit: int = 100):
 ---
 
 ## 5. Backward Compatibility Guarantee
-- Member 4 will never remove or rename existing fields (`symbol`, `timestamp`, `open`, `high`, `low`, `close`, `volume`).
+- Member 1 will never remove or rename existing fields (`symbol`, `timestamp`, `open`, `high`, `low`, `close`, `volume`).
 - Any newly added fields (e.g. `vwap`, `adjusted_close`) will be optional additions.

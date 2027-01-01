@@ -19,68 +19,67 @@ MarketLens does not divide work into "frontend developers" vs. "backend develope
 
 | Member | Functional Domain | Frontend Scope | Backend & Microservice Scope | Primary Technologies | Cross-Module Dependencies |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Member 1** | **Market Exploration & Stock Analysis** | `/markets`, `/markets/:symbol`, interactive Recharts timelines, technical indicator charts (SMA 50/200, RSI, MACD), peer valuation benchmarks | `backend/market-data-service`: Real-time quote streaming, historical OHLCV data aggregations, technical indicators, valuation multiples | React 18, TypeScript, Tailwind CSS, Recharts, Python 3.11, FastAPI, NumPy | Consumes canonical market data from **Member 4** |
-| **Member 2** | **Portfolio, Watchlist & Alert Management** | `/portfolio`, `/watchlist`, holding modal dialogs, real-time unrealized P&L calculations, price threshold alerts, sparkline charts | PostgreSQL transactional queries: portfolios, holdings, cost basis calculations, threshold notification triggers | React 18, TypeScript, PostgreSQL 16, Java/Python service endpoints | Consumes live quotes from **Member 1**; relies on Auth from **User & Auth Service** |
-| **Member 3** | **Financial News & Market Intelligence** | `/news`, sector sentiment distribution bars, trending ticker mentions, news category filters, sentiment badge indicators | `backend/news-service`: External financial news ingestion (NewsAPI), NLP-based sentiment analysis, ticker correlation, entity tagging | React 18, TypeScript, Python 3.11, FastAPI, NLTK / Transformers | Provides sentiment metrics to **Member 5** (AI feature store) |
-| **Member 4** | **Data Management & Ingestion Pipeline** | `/data-management`, `/data-import`, `/data-quality`, 3-step upload wizard, anomaly triage resolution drawer, provider health cards | `data-pipeline`: Batch CSV/JSON ingestion pipeline, schema mapping, Twelve Data & CSE API integrations, anomaly detection (Z-score), canonical model writing | React 18, TypeScript, Python 3.11, FastAPI, Pandas, TimescaleDB | Feeds canonical market data to **Member 1** and **Member 5** |
-| **Member 5** | **AI Prediction & Advanced Analytics** | `/ai-analyst`, natural language query input, thesis evidence matrix, prediction confidence gauges, historical vs predicted overlays | `ai`: Directional LSTM / XGBoost models, inference APIs, feature store interface, financial grounding thesis generator, prediction evaluation | React 18, TypeScript, Python 3.11, FastAPI, Scikit-learn, PyTorch/NumPy | Heavily depends on **Member 4** for historical data; consumes sentiment from **Member 3** |
+| **Member 1** | **Market Exploration, Financial Data, Data Management & Stock Analysis** | `/markets`, `/markets/:symbol`, Asset Comparison, interactive Recharts timelines, technical indicators (SMA, WMA, EMA, RSI, MACD, Bollinger Bands), Momentum Analysis; `/data-management`, `/data-import`, `/data-quality` (CSV/JSON upload wizard, anomaly triage) | `backend/market-data-service` & `data-pipeline`: Market summaries, quotes, OHLCV candles, technical indicators, momentum analysis, external provider sync (Twelve Data, CSE), ETL pipeline, CSV/JSON upload & validation, data quality checks, TimescaleDB/PostgreSQL canonical storage | React 18, TypeScript, Tailwind CSS, Recharts, Python 3.11, FastAPI, Pandas, NumPy, TimescaleDB | Feeds canonical market data & indicators to **Members 2, 3, 4, and 5** |
+| **Member 2** | **Portfolio, Watchlist & Alert Management** | `/portfolio`, Portfolio Details, Holdings, Transaction Management (simulated BUY/SELL), `/watchlist`, Alert Management UI, sparkline charts | PostgreSQL transactional services: portfolios, holdings, transactions, cost basis, realized/unrealized P&L, allocation & risk metrics, watchlists, alert rules & evaluation engine | React 18, TypeScript, PostgreSQL 16, Java/Python service endpoints | Consumes live quotes from **Member 1**; emits alert-trigger events to **Member 4**; relies on Auth from **Member 5** |
+| **Member 3** | **Financial News & Market Intelligence** | `/news`, article cards & details, Market Sentiment visualizations, sentiment-trend charts, trending companies/topics, news-to-market movement views | `backend/news-service`: External financial-news ingestion (NewsAPI), news ETL & deduplication, entity/ticker mapping, NLP sentiment classification, relevance scoring, trending topics | React 18, TypeScript, Python 3.11, FastAPI, NLTK / Transformers | Consumes price history from **Member 1**; provides news & sentiment to **Member 4** (Dashboard/AI Assistant) and **Member 5** (Predictive Analytics) |
+| **Member 4** | **AI Financial Assistant, Decision Support, Personal Dashboard & Notification Integration** | `/ai-analyst` (AI chat/assistant UI, context-aware analysis, disclaimers), `/dashboard` (Personal Dashboard aggregating Modules 1–4 & AI Market Brief), Notification Center UI | `ai` (AI Assistant, Dashboard aggregation & Notification Management): LLM orchestration, context retrieval from Members 1–3, conversation/analysis history, Dashboard aggregation APIs, Notification CRUD & delivery | React 18, TypeScript, Python 3.11, FastAPI, LLM APIs, PostgreSQL | Consumes data from **Members 1–3**; consumes alert events from **Member 2**; coordinates with **Member 5** for prediction context |
+| **Member 5** | **User Accounts, Administration, API Access & Predictive Analytics** | `/login`, `/register`, `/forgot-password`, `/reset-password`, `/session-expired`, User Profile, Frontend RBAC, `/admin/users`, `/admin/settings`, `/admin/audit`, `/api-access/**` (Developer Portal & Usage), Predictive Analytics UI (predictions, history, predicted-vs-actual, evaluation metrics) | `backend/user-auth-service` (Java/Spring Boot) & `ai` (Predictive Analytics subsystem): Auth, JWT/session, RBAC (`ROLE_ANALYST`, `ROLE_DATA_MANAGER`, `ROLE_ADMIN`), user/role admin, audit logs, API keys & usage tracking; ML prediction pipeline (training/inference, evaluation: MAE, RMSE, accuracy, precision, recall, F1) | React 18, TypeScript, Java 17, Spring Boot, Python 3.11, FastAPI, Scikit-learn, PyTorch/NumPy | Consumes historical/indicator data from **Member 1** and sentiment from **Member 3**; provides Auth/RBAC to all members and prediction results to **Member 4** |
 
 ---
 
 ## 3. Detailed Member Profiles & Module Boundaries
 
-### Member 1 — Market Exploration & Stock Analysis
+### Member 1 — Market Exploration, Financial Data, Data Management & Stock Analysis
 - **Codebase Locations**:
-  - Frontend: `frontend/src/features/market/`, `frontend/src/features/dashboard/`
-  - Backend: `backend/market-data-service/`
+  - Frontend: `frontend/src/features/market/`, `frontend/src/features/data-management/`, `frontend/src/features/data-import/`, `frontend/src/features/data-quality/`
+  - Backend: `backend/market-data-service/`, `data-pipeline/`
 - **Key Responsibilities**:
-  - Single stock diagnostics view (`AAPL` and broader catalog).
-  - High-performance technical indicators: Moving Averages (SMA 50, SMA 200, EMA 20), Relative Strength Index (RSI 14), MACD (12, 26, 9).
-  - Intraday and historical OHLCV candlestick aggregation.
-- **Contract Boundary**: Exposes `/api/v1/market/quote/{symbol}` and `/api/v1/market/indicators/{symbol}`.
+  - Markets overview, single stock diagnostics, and multi-asset comparison views.
+  - High-performance technical indicators: SMA, WMA, EMA, RSI, MACD, Bollinger Bands, plus Momentum Analysis (3+ months historical).
+  - Dual Market-Data Ingestion Engine: External APIs (Twelve Data, CSE) + User-uploaded files (CSV, JSON) with validation, preview, and import history.
+  - Data Quality & Anomaly Triage: duplicate detection, missing/invalid values, timestamp/symbol error checks, and resolution workflows.
+  - Canonical Data Persistence: Normalizing all market-data inputs into TimescaleDB `market_ticks` and PostgreSQL tables.
+- **Contract Boundary**: Exposes `/api/v1/market/**` (quotes, history, indicators, momentum) and `/api/v1/pipeline/**` (sources, imports, data quality, canonical market data).
 
 ### Member 2 — Portfolio, Watchlist & Alert Management
 - **Codebase Locations**:
   - Frontend: `frontend/src/features/portfolio/`, `frontend/src/features/watchlist/`
-  - Database: `portfolios`, `portfolio_holdings`, `watchlists` tables in `infrastructure/scripts/init-db.sql`
+  - Database: `portfolios`, `portfolio_holdings`, `transactions`, `watchlists`, `watchlist_items`, `alert_rules`, `alert_trigger_events` tables in PostgreSQL
 - **Key Responsibilities**:
-  - Portfolio tracking: shares, purchase price, current value, total cost basis, unrealized gain/loss ($ and %).
-  - Watchlist sparklines and user price alerts (high/low price triggers).
-  - Exporting portfolio performance reports.
-- **Contract Boundary**: Exposes `/api/v1/portfolio/...` and `/api/v1/watchlist/...`.
+  - Real-world portfolio entry, holdings tracking, simulated BUY/SELL transactions, cost basis, realized/unrealized gain/loss, percentage return, allocation, diversification, and basic risk metrics (volatility, drawdown).
+  - Watchlist CRUD with current market values and quick navigation to stock analysis.
+  - Alert rule configuration (price above/below, percentage change, portfolio/watchlist alerts) and alert-rule evaluation engine emitting trigger events to Member 4's Notification subsystem.
+- **Contract Boundary**: Exposes `/api/v1/portfolio/**`, `/api/v1/watchlist/**`, and `/api/v1/alerts/**`.
 
 ### Member 3 — Financial News & Market Intelligence
 - **Codebase Locations**:
   - Frontend: `frontend/src/features/news/`
   - Backend: `backend/news-service/`
 - **Key Responsibilities**:
-  - External financial news aggregation (NewsAPI, RSS feeds).
-  - NLP sentiment scoring (-1.0 Bearish to +1.0 Bullish).
-  - Correlating news articles with specific equity tickers (`AAPL`, `NVDA`, `MSFT`, `SPY`).
-  - Sector sentiment breakdown telemetry.
-- **Contract Boundary**: Exposes `/api/v1/news/articles` and `/api/v1/news/sentiment/{symbol}`.
+  - External financial news aggregation (NewsAPI, RSS feeds) and scheduled news ETL pipeline (Extract, Clean, Normalize, Deduplicate, Map company/entity, Categorize, Analyse sentiment, Store).
+  - Exact/near-duplicate detection, company/entity recognition mapped to MarketLens stock symbols, and news-data quality rules.
+  - NLP sentiment classification (Positive, Neutral, Negative + confidence score), article relevance scoring, historical sentiment trends, trending companies/topics, and basic news-to-market movement analysis using Member 1 price history.
+- **Contract Boundary**: Exposes `/api/v1/news/**` (articles, details, company-specific news, search, sentiment, trending topics, sources/categories).
 
-### Member 4 — Data Management & Data Pipeline
+### Member 4 — AI Financial Assistant, Decision Support, Personal Dashboard & Notification Integration
 - **Codebase Locations**:
-  - Frontend: `frontend/src/features/data-management/`, `frontend/src/features/data-import/`, `frontend/src/features/data-quality/`
-  - Backend: `data-pipeline/`
+  - Frontend: `frontend/src/features/ai/` (AI Analyst chat/assistant), `frontend/src/features/dashboard/` (Personal Dashboard), Notification Center UI
+  - Backend: `ai/` (AI Assistant, Dashboard aggregation, and Notification Management subsystem)
 - **Key Responsibilities**:
-  - Dual Ingestion Engine: External APIs (Twelve Data, CSE) + User-uploaded files (CSV, JSON).
-  - 3-step import wizard: File upload -> Column schema mapping -> Ingestion confirmation.
-  - Data Quality & Anomaly Triage: Z-Score statistical anomaly detection, missing field quarantine, resolution drawer (Correct / Quarantine / Discard).
-  - Canonical Data Persistence: Normalizing all inputs into TimescaleDB `market_ticks` and PostgreSQL tables.
-- **Contract Boundary**: Exposes `/api/v1/pipeline/sources`, `/api/v1/pipeline/batches`, and canonical access endpoint `/api/v1/pipeline/canonical/market-data/{symbol}`.
+  - AI Financial Assistant: context-aware chat & analysis across markets, stocks, portfolios, news, and sentiment; external LLM integration with timeout/retry handling; prompt construction separating actual MarketLens data, calculated values, and AI-generated interpretation; conversation/analysis history persistence.
+  - Personal Dashboard: unified frontend & aggregation backend combining market overview, indices, trends, movers, watchlist, portfolio summary, active alerts, market sentiment, latest news, and AI Market Brief with graceful partial-failure handling.
+  - Notification Management subsystem: receives alert-trigger events from Member 2; handles creation, retrieval, read/unread status, unread count, mark-as-read, mark-all-as-read, archive/delete, and per-user authorization.
+- **Contract Boundary**: Exposes `/api/v1/ai/**` (chat, analysis, history — excluding predictions), `/api/v1/dashboard/**`, and `/api/v1/notifications/**`.
 
-### Member 5 — AI Prediction & Advanced Analytics
+### Member 5 — User Accounts, Administration, API Access & Predictive Analytics
 - **Codebase Locations**:
-  - Frontend: `frontend/src/features/ai/`
-  - Backend: `ai/`
+  - Frontend: Authentication pages, User Profile, Frontend RBAC/protected routes, Admin pages (`/admin/**`), Developer Portal (`/api-access/**`), and Predictive Analytics views
+  - Backend: `backend/user-auth-service/` (Java + Spring Boot) and `ai/` (Predictive Analytics subsystem)
 - **Key Responsibilities**:
-  - Machine learning models: Trend classification, volatility estimation, price target forecasting.
-  - Explanation telemetry: Factor weighting matrix (Technical Momentum, News Sentiment, Macro Interest Rates).
-  - Grounded financial thesis generator: Context-aware narrative output with evidence citations.
-  - Model lifecycle: Performance tracking, training schedules, drift evaluation.
-- **Contract Boundary**: Exposes `/api/v1/ai/predict/{symbol}` and `/api/v1/ai/models/status`.
+  - User Accounts & Security: registration, login, logout, password hashing, JWT/session management, user/profile CRUD, backend-enforced RBAC (`ROLE_ANALYST`, `ROLE_DATA_MANAGER`, `ROLE_ADMIN`), administrator user management, system settings, and security audit logging.
+  - API Access / Developer Portal: API-key generation, secure storage, validation, revocation, permission checking, API request authentication, usage tracking/summaries, and rate-limiting/quota management.
+  - Predictive Analytics: ML prediction pipeline (historical data & technical indicators from Member 1, sentiment from Member 3), feature engineering with future-data leakage prevention, training/inference separation, prediction storage & history, predicted-vs-actual comparisons, and model evaluation metrics (MAE, RMSE, accuracy, precision, recall, F1, confusion matrix); coordinates with Member 4 to surface predictions inside AI-assisted analysis.
+- **Contract Boundary**: Exposes `/api/v1/auth/**`, `/api/v1/admin/**`, `/api/v1/api-keys/**`, and `/api/v1/ai/predict/**` / `/api/v1/ai/predictions/**`.
 
 ---
 

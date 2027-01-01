@@ -47,7 +47,7 @@ Rules:
 1. "Own data only" means the resource's `user_id` must equal the token's user id (see section 5.3).
 2. Anything not listed above defaults to **authenticated, any role** until its owner adds a row via PR.
 3. Roles are not hierarchical. Admin does not automatically get Analyst-only features such as portfolios.
-4. The Owner column follows the latest work distribution. `API_INTEGRATION.md` and the README still list older owners (pipeline: Member 4, AI: Member 5) and should be updated to match.
+4. The Owner column follows the canonical five-member work distribution documented in `AGENTS.md`, `README.md`, `docs/development/TEAM_OWNERSHIP.md`, and `docs/development/API_INTEGRATION.md`.
 
 ---
 

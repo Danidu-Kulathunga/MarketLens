@@ -25,17 +25,17 @@ main (Protected — Production Releases Only)
   │
   └── develop (Protected — Team Integration Branch)
         │
-        ├── feature/member1-stock-analysis
+        ├── feature/member1-stock-analysis-and-pipeline
         ├── feature/member2-portfolio
         ├── feature/member3-news
-        ├── feature/member4-data-pipeline
-        └── feature/member5-ai-prediction
+        ├── feature/member4-ai-assistant-dashboard
+        └── feature/member5-auth-and-predictions
 ```
 
 ### Branch Naming Conventions
 - **Feature Branches**: `feature/member<X>-<short-description>`
-  - Example: `feature/member1-sma-indicator-chart`
-  - Example: `feature/member4-csv-upload-parser`
+  - Example: `feature/member1-csv-upload-parser`
+  - Example: `feature/member4-ai-assistant-chat`
   - Example: `feature/member5-trend-prediction-model`
 - **Bug Fix Branches**: `fix/member<X>-<issue-description>`
   - Example: `fix/member2-portfolio-cost-basis`

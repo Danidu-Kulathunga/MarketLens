@@ -38,19 +38,19 @@ git pull origin develop
 Use your specific member prefix and descriptive task name:
 
 ```bash
-# For Member 1 (Market Exploration)
+# For Member 1 (Market Exploration, Financial Data & Data Management)
 git checkout -b feature/member1-sma-indicator-chart
 
-# For Member 2 (Portfolio Management)
+# For Member 2 (Portfolio, Watchlist & Alert Management)
 git checkout -b feature/member2-holdings-csv-export
 
-# For Member 3 (Financial News)
+# For Member 3 (Financial News & Market Intelligence)
 git checkout -b feature/member3-sentiment-filter
 
-# For Member 4 (Data Pipeline)
-git checkout -b feature/member4-twelve-data-rate-limiter
+# For Member 4 (AI Financial Assistant, Dashboard & Notifications)
+git checkout -b feature/member4-dashboard-aggregation
 
-# For Member 5 (AI Prediction)
+# For Member 5 (User Accounts, Admin, API Access & Predictive Analytics)
 git checkout -b feature/member5-volatility-gauge-component
 ```
 

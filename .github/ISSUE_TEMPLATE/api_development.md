@@ -46,5 +46,5 @@ assignees: ''
 
 ### Cross-Module Dependencies & Breaking Change Check
 - [ ] Is this a non-breaking additive change?
-- [ ] Have downstream module owners been notified (e.g. Member 5 for Member 4 changes)?
+- [ ] Have downstream module owners been notified (e.g. Member 5 for Member 1 canonical market-data changes, or Member 4 for Member 2 alert-event changes)?
 - [ ] OpenAPI / Swagger schema updated?
